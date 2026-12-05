@@ -3,7 +3,7 @@
 Cap Master apprend Teamfight Tactics à quelqu'un qui part de zéro, dans l'ordre où il faut l'apprendre, et suit sa
 pratique jusqu'au rang Master. C'est un site web à installer chez soi avec Docker. Il est en français.
 
-![L'accueil : la phase en cours, la prochaine étape, les critères à valider](docs/accueil.png)
+![L'accueil : la séance du jour en trois temps, la semaine, les critères à valider](docs/accueil.png)
 
 ## Ce que fait le site
 
@@ -16,6 +16,8 @@ pratique jusqu'au rang Master. C'est un site web à installer chez soi avec Dock
 - **24 critères, quatre par phase**, que le site valide lui-même d'après tes entraînements et tes bilans. Tu ne coches
   rien à la main, et le site te dit toujours quelle est la prochaine étape.
 - **Une antisèche pour la partie** : les repères de chaque stage, limités à ce que tu as déjà appris.
+- **Une séance du jour** : apprendre cinq minutes, répéter deux minutes, jouer puis noter sa partie. L'accueil montre
+  ce qui reste à faire aujourd'hui et les jours travaillés dans la semaine.
 
 | Un entraînement | L'antisèche |
 |---|---|
@@ -195,6 +197,28 @@ code. Voir [site/README.md](site/README.md) pour l'organisation du code, l'écri
 ```bash
 docker compose --profile tests run --rm --build tests
 ```
+
+Les mêmes tests tournent sur GitHub à chaque pull request (`.github/workflows/tests.yml`).
+
+### Voir une version avec les données d'un serveur
+
+Pour juger un changement sur de vraies données, `scripts/apercu.sh` copie la base d'une installation en service dans une
+base locale à part, puis lance le code du dossier dessus. Rien n'est modifié sur le serveur. Dans `site/`, crée un
+fichier `.apercu.env` (il ne part jamais dans le dépôt) :
+
+```ini
+COACH_REMOTE=moi@mon-serveur
+COACH_REMOTE_DIR=/chemin/vers/tft-coach/site
+COACH_PREVIEW_USER=mon-compte
+```
+
+```bash
+sh scripts/apercu.sh
+```
+
+L'aperçu s'ouvre sur http://localhost:8012, sous ce compte et sans mot de passe. Il est joignable depuis ta machine
+seulement, et sa copie contient les données de tous les comptes du serveur. `sh scripts/apercu.sh stop` l'arrête et
+efface la copie.
 
 ## Limites connues
 

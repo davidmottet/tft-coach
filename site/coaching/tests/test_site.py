@@ -241,6 +241,37 @@ class PageTests(TestCase):
         self.assertEqual(crit(self.user, "p0-d")["url"], reverse("drill", args=["notation"]))
         self.assertEqual(crit(self.user, "p1-a")["url"], reverse("game_new"))
 
+    def test_home_is_a_three_step_session(self):
+        page = self.client.get(reverse("home"))
+        steps = page.context["steps"]
+        self.assertEqual([s["n"] for s in steps], [1, 2, 3])
+        self.assertTrue(steps[0]["main"])                                # rien de fait aujourd'hui : la leçon d'abord
+        self.assertEqual(steps[0]["url"], reverse("lesson", args=["partie"]))
+        self.assertEqual((len(page.context["week"]), page.context["week_count"]), (7, 0))
+        Game.objects.create(owner=self.user, placement=3, played_on=timezone.localdate())
+        LessonProgress.objects.create(owner=self.user, lesson="partie", best=50, tries=1)
+        page = self.client.get(reverse("home"))
+        steps = page.context["steps"]
+        self.assertTrue(steps[0]["today"] and steps[2]["today"])
+        self.assertEqual([s["main"] for s in steps], [False, True, False])   # leçon et partie faites : reste l'entraînement
+        self.assertEqual(page.context["week_count"], 1)
+        self.assertContains(page, "fait aujourd")
+
+    def test_hexagon_ring_fills_with_progress(self):
+        from coaching.templatetags.coach import hex_ring
+        self.assertNotIn("ring-fill", hex_ring(0, 4, "critères"))
+        self.assertIn('stroke-dasharray="81 325"', hex_ring(1, 4, "critères"))
+        full = hex_ring(4, 4, "critères")
+        self.assertIn("ring-fill", full)
+        self.assertNotIn("dasharray", full)
+        self.assertIn('aria-label="4 sur 4 critères"', full)
+
+    def test_course_counts_validated_lessons(self):
+        LessonProgress.objects.create(owner=self.user, lesson="partie", best=100, tries=1, done_at=timezone.now())
+        page = self.client.get(reverse("course"))
+        self.assertEqual((page.context["done"], page.context["total"]), (1, len(content.lessons())))
+        self.assertContains(page, "1 leçon validée sur")
+
     def test_static_files_carry_a_fingerprint(self):
         page = self.client.get(reverse("home")).content.decode()
         self.assertRegex(page, r'coaching/site\.css\?v=[0-9a-f]{10}"')

@@ -6,3 +6,4 @@ staticfiles/
 captures/
 .DS_Store
 backups/
+.apercu.env

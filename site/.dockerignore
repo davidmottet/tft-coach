@@ -8,3 +8,4 @@ Dockerfile
 captures
 .git
 backups
+.apercu.env
