@@ -1,5 +1,6 @@
 import json
 from collections import Counter
+from datetime import timedelta
 
 from django.conf import settings
 from django.contrib import messages
@@ -170,15 +171,58 @@ def drill_cards(facts):
 
 # ------------------------------------------------------------------ aujourd'hui
 
+DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
+def week_strip(facts, today):
+    """La semaine en cours, du lundi au dimanche : un jour compte dès qu'une leçon, une série ou une partie y est notée."""
+    monday = today - timedelta(days=today.weekday())
+    active = facts.active_days
+    return [{"label": name[0].upper(), "name": name, "active": monday + timedelta(days=i) in active,
+             "today": monday + timedelta(days=i) == today, "future": monday + timedelta(days=i) > today}
+            for i, name in enumerate(DAYS)]
+
+
+def routine(facts, lesson, cards, today):
+    """La séance du jour en trois temps : apprendre, répéter, jouer. Le premier temps pas encore fait est mis en avant."""
+    steps = []
+    if lesson:
+        steps.append({"kind": "Apprendre · %d min" % lesson["minutes"], "title": lesson["titre"], "text": lesson["but"],
+                      "url": reverse("lesson", args=[lesson["slug"]]),
+                      "cta": "Commencer la leçon" if lesson["best"] is None else "Reprendre la leçon",
+                      "today": today in facts.lesson_days})
+    else:
+        steps.append({"kind": "Apprendre", "title": "Les leçons de ta phase sont validées",
+                      "text": "Tu peux en relire une, ou prendre de l'avance sur la phase suivante.",
+                      "url": reverse("course"), "cta": "Ouvrir le parcours", "closed": True})
+    drill = (next((c for c in cards if c["lesson_done"] and not c["mastered"]), None)
+             or next((c for c in cards if not c["mastered"]), None))
+    if drill:
+        left = settings.COACH_DRILL_RUNS - min(drill["streak"], settings.COACH_DRILL_RUNS)
+        steps.append({"kind": "Répéter · 2 min", "title": drill["titre"],
+                      "text": "Dix questions. Encore %d série%s réussie%s d'affilée et c'est acquis." % (left, "s" * (left > 1), "s" * (left > 1)),
+                      "url": reverse("drill", args=[drill["name"]]), "cta": "Lancer", "today": today in facts.drill_days})
+    else:
+        steps.append({"kind": "Répéter", "title": "Tous tes entraînements sont acquis",
+                      "text": "Une série de temps en temps garde les réflexes.",
+                      "url": reverse("drills"), "cta": "Voir", "closed": True})
+    steps.append({"kind": "Jouer · puis 30 secondes de bilan", "title": "Joue, puis note ta partie",
+                  "text": "Ta place, ta compo, quelques questions. C'est ce bilan qui valide tes critères.",
+                  "url": reverse("game_new"), "cta": "Noter", "today": today in facts.game_days})
+    main = next((i for i, step in enumerate(steps) if not step.get("today") and not step.get("closed")), None)
+    for i, step in enumerate(steps):
+        step.update(n=i + 1, main=i == main)
+    return steps
+
+
 def home(request):
     facts, phases, current = player_state(request.user)
     phase = next(p for p in phases if p["id"] == current)
-    lesson = next_lesson(phases, current)
-    cards = drill_cards(facts)
-    drill = next((c for c in cards if c["lesson_done"] and not c["mastered"]), None)
-    pending = [c for c in phase["criteria"] if not c["done"]]
+    today = timezone.localdate()
+    week = week_strip(facts, today)
     return render(request, "coaching/home.html", {
-        "phase": phase, "phases": phases, "lesson": lesson, "drill": drill, "pending": pending,
+        "phase": phase, "phases": phases, "steps": routine(facts, next_lesson(phases, current), drill_cards(facts), today),
+        "week": week, "week_count": sum(1 for day in week if day["active"]),
         "recent": facts.games[:10], "stats": game_stats(facts.ranked[:20]), "games_count": len(facts.games),
         "rank": facts.rank_game, "tutorial_done": "tutoriel" in facts.declared,
     })
@@ -188,8 +232,11 @@ def home(request):
 
 def course(request):
     facts, phases, current = player_state(request.user)
-    return render(request, "coaching/course.html", {"phases": phases, "current": current,
-                                                    "next": next_lesson(phases, current)})
+    for phase in phases:
+        phase["lessons_done"] = sum(1 for lesson in phase["lessons"] if lesson["done"])
+    done, total = sum(p["lessons_done"] for p in phases), sum(len(p["lessons"]) for p in phases)
+    return render(request, "coaching/course.html", {"phases": phases, "current": current, "next": next_lesson(phases, current),
+                                                    "done": done, "total": total, "percent": round(100 * done / total) if total else 0})
 
 
 def lesson_detail(request, slug):

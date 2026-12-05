@@ -124,6 +124,24 @@ def icon(name, size=20):
 
 
 @register.simple_tag
+def hex_ring(done, total, label="", size=104):
+    """Un hexagone dont le contour se remplit : « 1/4 critères ». Le tour complet fait 325 unités."""
+    total = max(int(total or 0), 1)
+    done = min(max(int(done or 0), 0), total)
+    points = "60,6 107,33 107,87 60,114 13,87 13,33"
+    fill = ""
+    if done:
+        dash = "" if done == total else format_html(' stroke-dasharray="{} 325"', round(325 * done / total))
+        fill = format_html('<polygon class="ring-fill" points="{}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"{}/>', points, dash)
+    return format_html(
+        '<svg class="ring" width="{0}" height="{0}" viewBox="0 0 120 120" role="img" aria-label="{1} sur {2} {3}">'
+        '<polygon class="ring-track" points="{4}" stroke-width="9" stroke-linejoin="round"/>{5}'
+        '<text x="60" y="{6}" text-anchor="middle" font-size="{7}" font-weight="800">{1}/{2}</text>'
+        '<text class="ring-sub" x="60" y="80" text-anchor="middle" font-size="13">{3}</text></svg>',
+        size, done, total, label, points, fill, 60 if label else 70, 30 if total < 10 else 26)
+
+
+@register.simple_tag
 def form_dots(games):
     """Les dernières parties en pastilles, la plus ancienne à gauche : vert dans le top 4, rouge au-delà."""
     dots = "".join(

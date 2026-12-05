@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>{% block title %}Coach{% endblock %} · Cap Master TFT</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23a35bd6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%233fdc9b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{% asset 'coaching/site.css' %}">
 <script src="{% asset 'coaching/site.js' %}" defer></script>
 </head>
@@ -14,8 +14,8 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="{% url 'home' %}" aria-label="Cap Master, aujourd’hui">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#a35bd6"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
-      <span>Cap <em>Master</em></span>
+      <span class="hex" aria-hidden="true"></span>
+      <span>Cap Master</span>
     </a>
     <nav class="nav" aria-label="Navigation">
       <a href="{% url 'home' %}"{% if p == '/' %} class="on" aria-current="page"{% endif %}>Aujourd’hui</a>
@@ -26,7 +26,7 @@
       <a href="{% url 'progress' %}"{% if '/progression/' in p %} class="on"{% endif %}>Progression</a>
     </nav>
     <div class="top-side">
-      <a class="btn primary small" href="{% url 'game_new' %}">{% icon "plus" 18 %}<span>Noter<span class="long"> une partie</span></span></a>
+      <a class="btn gold small" href="{% url 'game_new' %}">{% icon "plus" 18 %}<span>Noter<span class="long"> une partie</span></span></a>
       <details class="menu" data-menu>
         <summary aria-label="Menu du compte"><span class="avatar">{{ nav_name|initial }}</span>{% icon "chevron" 16 %}</summary>
         <div class="menu-pop">

@@ -3,8 +3,11 @@
 Un critère ne se coche pas à la main : il se valide à partir des leçons, des séries d'entraînement et des bilans
 de parties. Chaque critère sait en revanche dire où il se travaille (clé « link »), pour que la page y mène d'un clic. Seule exception, ce que le site ne peut pas voir (le tutoriel du jeu) : une déclaration (modèle Declaration).
 """
+import functools
+
 from django.conf import settings
 from django.urls import reverse
+from django.utils import timezone
 
 from . import content, drills
 from .models import TIER_ORDER, TIERS
@@ -64,6 +67,24 @@ class Facts:
 
     def drill_mastered(self, name):
         return self.drill_streak(name) >= settings.COACH_DRILL_RUNS
+
+    # -- régularité
+    @functools.cached_property
+    def lesson_days(self):
+        return {timezone.localtime(p.updated_at).date() for p in self.lessons.values()}
+
+    @functools.cached_property
+    def drill_days(self):
+        return {timezone.localtime(run.created_at).date() for runs in self.runs.values() for run in runs}
+
+    @functools.cached_property
+    def game_days(self):
+        return {g.played_on for g in self.games}
+
+    @property
+    def active_days(self):
+        """Les jours où le joueur a fait quelque chose : une leçon, une série ou une partie notée."""
+        return self.lesson_days | self.drill_days | self.game_days
 
     # -- parties
     def answered(self, field, n, games=None):
