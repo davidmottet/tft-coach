@@ -27,7 +27,8 @@ statistiques), et il ne lit rien du jeu. Tout repose sur ce que tu notes.
 ## Deux façons de s'en servir
 
 1. **L'installer chez soi**, pour soi ou pour quelques amis : c'est l'objet de ce dépôt, et cela prend une commande.
-2. **Une instance en ligne** est prévue pour ceux qui ne veulent rien installer. Elle n'est pas encore ouverte.
+2. **Une instance en ligne** est prévue pour ceux qui ne veulent rien installer. Ses inscriptions ne sont pas encore
+   ouvertes.
 
 ## Essayer en deux minutes
 
@@ -110,7 +111,8 @@ COACH_SIGNUP=1
 ```
 
 `compose.traefik.yaml` pose les labels pour un Traefik existant (réseau, point d'entrée et résolveur de certificats
-réglables, voir le fichier). **Ce déploiement public n'a pas encore été éprouvé en conditions réelles.**
+réglables, voir le fichier). Éprouvé avec Traefik 3 et un certificat Let's Encrypt obtenu par défi TLS : le nom du site
+doit donc pointer directement sur le serveur avant le premier démarrage.
 
 ### 3. Démarrer
 

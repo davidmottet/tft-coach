@@ -4,7 +4,8 @@
 #   COACH_ENV=production
 #   COACH_HOST=coach.exemple.org
 #
-# Jamais éprouvé en conditions réelles : à essayer avant d'y inviter des joueurs.
+# Éprouvé avec Traefik 3 et le défi TLS : le nom doit pointer sur le serveur avant le premier démarrage,
+# sinon Traefik demande un certificat qui échoue.
 # La redirection de HTTP vers HTTPS se règle sur le point d'entrée de Traefik, pas ici.
 #
 # COACH_TRAEFIK_NETWORK    : le réseau Docker de Traefik (« traefik-net » par défaut). Il doit déjà exister.
