@@ -1,0 +1,264 @@
+# Phase 5 : de Diamant à Master. Même format que phase0.yaml.
+
+phase: 5
+titre: De Diamant à Master
+sous_titre: Diamant → Master
+resume: Tu montes par la régularité, avec moins de 7e et de 8e places.
+lecons:
+
+  - slug: top-4
+    titre: Transformer ses 6e places en 4e
+    minutes: 6
+    critere: p5-a
+    but: Assurer le top 4 avant de jouer la première place.
+    etapes:
+      - texte: |
+          À ce rang, les écarts entre joueurs sont petits. Tu ne montes plus en gagnant davantage de parties. Tu montes en **perdant moins** : moins de 7e et de 8e places, et des 6e places transformées en 4e.
+
+          Un exemple. Sur dix parties, tu fais cinq 2e places et cinq 6e places.
+      - choix:
+          q: Cinq 2e places et cinq 6e places. Quelle est ta place moyenne ?
+          options: ["3,5", "4,0", "4,5"]
+          bonne: 1
+          pourquoi: Cinq fois 2 font 10, cinq fois 6 font 30. Un total de 40 sur 10 parties, soit 4,0.
+      - choix:
+          q: Tu transformes deux de ces 6e places en 4e. Quelle est ta nouvelle moyenne ?
+          options: ["3,6", "3,8", "4,0"]
+          bonne: 0
+          pourquoi: Tu gagnes 2 places sur 2 parties, soit 4 de moins au total. 36 sur 10 parties, soit 3,6. Et ces deux parties te font gagner des LP au lieu d'en perdre.
+      - texte: |
+          **D'où viennent les 6e places.** Presque toujours de la même erreur : tu as joué la 1re place alors que le top 4 n'était pas assuré.
+
+          - Tu as économisé pour le niveau 9 avec 40 PV.
+          - Tu as cherché un 3★ au lieu de passer ton plateau en 2★.
+          - Tu as redressé ton plateau un round trop tard.
+
+          La règle : **le top 4 d'abord, la première place ensuite.**
+      - nombre:
+          q: Il reste 6 joueurs en vie, toi compris. Combien doivent être éliminés avant toi pour que tu finisses dans le top 4 ?
+          bonne: 2
+          unite: joueurs
+          pourquoi: Le top 4, ce sont les quatre derniers en vie. À six, il en faut deux dehors avant toi.
+      - texte: |
+          **Lis le salon.** Les PV de tous les joueurs sont affichés à droite de l'écran. À partir du stage 5, pose-toi une question à chaque round : **qui meurt avant moi ?**
+
+          - Si deux joueurs sont nettement plus bas que toi, tu as de la marge.
+          - Si tu fais partie des plus bas, ton seul objectif est de survivre un round de plus qu'eux. Tu dépenses tout, maintenant.
+      - choix:
+          q: Il reste 6 joueurs. Tu es le cinquième en PV, niveau 8, avec 40 or. Que fais-tu ?
+          options:
+            - J'économise pour le niveau 9
+            - Je dépense tout pour être plus fort tout de suite
+          bonne: 1
+          pourquoi: Tu es parmi les deux qui sortiront avant le top 4. Le niveau 9 ne sert à rien si tu es éliminé avant de l'atteindre.
+      - choix:
+          q: Il reste 5 joueurs. Deux d'entre eux ont 4 et 9 PV. Tu en as 38, ton plateau est correct. Que fais-tu ?
+          options:
+            - Je dépense tout quand même
+            - Je garde mon or, le top 4 est presque assuré, et je prépare la suite
+          bonne: 1
+          pourquoi: Un seul des deux doit tomber avant toi, et ils sont à un combat de l'élimination. Tu peux penser à la place d'après.
+      - texte: |
+          **Accepte un plateau moins ambitieux.** Un plateau tout en 2★ au niveau 8 finit plus souvent 4e qu'un plateau à moitié construit pour le niveau 9.
+
+          Une 4e place arrachée avec un mauvais départ vaut plus qu'une 1re place facile. C'est elle qui te fait monter.
+      - choix:
+          q: Quelles places coûtent le plus de LP ?
+          options:
+            - La 5e et la 6e
+            - La 7e et la 8e
+          bonne: 1
+          pourquoi: Plus tu sors tôt, plus tu perds. Éviter les deux dernières places est le premier levier à ce rang.
+
+  - slug: conditions
+    titre: Les conditions de chaque compo du patch
+    minutes: 6
+    but: Savoir pour chaque compo quand la jouer et quand la laisser.
+    etapes:
+      - texte: |
+          Tu connais cinq ou six compos. À ce rang, il faut savoir en plus **dans quelles conditions chacune marche**.
+
+          Une compo forte sur le papier finit 7e si tu la joues sans ses objets, ou à trois joueurs dessus. Ses statistiques sont celles des parties où ses conditions étaient réunies.
+      - texte: |
+          **Quatre conditions à connaître par compo.**
+
+          1. **Ses objets** : de quels composants a-t-elle besoin au départ ?
+          2. **Ses augments** : lesquels l'ouvrent, lesquels la rendent injouable ?
+          3. **Son départ** : quels champions tiennent le plateau avant le stage 4 ?
+          4. **Sa place dans le salon** : supporte-t-elle un autre joueur dessus ?
+
+          Pour chaque compo, tu dois pouvoir finir deux phrases : « je la joue si… » et « je l'abandonne si… ».
+      - choix:
+          q: Ta compo préférée demande des bâtons. Tu as trois épées, et deux joueurs la jouent déjà. Que fais-tu ?
+          options:
+            - Je la joue, c'est celle que je connais le mieux
+            - J'en joue une autre, dont les conditions sont réunies
+          bonne: 1
+          pourquoi: Mauvais objets et deux joueurs dessus, deux conditions manquent. Une compo moins forte mais bien servie finira mieux.
+      - texte: |
+          **Lire une statistique.** Trois chiffres, toujours les trois : la place moyenne, le taux de top 4, et **le nombre de parties** sur lequel ils sont calculés.
+
+          Les sites donnent aussi des statistiques conditionnelles : « avec tel augment », « avec tel objet ». Elles sont précieuses, et piégeuses : plus la condition est précise, plus l'échantillon est petit.
+      - choix:
+          q: Une compo affiche 4,2 de place moyenne sur 60 000 parties, et 3,7 « avec tel augment » sur 400 parties. Que retiens-tu ?
+          options:
+            - Avec cet augment, elle vaut 3,7, c'est sûr
+            - Elle vaut 4,2, et cet augment l'aide sans doute, sans certitude
+          bonne: 1
+          pourquoi: Sur 400 parties, le chiffre bouge encore beaucoup. Il donne une direction, pas une valeur.
+      - choix:
+          q: Quels chiffres regardes-tu pour juger une compo ?
+          options:
+            - Son taux de première place
+            - Sa place moyenne, son taux de top 4 et le nombre de parties
+            - Le nombre de joueurs Challenger qui la jouent
+          bonne: 1
+          pourquoi: La place moyenne et le top 4 mesurent la régularité, qui te fait monter. Le nombre de parties dit si tu peux t'y fier.
+      - texte: |
+          **Chaque patch rebat les cartes.** Le jeu est mis à jour toutes les deux semaines. Un patch renforce des champions, en affaiblit d'autres, et tes conditions changent.
+
+          À chaque patch :
+
+          - lis les notes, en cherchant d'abord **tes** compos ;
+          - laisse passer deux ou trois jours avant de te fier aux nouvelles statistiques ;
+          - remplace la compo qui a été affaiblie, garde les autres.
+      - nombre:
+          q: Tous les combien de semaines le jeu reçoit-il un patch ?
+          bonne: 2
+          unite: semaines
+          pourquoi: Toutes les deux semaines. C'est aussi le rythme auquel tu révises tes cinq ou six compos.
+      - choix:
+          q: Un patch vient d'affaiblir le porteur de ta meilleure compo. Que fais-tu ?
+          options:
+            - Je continue, je la connais par cœur
+            - Je regarde ses nouvelles statistiques après quelques jours, et je la remplace si elle a chuté
+          bonne: 1
+          pourquoi: Ta méthode ne change pas, tes compos si. C'est ce que mesure le critère « ma moyenne tient après un patch ».
+
+  - slug: plafond
+    titre: Le plafond de son plateau
+    minutes: 6
+    but: Savoir dans quel ordre renforcer ton plateau une fois le top 4 assuré.
+    etapes:
+      - texte: |
+          Le **plafond** d'un plateau, « cap » en anglais, est la puissance maximale qu'il peut atteindre.
+
+          Un plateau qui gagne ses combats au stage 4 ne gagne plus au stage 6 s'il n'a pas bougé : les autres continuent de monter. Une fois le top 4 assuré, tu fais monter ton plafond.
+      - choix:
+          q: Que veut dire « cap » ?
+          options:
+            - Le niveau maximum, le niveau 10
+            - La puissance maximale qu'un plateau peut atteindre
+            - La limite de 50 or pour les intérêts
+          bonne: 1
+          pourquoi: Certaines compos sont fortes tôt mais plafonnent bas. D'autres démarrent lentement et montent très haut.
+      - texte: |
+          **L'ordre de montée.**
+
+          1. Ton porteur et ton tank en 2★, avec leurs trois objets chacun.
+          2. **Tout le plateau en 2★.**
+          3. Le niveau 9 : un champion de plus.
+          4. Des champions à 5 or à la place de tes champions les plus faibles.
+          5. Des objets sur un second porteur.
+
+          Tu ne passes à une étape que lorsque la précédente est faite.
+      - choix:
+          q: Stage 5, niveau 8, 45 PV, 30 or. Ton porteur et ton tank sont en 2★, trois autres champions sont en 1★. Quelle est ta priorité ?
+          options:
+            - Monter niveau 9
+            - Passer mes 1★ en 2★
+            - Chercher un champion à 5 or
+          bonne: 1
+          pourquoi: Tu n'as ni les PV ni l'or pour le niveau 9. L'étape suivante de la liste est le plateau en 2★.
+      - texte: |
+          **Le maillon faible.** À chaque round du stage 5, cherche le champion le plus faible de ton plateau : celui qui est en 1★, ou qui n'active aucun trait utile. C'est lui que tu remplaces en premier.
+
+          **Le 3★ d'un champion à 4 or** est presque toujours un piège. Il demande 9 copies sur les 10 qui existent.
+      - nombre:
+          q: Un champion à 4 or existe en 10 copies. Combien t'en faut-il pour le monter en 3★ ?
+          bonne: 9
+          unite: copies
+          pourquoi: Neuf sur dix. Il suffit qu'un autre joueur en garde deux pour que ce soit impossible.
+      - choix:
+          q: Niveau 9, tu trouves un champion à 5 or. Ton champion le plus faible est un 2★ à 2 or qui n'active aucun trait. Que fais-tu ?
+          options:
+            - Je garde mon 2★, il est en 2★
+            - Je le remplace par le champion à 5 or
+          bonne: 1
+          pourquoi: En fin de partie, un champion à 5 or en 1★ pèse plus qu'un petit 2★ sans trait. Tu remplaces ton maillon faible.
+      - texte: |
+          **Stage 6 et après.** Tu dépenses tout, à chaque round. Les intérêts ne servent plus : la partie se termine avant qu'ils rapportent.
+
+          **Et toujours la même limite :** tu ne fais monter ton plafond que si le top 4 est assuré. Sinon, tu joues le plateau le plus fort tout de suite.
+      - choix:
+          q: Stage 6, tu as 58 or. Que fais-tu ?
+          options:
+            - Je garde 50 or pour mes intérêts
+            - Je dépense tout
+          bonne: 1
+          pourquoi: Il reste trop peu de rounds pour que 5 or d'intérêts comptent. Tout ton or doit être sur le plateau.
+
+  - slug: mental
+    titre: Le volume et le mental
+    minutes: 6
+    critere: p5-b
+    but: Jouer assez, sans jouer mal, et apprendre de chaque mauvaise partie.
+    etapes:
+      - texte: |
+          Il te reste à jouer beaucoup, et bien. À ce rang, une place moyenne sous 4,3 se prouve sur **100 parties**, soit une soixantaine d'heures de jeu.
+
+          Sur un tel volume, la chance s'efface. Ce qui reste, c'est ta régularité, et elle dépend de l'état dans lequel tu joues.
+      - texte: |
+          **La séance type.** Trois parties, environ deux heures. Mieux vaut quatre séances de trois parties qu'une nuit de douze.
+
+          - **Avant** : un seul point de travail pour la séance.
+          - **Pendant** : une partie à la fois, sans vidéo ni discussion à côté.
+          - **Après chaque partie** : deux minutes de bilan.
+      - nombre:
+          q: Combien de parties compte une séance type ?
+          bonne: 3
+          unite: parties
+          pourquoi: Trois parties, environ deux heures. Au-delà, l'attention baisse et les erreurs reviennent.
+      - texte: |
+          **Quatre règles de mental.**
+
+          - Deux places de 5e à 8e d'affilée : tu arrêtes pour la journée.
+          - Jamais de partie « pour se refaire ». La partie jouée en colère est presque toujours perdue.
+          - Une partie ne prouve rien. La chance décide d'une partie, ton niveau décide de cinquante.
+          - Tu juges ton niveau sur 20 parties au minimum.
+      - choix:
+          q: Tu viens de finir 6e, puis 7e. Que fais-tu ?
+          options:
+            - Une troisième partie, pour me refaire
+            - J'arrête pour aujourd'hui
+            - Je change de compo et je relance
+          bonne: 1
+          pourquoi: Deux mauvaises places d'affilée, tu arrêtes. La troisième partie se joue énervé, et elle coûte encore des LP.
+      - choix:
+          q: Sur combien de parties juges-tu ton niveau, au minimum ?
+          options: ["1", "5", "20"]
+          bonne: 2
+          pourquoi: Sur une partie, la chance pèse trop. Il faut une vingtaine de parties pour que ta moyenne veuille dire quelque chose.
+      - texte: |
+          **Apprendre d'une mauvaise partie.** Pour chaque place de 5e à 8e, tu notes la cause en une phrase. Pour les 7e et les 8e, tu vas plus loin : tu cherches **le round où la partie a basculé**, et ce qu'il fallait faire à la place.
+
+          Exemple : « À 4-1, j'avais 32 PV et 40 or. J'ai attendu le niveau 8. Il fallait relancer au niveau 7. »
+
+          Au bout de vingt lignes dans ton journal, la même cause revient. C'est ton prochain point de travail.
+      - choix:
+          q: Laquelle de ces phrases est une vraie cause ?
+          options:
+            - Je n'ai pas eu de chance sur mes relances
+            - À 3-5, j'avais quatre composants en attente et je perdais mes combats
+            - Les autres avaient de meilleurs plateaux
+          bonne: 1
+          pourquoi: Une cause désigne un round et une décision que tu peux changer la prochaine fois. Les deux autres ne t'apprennent rien.
+      - texte: |
+          **Une fois Master.** Les divisions disparaissent et les LP s'accumulent sans limite. Il faut continuer à jouer : un joueur Master sans partie en réserve perd 50 LP par jour d'absence. La réserve monte jusqu'à 14 parties.
+
+          Une fois par semaine, regarde une partie d'un joueur Challenger, et mets pause avant chacune de ses décisions : que ferais-tu à sa place ?
+      - nombre:
+          q: À Master, sans partie en réserve, combien de LP perds-tu par jour d'absence ?
+          bonne: 50
+          unite: LP
+          pourquoi: 50 LP par jour, d'après les règles du classé. Chaque partie jouée recharge la réserve, jusqu'à 14.

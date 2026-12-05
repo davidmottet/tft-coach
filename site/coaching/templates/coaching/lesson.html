@@ -1,0 +1,20 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}{{ lesson.titre }}{% endblock %}
+{% block main_class %} class="narrow"{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Phase {{ lesson.phase }} · leçon · {{ lesson.minutes }} min{% if progress and progress.done_at %} · validée, {{ progress.best }} %{% endif %}</p>
+    <h1>{{ lesson.titre|typo }}</h1>
+    <p>{{ lesson.but|typo }}</p>
+  </div>
+</div>
+<form hidden>{% csrf_token %}</form>
+<div class="player" id="player"></div>
+<div id="player-fallback" class="card">
+  <noscript><p class="msg error">Les questions de cette leçon ont besoin de JavaScript. Le texte reste lisible ci-dessous.</p></noscript>
+  {% for step in texts %}<div class="prose">{{ step.html }}</div>{% endfor %}
+</div>
+{{ payload|json_script:"player-data" }}
+{% endblock %}

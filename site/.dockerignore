@@ -1,0 +1,10 @@
+data
+.env
+__pycache__
+*.pyc
+*.md
+compose*.yaml
+Dockerfile
+captures
+.git
+backups

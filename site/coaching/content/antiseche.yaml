@@ -1,0 +1,183 @@
+# L'antisèche : ce qu'il faut avoir en tête pendant la partie, stage par stage.
+#
+# Chaque ligne porte la phase du parcours où elle s'apprend. La page ne montre que les lignes des phases déjà vues :
+# l'antisèche grandit avec le joueur. Aucune compo ici (elles changent à chaque patch).
+#
+#   phase   0 à 5
+#   quand   un round, comme "2-1" (facultatif : sans lui, la ligne vaut pour tout le stage)
+#   texte   une phrase courte, Markdown en ligne ; toujours entre guillemets
+#
+# Les lignes d'un stage sont écrites dans l'ordre où elles s'affichent : les rounds d'abord, le reste ensuite.
+
+toujours:
+  - phase: 0
+    titre: Revenu
+    texte: "5 or de base, plus tes intérêts, plus 1 or si tu gagnes, plus ta série : +1 à 3 ou 4 d'affilée, +2 à 5, +3 à partir de 6."
+  - phase: 0
+    titre: Intérêts
+    texte: "1 or par tranche de 10 or en banque, 5 au maximum à 50 or."
+  - phase: 0
+    titre: Rounds
+    texte: "À partir du stage 2, le round 4 est un carrousel et le round 7 un combat contre des monstres."
+  - phase: 0
+    titre: Composants
+    texte: "Épée, arc, gants : porteur physique. Bâton, larme : porteur magique. Cotte, manteau, ceinture : tank."
+  - phase: 0
+    titre: Boutique
+    texte: "Un champion à 4 or : 10 % par case au niveau 7, 30 % au niveau 8. Un champion à 5 or : 3 % au niveau 8, 15 % au niveau 9."
+  - phase: 1
+    titre: Prix
+    texte: "Une relance : 2 or. De l'XP : 4 or les 4 XP, en plus des 2 XP gratuits de chaque round."
+  - phase: 1
+    titre: Placement
+    texte: "Tanks devant, porteur dans un coin de la dernière rangée, ton tank principal devant lui."
+  - phase: 1
+    titre: Urgence
+    texte: "Sous 40 PV au stage 4, ou si le prochain combat peut t'éliminer : tu dépenses tout, tout de suite."
+  - phase: 3
+    titre: Copies
+    texte: "Par champion, pour les 8 joueurs : 30 copies à 1 or, 25 à 2 or, 18 à 3 or, 10 à 4 or, 9 à 5 or."
+  - phase: 3
+    titre: PV
+    texte: "Plus de 60 PV à l'entrée du stage 4 : tu suis ton plan. Tes PV et ton or ne se dépensent jamais en même temps."
+
+stages:
+  - id: 1
+    titre: Stage 1
+    court: "1"
+    cap: Ramasse des paires
+    lignes:
+      - phase: 1
+        quand: "1-1"
+        texte: "Carrousel : prends un composant utile. Le champion qui le porte compte peu."
+      - phase: 0
+        quand: "1-2"
+        texte: "Trois rounds contre des monstres, jusqu'à `1-4`."
+      - phase: 1
+        texte: "Achète toutes les paires : deux champions identiques dans la boutique, ou un champion que tu possèdes déjà."
+      - phase: 1
+        texte: "Ne relance jamais la boutique."
+
+  - id: 2
+    titre: Stage 2
+    court: "2"
+    cap: Plateau fort, or gardé
+    lignes:
+      - phase: 1
+        quand: "2-1"
+        texte: "Achète de l'XP (4 or) : tu passes **niveau 4**."
+      - phase: 3
+        quand: "2-1"
+        texte: "Premier augment : celui qui renforce le plateau que tu as déjà. Si aucun ne te va, relance les propositions."
+      - phase: 3
+        quand: "2-1"
+        texte: "Fais le tour des plateaux : qui démarre fort ?"
+      - phase: 4
+        quand: "2-1"
+        texte: "Décide ta série. Plateau fort : tu joues la victoire. Plateau faible : tu gardes ton or et tu acceptes de perdre. Tiens ce choix jusqu'à `2-7`."
+      - phase: 1
+        quand: "2-4"
+        texte: "Carrousel : le composant qui termine un objet."
+      - phase: 2
+        quand: "2-4"
+        texte: "Composants mélangés ? Prends celui qui fait pencher vers le physique ou vers le magique."
+      - phase: 1
+        quand: "2-5"
+        texte: "Achète de l'XP (4 or) : **niveau 5**. Un premier objet complet est posé."
+      - phase: 1
+        texte: "Pose le plateau le plus fort possible : tes 2★ d'abord, même hors de ta compo."
+      - phase: 1
+        texte: "Aucune relance. Tu n'achètes que des paires."
+      - phase: 1
+        texte: "Une fois l'XP et les paires payées, finis le round sur une dizaine d'or : 10, 20, 30."
+
+  - id: 3
+    titre: Stage 3
+    court: "3"
+    cap: 50 or, compo choisie
+    lignes:
+      - phase: 1
+        quand: "3-2"
+        texte: "**Niveau 6.** Tu choisis ta compo, au plus tard."
+      - phase: 2
+        quand: "3-2"
+        texte: "Tes composants offensifs choisissent pour toi : épées et arcs, compo physique ; bâtons et larmes, compo magique."
+      - phase: 3
+        quand: "3-2"
+        texte: "Tour des plateaux. Deux joueurs sur tes champions : tu changes de compo. Un seul : tu restes si tu es en avance sur lui."
+      - phase: 3
+        quand: "3-2"
+        texte: "Deuxième augment : toujours celui qui sert ton plateau tout de suite."
+      - phase: 4
+        quand: "3-2"
+        texte: "Compare tes compos : objets, augment, champions déjà là, personne dessus. Prends celle qui coche le plus de cases."
+      - phase: 1
+        quand: "3-5"
+        texte: "Trois objets complets posés, et jamais plus de deux composants en attente."
+      - phase: 1
+        texte: "Monte à **50 or** et restes-y. Ce qui dépasse 50 part en XP."
+      - phase: 1
+        texte: "Une défaite coûte peu de PV : ne casse pas ton or pour sauver un combat."
+      - phase: 2
+        texte: "Plan reroll : reste au niveau 5, 6 ou 7 selon le coût de tes champions, et ne relance qu'avec ce qui dépasse 50 or."
+
+  - id: 4
+    titre: Stage 4
+    court: "4"
+    cap: Niveau 8, puis tu relances
+    lignes:
+      - phase: 1
+        quand: "4-1"
+        texte: "**Niveau 7.** Ne relance pas ici pour des champions à 4 or."
+      - phase: 3
+        quand: "4-1"
+        texte: "Tour des plateaux avant ta série de relances : qui cherche ton porteur ?"
+      - phase: 1
+        quand: "4-2"
+        texte: "**Niveau 8** si tu es riche et que tu gagnes tes combats."
+      - phase: 3
+        quand: "4-2"
+        texte: "Troisième augment : du combat, pas de l'économie."
+      - phase: 1
+        quand: "4-5"
+        texte: "**Niveau 8** au plus tard."
+      - phase: 1
+        texte: "Au niveau 8, relance jusqu'à avoir ton porteur et ton tank en 2★. Arrête-toi dès que tu gagnes tes combats."
+      - phase: 2
+        texte: "Garde au moins 30 or après avoir payé le niveau 8 : ce sont eux qui paient tes relances."
+      - phase: 1
+        texte: "**Sous 40 PV**, tu dépenses tout de suite, quel que soit ton niveau."
+      - phase: 4
+        texte: "Fast 9 seulement avec 50 or au niveau 8, plus de 50 PV et un plateau qui tient sans relancer."
+
+  - id: 5
+    titre: Stage 5
+    court: "5"
+    cap: Tout en 2★, bien placé
+    lignes:
+      - phase: 1
+        texte: "Plus de 50 PV et de l'or : monte **niveau 9**. Sinon, passe tout ton plateau en 2★."
+      - phase: 1
+        texte: "Replace ton plateau avant chaque combat."
+      - phase: 4
+        texte: "Trois vérifications en face : où est leur porteur, ont-ils un champion qui saute sur ta dernière rangée, ont-ils des dégâts de zone. Bouge dans les dernières secondes."
+      - phase: 5
+        texte: "À chaque round : qui meurt avant moi ? Si tu es parmi les plus bas, dépense tout maintenant."
+      - phase: 5
+        texte: "Le top 4 d'abord, la première place ensuite."
+      - phase: 5
+        texte: "Remplace ton maillon faible : le champion en 1★, ou celui qui n'active aucun trait utile."
+
+  - id: 6
+    titre: Stage 6 et après
+    court: "6+"
+    cap: Tout dépenser
+    lignes:
+      - phase: 1
+        texte: "Dépense tout, à chaque round : les intérêts ne servent plus."
+      - phase: 1
+        texte: "Dans l'ordre : l'XP si le niveau est proche, puis des relances pour tes 2★, puis vends le banc qui ne sert plus."
+      - phase: 1
+        texte: "Ne meurs jamais avec 10 or ou plus en banque."
+      - phase: 4
+        texte: "S'il ne reste que deux joueurs, place-toi uniquement contre l'autre."

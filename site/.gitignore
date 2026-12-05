@@ -1,0 +1,8 @@
+.env
+data/
+__pycache__/
+*.pyc
+staticfiles/
+captures/
+.DS_Store
+backups/

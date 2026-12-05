@@ -1,0 +1,26 @@
+# Installation privée derrière un reverse proxy déjà en place dans Docker (Caddy, Traefik, nginx…).
+# S'ajoute à compose.yaml : dans .env, COMPOSE_FILE=compose.yaml:compose.proxy.yaml
+#
+# Aucun port n'est publié. Le proxy joint le site par le réseau Docker qu'ils partagent,
+# sous le nom « coach-tft », port 8000. Exemple pour Caddy :
+#
+#   coach.exemple.lan {
+#       reverse_proxy coach-tft:8000
+#   }
+#
+# COACH_PROXY_NETWORK : le réseau Docker du proxy (« proxy » par défaut). Il doit déjà exister.
+# COACH_PROXY_ALIAS   : le nom sous lequel le proxy appelle le site (« coach-tft » par défaut).
+
+services:
+  web:
+    ports: !reset []                         # tout passe par le proxy
+    labels: ["diun.enable=false"]            # image construite sur place : rien à surveiller pour Diun, s'il tourne
+    networks:
+      default:
+      proxy:
+        aliases: ["${COACH_PROXY_ALIAS:-coach-tft}"]   # « web » seul serait ambigu sur un réseau partagé
+
+networks:
+  proxy:
+    name: ${COACH_PROXY_NETWORK:-proxy}
+    external: true

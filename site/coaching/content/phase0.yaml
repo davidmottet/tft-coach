@@ -1,0 +1,410 @@
+# Phase 0 : découverte, avant le classé.
+# Chaque étape est un dictionnaire à une seule clé : texte, choix, nombre, associer ou exercice.
+# Le texte accepte un Markdown minimal : paragraphes, **gras**, listes à tirets, `3-2` pour un round.
+# La typographie française (espaces insécables, apostrophes) est appliquée à l'affichage : écrire simplement.
+
+phase: 0
+titre: Découverte
+sous_titre: Avant le classé
+resume: Tu apprends à lire l'écran et les règles de base, en parties normales, sans rien risquer.
+lecons:
+
+  - slug: partie
+    titre: Comment se joue une partie
+    minutes: 5
+    but: Savoir ce que tu décides pendant une partie, et ce que le jeu fait sans toi.
+    etapes:
+      - texte: |
+          TFT est un jeu d'échecs automatiques. Tu es **8 joueurs** dans la même partie, chacun avec **100 PV**.
+
+          À chaque round, ton équipe de champions affronte celle d'un autre joueur. **Tu ne contrôles pas le combat** : les champions se battent tout seuls. Si tu perds, tu perds des PV. À 0 PV, tu es éliminé.
+
+          Ton résultat est ta place : le dernier survivant finit 1er, le premier éliminé finit 8e.
+      - choix:
+          q: Pendant un combat, que peux-tu faire sur tes champions ?
+          options:
+            - Leur donner des ordres d'attaque
+            - Rien, ils se battent seuls
+            - Lancer leurs sorts au bon moment
+          bonne: 1
+          pourquoi: Tout se joue avant le combat. Pendant le combat, tu peux seulement préparer la suite, par exemple acheter dans la boutique.
+      - texte: |
+          Ce que tu décides se passe **entre les combats**, pendant la phase de préparation :
+
+          - **Acheter** des champions dans la boutique, qui en propose 5 à la fois. Un champion coûte de 1 à 5 or.
+          - **Relancer** la boutique pour voir 5 autres champions. Une relance coûte 2 or.
+          - **Poser** tes champions sur le plateau, ou les garder sur le banc, la rangée du bas.
+          - **Monter de niveau** pour poser un champion de plus.
+          - **Donner des objets** à tes champions.
+      - choix:
+          q: Combien coûte une relance de la boutique ?
+          options: ["1 or", "2 or", "4 or"]
+          bonne: 1
+          pourquoi: 2 or pour voir 5 nouveaux champions. 4 or, c'est le prix d'un achat d'XP.
+      - texte: |
+          **Les étoiles.** Trois copies du même champion fusionnent toutes seules en un champion 2★, nettement plus fort. Trois champions 2★, donc 9 copies, donnent un 3★.
+
+          Un 2★ vaut presque deux champions 1★. Au début d'une partie, c'est ta première source de puissance : achète les paires.
+      - nombre:
+          q: Combien de copies d'un champion faut-il acheter pour obtenir un 2★ ?
+          bonne: 3
+          unite: copies
+          pourquoi: Trois copies 1★ fusionnent en un 2★.
+      - nombre:
+          q: Et pour un 3★ ?
+          bonne: 9
+          unite: copies
+          pourquoi: Il faut trois 2★, donc 3 × 3 = 9 copies.
+      - texte: |
+          **Ton niveau** est le nombre de champions que tu peux poser sur le plateau. Niveau 5 : 5 champions. Niveau 8 : 8 champions.
+
+          **Les traits.** Chaque champion porte deux ou trois traits, affichés à gauche de l'écran. Poser plusieurs champions du même trait active un bonus pour ton équipe.
+      - choix:
+          q: Tu es niveau 6. Combien de champions peux-tu poser sur le plateau ?
+          options: ["5", "6", "Autant que tu veux"]
+          bonne: 1
+          pourquoi: Ton niveau est exactement le nombre de champions que tu peux poser. Les autres attendent sur le banc.
+      - choix:
+          q: Une partie classée est réussie quand tu finis...
+          options:
+            - 1er, sinon c'est perdu
+            - Dans les 4 premiers
+            - Dans les 6 premiers
+          bonne: 1
+          pourquoi: De la 1re à la 4e place tu gagnes des LP, de la 5e à la 8e tu en perds. Une 4e place est une victoire.
+
+  - slug: notation
+    titre: Lire l'heure, la notation 3-2
+    minutes: 5
+    critere: p0-d
+    but: Savoir à quel moment de la partie tu es, et comprendre les guides qui parlent de « 3-2 » ou de « 4-5 ».
+    etapes:
+      - texte: |
+          Une partie est découpée en **stages**, les grandes manches, et chaque stage en **rounds**.
+
+          Le jeu affiche en haut de l'écran deux chiffres séparés par un tiret. Le premier est le stage, le second le round dans ce stage.
+
+          `3-2` se lit « stage 3, round 2 » : le deuxième round de la troisième manche.
+      - choix:
+          q: Que veut dire `4-5` ?
+          options:
+            - Le 4e round du stage 5
+            - Le 5e round du stage 4
+            - Entre le niveau 4 et le niveau 5
+          bonne: 1
+          pourquoi: Le premier chiffre est toujours le stage, le second le round.
+      - texte: |
+          **Le stage 1 est à part.** Il sert d'échauffement : un carrousel à `1-1`, puis trois rounds contre des monstres, de `1-2` à `1-4`. Tu n'y affrontes aucun joueur.
+
+          **À partir du stage 2, tous les stages ont la même forme**, en 7 rounds :
+
+          - rounds 1, 2 et 3 : combat contre un joueur ;
+          - round 4 : **carrousel** ;
+          - rounds 5 et 6 : combat contre un joueur ;
+          - round 7 : **monstres**.
+      - choix:
+          q: Que se passe-t-il à `3-4` ?
+          options: ["Un combat contre un joueur", "Un carrousel", "Des monstres"]
+          bonne: 1
+          pourquoi: Le round 4 de chaque stage, à partir du stage 2, est un carrousel.
+      - choix:
+          q: Et à `2-7` ?
+          options: ["Un combat contre un joueur", "Un carrousel", "Des monstres"]
+          bonne: 2
+          pourquoi: Le round 7 est toujours un round de monstres. Ils donnent des composants d'objets et de l'or.
+      - texte: |
+          **Le carrousel.** Les 8 joueurs se retrouvent autour d'un cercle de champions qui tournent, chacun avec un objet. Chaque joueur en prend un. Ceux qui ont le moins de PV choisissent en premier.
+
+          **Les augments.** Trois fois par partie, tu choisis un bonus permanent parmi trois propositions. Dans les derniers sets, ces choix tombent à `2-1`, `3-2` et `4-2`. Le client français les appelle « optimisations ».
+      - choix:
+          q: Au carrousel, qui choisit en premier ?
+          options:
+            - Le joueur qui a le plus de PV
+            - Le joueur qui a le moins de PV
+            - Le joueur qui a le plus d'or
+          bonne: 1
+          pourquoi: Le carrousel aide ceux qui sont en difficulté. C'est aussi pour cela que perdre au début n'est pas dramatique.
+      - choix:
+          q: Un guide te dit « niveau 6 à 3-2 ». À quel moment est-ce ?
+          options:
+            - Au deuxième round du stage 3
+            - Au troisième round du stage 2
+            - Quand il te reste 32 PV
+          bonne: 0
+          pourquoi: Stage 3, round 2. C'est aussi le moment de ton deuxième augment.
+      - exercice:
+          gen: notation
+          n: 6
+          consigne: Six rounds tirés au hasard. Dis ce qui s'y passe.
+
+  - slug: or
+    titre: L'or, d'où il vient
+    minutes: 7
+    critere: p0-b
+    but: Savoir calculer ce que le jeu va te verser avant que ça tombe.
+    etapes:
+      - texte: |
+          L'or achète tout : les champions, les relances, les niveaux. Le joueur qui a le plus d'or utile au bon moment gagne. C'est la première chose à maîtriser, avant les compositions.
+
+          Entre deux rounds, le jeu te verse de l'or. Ce revenu a **quatre sources**, que tu additionnes.
+      - texte: |
+          **1. Le revenu de base : +5.** Tout le monde le touche, à chaque round, à partir de `2-2`. Pendant le stage 1 et à `2-1`, c'est un peu moins.
+
+          **2. Le combat gagné : +1.** Seulement contre un joueur. Une défaite ne rapporte rien par elle-même.
+      - texte: |
+          **3. Les intérêts : de +1 à +5.** Le jeu te récompense de garder de l'or. Il te verse **1 or par tranche de 10 or** que tu as en banque, avec un maximum de 5.
+
+          - de 0 à 9 or : rien
+          - de 10 à 19 or : +1
+          - de 20 à 29 or : +2
+          - de 30 à 39 or : +3
+          - de 40 à 49 or : +4
+          - 50 or et plus : +5, le maximum
+      - nombre:
+          q: Tu as 34 or en banque. Combien d'intérêts touches-tu ?
+          bonne: 3
+          unite: or
+          pourquoi: 34 or, c'est 3 tranches complètes de 10.
+      - nombre:
+          q: Tu as 72 or en banque. Combien d'intérêts touches-tu ?
+          bonne: 5
+          unite: or
+          pourquoi: Les intérêts sont plafonnés à 5. Au-dessus de 50 or, l'or en plus ne rapporte rien.
+      - texte: |
+          **4. Les séries : de +1 à +3.** Si tu gagnes plusieurs combats d'affilée, ou si tu en perds plusieurs d'affilée, le jeu ajoute un bonus. Le bonus est le même pour une série de victoires et pour une série de défaites.
+
+          - série de 3 ou 4 : +1
+          - série de 5 : +2
+          - série de 6 et plus : +3
+
+          Une série casse dès que le résultat change : une victoire après quatre défaites, et tu repars de zéro.
+      - choix:
+          q: Tu viens de perdre ton cinquième combat d'affilée. Quel est ton bonus de série ?
+          options: ["Rien, tu as perdu", "+1", "+2"]
+          bonne: 2
+          pourquoi: Une série de 5 paie +2, que ce soient des victoires ou des défaites.
+      - texte: |
+          **Exemple complet.** Tu as 28 or pendant le combat. Tu le gagnes, et c'est ta troisième victoire d'affilée.
+
+          - revenu de base : +5
+          - intérêts, 28 or donc la tranche 20-29 : +2
+          - combat gagné : +1
+          - série de 3 : +1
+
+          **Tu touches 9 or.**
+
+          En partie, survole ton or : le jeu affiche ce détail.
+      - nombre:
+          q: Tu as 12 or. Tu perds le combat, sans série en cours. Combien touches-tu ?
+          bonne: 6
+          unite: or
+          pourquoi: 5 de base + 1 d'intérêts. La défaite ne rapporte rien.
+      - nombre:
+          q: Tu as 50 or. Tu perds, et c'est ta cinquième défaite d'affilée. Combien touches-tu ?
+          bonne: 12
+          unite: or
+          pourquoi: 5 de base + 5 d'intérêts + 2 de série.
+      - exercice:
+          gen: revenu
+          n: 6
+          consigne: Six situations tirées au hasard. Calcule ce que tu touches.
+
+  - slug: dizaines
+    titre: Finir sur une dizaine
+    minutes: 5
+    but: Ne plus jamais perdre un or d'intérêts par inattention.
+    etapes:
+      - texte: |
+          Les intérêts se comptent par tranche de 10. À **19 or** tu touches 1 or d'intérêts. À **20 or** tu en touches 2. Un seul or de différence en banque, un or de plus à chaque round.
+
+          D'où le premier réflexe du jeu : **avant la fin du chrono, regarde ton or et finis sur une dizaine**.
+      - nombre:
+          q: Tu as 37 or. Combien peux-tu dépenser sans perdre d'intérêts ?
+          bonne: 7
+          unite: or
+          pourquoi: Tes intérêts restent à 3 tant que tu gardes 30 or. Tu as donc 7 or libres.
+      - texte: |
+          Deux façons d'arriver sur une dizaine :
+
+          - **Renoncer à un achat.** Tu as 21 or et la boutique te propose un champion à 2 or dont tu n'as pas vraiment besoin : tu le laisses.
+          - **Vendre un champion inutile.** Tu as 18 or et un champion à 2 or qui dort sur ton banc : tu le vends, tu passes à 20.
+
+          Un champion 1★ se revend **à son prix d'achat**. Garder une paire sur ton banc ne te coûte donc rien, tant que tu restes sur ta dizaine.
+      - choix:
+          q: Tu as 18 or et, sur ton banc, un champion 1★ à 2 or qui ne te sert pas. Que fais-tu avant la fin du round ?
+          options:
+            - Rien, 18 or c'est déjà bien
+            - Je le vends pour passer à 20 or
+            - Je relance la boutique
+          bonne: 1
+          pourquoi: À 20 or tu touches 2 or d'intérêts au lieu de 1. Le champion se revend à son prix, tu ne perds rien.
+      - texte: |
+          **Vise 50 or pendant le stage 3.** À 50 or, tu touches le maximum : 5 or d'intérêts à chaque round, en plus du reste.
+
+          L'or au-dessus de 50 ne rapporte rien de plus. Une fois à 50, tu dépenses ce qui dépasse, en XP ou en relances, et tu restes à 50.
+      - nombre:
+          q: Tu as 58 or. Combien peux-tu dépenser en gardant tes intérêts au maximum ?
+          bonne: 8
+          unite: or
+          pourquoi: Le maximum d'intérêts se touche à 50 or. Les 8 or au-dessus sont libres.
+      - choix:
+          q: Au stage 2, la boutique ne te propose rien d'utile. Que fais-tu ?
+          options:
+            - Je relance jusqu'à trouver une paire
+            - Je garde mon or
+            - J'achète quand même, pour remplir mon banc
+          bonne: 1
+          pourquoi: Au stage 2, on ne relance pas. Chaque or gardé te rapproche d'une tranche d'intérêts.
+      - exercice:
+          gen: or_libre
+          n: 6
+          consigne: Combien peux-tu dépenser sans perdre d'intérêts ?
+
+  - slug: composants
+    titre: Les 8 composants
+    minutes: 7
+    critere: p0-c
+    but: Savoir ce que donne chaque composant, et à qui le donner.
+    etapes:
+      - texte: |
+          Les objets pèsent autant que les champions. Un champion sans objets ne fait presque rien.
+
+          Tu reçois des **composants** : des moitiés d'objets. Ils viennent des monstres et du carrousel. **Deux composants forment un objet complet.** Un champion porte 3 objets au maximum.
+
+          Avant de parler d'objets, il faut savoir qui les porte.
+      - texte: |
+          **Deux rôles.** Ton plateau a deux moitiés.
+
+          - Devant, les **tanks** : des champions résistants, placés là pour encaisser les coups.
+          - Derrière, le **porteur**, « carry » en anglais : le champion qui inflige l'essentiel de tes dégâts.
+
+          Les objets offensifs vont sur le porteur. Les objets défensifs vont sur le tank.
+      - choix:
+          q: Qu'est-ce qu'un « porteur » ?
+          options:
+            - Le champion qui encaisse les coups devant
+            - Le champion qui fait l'essentiel de tes dégâts
+            - Le champion qui porte le plus d'objets, peu importe lequel
+          bonne: 1
+          pourquoi: Le porteur fait les dégâts, depuis l'arrière. Celui qui encaisse devant est le tank.
+      - texte: |
+          **Le mana.** Chaque champion a un sort. Sa barre de mana, la barre bleue sous sa barre de vie, se remplit quand il attaque et quand il reçoit des coups. Quand elle est pleine, il lance son sort tout seul.
+
+          **Deux types de dégâts.** Les dégâts **physiques** viennent surtout des coups normaux. Les dégâts **magiques** viennent de la plupart des sorts. Chaque porteur fait surtout l'un des deux.
+      - texte: |
+          **Les quatre composants offensifs**
+
+          - **Épée à deux mains** : dégâts d'attaque. Chaque coup frappe plus fort.
+          - **Arc courbe** : vitesse d'attaque. Plus de coups par seconde, donc aussi plus de mana.
+          - **Bâton trop grand** : puissance. Les sorts frappent plus fort.
+          - **Larme de la déesse** : mana. Le champion lance son premier sort plus tôt.
+      - texte: |
+          **Les trois composants défensifs**
+
+          - **Cotte de mailles** : armure. Réduit les dégâts physiques reçus.
+          - **Manteau négatron** : résistance magique. Réduit les dégâts magiques reçus.
+          - **Ceinture du géant** : PV. Utile contre tout.
+
+          **Et le huitième**
+
+          - **Gants d'entraînement** : chances de critique. Une chance que le coup frappe nettement plus fort.
+      - associer:
+          q: Associe chaque composant offensif à ce qu'il donne.
+          paires:
+            - ["Épée à deux mains", "Dégâts d'attaque"]
+            - ["Arc courbe", "Vitesse d'attaque"]
+            - ["Bâton trop grand", "Puissance"]
+            - ["Larme de la déesse", "Mana"]
+      - associer:
+          q: Même exercice avec les quatre autres.
+          paires:
+            - ["Cotte de mailles", "Armure"]
+            - ["Manteau négatron", "Résistance magique"]
+            - ["Ceinture du géant", "PV"]
+            - ["Gants d'entraînement", "Chances de critique"]
+      - texte: |
+          **À qui les donner.** Il y a deux familles de porteurs.
+
+          - Le **porteur physique** vit de ses coups : il veut des épées, des arcs et des gants.
+          - Le **porteur magique** vit de son sort : il veut des bâtons et des larmes.
+
+          Les cottes, les manteaux et les ceintures vont sur ton tank.
+
+          Tu n'as pas à connaître les recettes des objets complets pour l'instant. Le jeu les affiche quand tu examines un composant.
+      - choix:
+          q: Tu reçois un Bâton trop grand. Sur qui a-t-il le plus de chances de finir ?
+          options: ["Ton tank", "Ton porteur magique", "Ton porteur physique"]
+          bonne: 1
+          pourquoi: Le bâton donne de la puissance, qui renforce les sorts. C'est l'affaire du porteur magique.
+      - choix:
+          q: L'adversaire te tue surtout avec des sorts. Quel composant aide le plus ton tank ?
+          options: ["Cotte de mailles", "Manteau négatron", "Arc courbe"]
+          bonne: 1
+          pourquoi: Les sorts font en général des dégâts magiques, et le manteau donne de la résistance magique. La cotte protège des coups physiques.
+      - exercice:
+          gen: composant
+          n: 8
+          consigne: Un composant, une question. Huit fois.
+
+  - slug: boutique
+    titre: Niveaux et boutique
+    minutes: 7
+    but: Comprendre pourquoi ton niveau décide de ce que la boutique te propose.
+    etapes:
+      - texte: |
+          Ton niveau fait deux choses. Il fixe le nombre de champions que tu poses. Et il change **ce que la boutique te propose**.
+
+          Chaque case de la boutique est tirée au sort. À bas niveau, elle montre surtout des champions à 1 or. Plus tu montes, plus elle montre des champions chers, qui sont aussi les plus forts.
+      - texte: |
+          **Comment on monte de niveau.** Tu gagnes 2 XP gratuits à chaque round. Tu peux aussi **acheter 4 XP pour 4 or**, autant de fois que tu veux.
+
+          Les premiers niveaux coûtent peu, les derniers très cher : passer du niveau 8 au niveau 9 demande environ 50 or.
+      - choix:
+          q: Que te donne un achat d'XP ?
+          options: ["2 XP pour 2 or", "4 XP pour 4 or", "Un niveau entier pour 4 or"]
+          bonne: 1
+          pourquoi: 4 XP pour 4 or. Au début, un seul achat peut suffire à gagner un niveau. Plus tard, il en faut beaucoup.
+      - texte: |
+          **Ce que la boutique propose, niveau par niveau.** Voici la chance, pour une case de la boutique, de montrer un champion de chaque coût.
+
+          | Niveau | 1 or | 2 or | 3 or | 4 or | 5 or |
+          |---|---|---|---|---|---|
+          | 5 | 45 % | 33 % | 20 % | 2 % | · |
+          | 6 | 30 % | 40 % | 25 % | 5 % | · |
+          | 7 | 16 % | 30 % | 43 % | 10 % | 1 % |
+          | 8 | 15 % | 20 % | 32 % | 30 % | 3 % |
+          | 9 | 10 % | 17 % | 25 % | 33 % | 15 % |
+
+          Ces chiffres viennent des tables du set 18 et de la version de test du set 19. Le jeu affiche les vrais : survole ton niveau.
+      - choix:
+          q: Tu cherches un champion à 4 or. À quel niveau la boutique commence-t-elle vraiment à en proposer ?
+          options: ["Niveau 6", "Niveau 7", "Niveau 8"]
+          bonne: 2
+          pourquoi: Au niveau 8, chaque case a 30 % de chances de montrer un champion à 4 or, contre 10 % au niveau 7.
+      - texte: |
+          **Comment lire ces chiffres.** Ta boutique a 5 cases, tirées séparément.
+
+          Au niveau 7, chaque case a 10 % de chances de montrer un champion à 4 or : tu en vois en moyenne un toutes les deux boutiques. Au niveau 8, c'est 30 % par case, soit trois toutes les deux boutiques.
+
+          À or égal, relancer au niveau 8 te montre donc **trois fois plus** de champions à 4 or qu'au niveau 7. D'où la règle : **relance au niveau où se trouvent les champions que tu cherches, pas avant.**
+      - choix:
+          q: Tu es niveau 7 avec 40 or et tu veux ton porteur à 4 or. Quel est le meilleur usage de ton or ?
+          options:
+            - Tout relancer maintenant
+            - Monter au niveau 8, puis relancer
+            - Acheter tous les champions à 1 or de la boutique
+          bonne: 1
+          pourquoi: Au niveau 8, chaque relance te montre trois fois plus de champions à 4 or. Tu paies le niveau une fois, et toutes tes relances valent plus.
+      - texte: |
+          **Le pool commun.** Les copies de chaque champion sont limitées et partagées entre les 8 joueurs : 30 copies par champion à 1 or, 25 à 2 or, 18 à 3 or, 10 à 4 or et 9 à 5 or.
+
+          Si deux autres joueurs collectionnent le même champion à 4 or que toi, il reste très peu de copies dans la boutique de chacun. On dit que le champion est « contesté ».
+      - nombre:
+          q: Combien de copies de chaque champion à 4 or existe-t-il pour toute la partie ?
+          bonne: 10
+          unite: copies
+          pourquoi: "10 copies pour les 8 joueurs. Un 2★ en demande 3 : à trois joueurs sur le même champion, personne n'est servi."
+      - exercice:
+          gen: boutique
+          n: 5
+          consigne: Cinq questions sur la table, que tu peux garder sous les yeux.

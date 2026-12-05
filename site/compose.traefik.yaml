@@ -1,0 +1,31 @@
+# Site public derrière Traefik, en HTTPS (certificat Let's Encrypt).
+# S'ajoute à compose.yaml : dans .env,
+#   COMPOSE_FILE=compose.yaml:compose.traefik.yaml
+#   COACH_ENV=production
+#   COACH_HOST=coach.exemple.org
+#
+# Jamais éprouvé en conditions réelles : à essayer avant d'y inviter des joueurs.
+# La redirection de HTTP vers HTTPS se règle sur le point d'entrée de Traefik, pas ici.
+#
+# COACH_TRAEFIK_NETWORK    : le réseau Docker de Traefik (« traefik-net » par défaut). Il doit déjà exister.
+# COACH_TRAEFIK_ENTRYPOINT : son point d'entrée HTTPS (« websecure » par défaut).
+# COACH_TRAEFIK_RESOLVER   : son résolveur de certificats (« myresolver » par défaut).
+
+services:
+  web:
+    ports: !reset []                         # tout passe par Traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${COACH_TRAEFIK_NETWORK:-traefik-net}"
+      - "traefik.http.routers.coach-tft.rule=Host(`${COACH_HOST:?Indique COACH_HOST dans .env : le nom public du site}`)"
+      - "traefik.http.routers.coach-tft.entrypoints=${COACH_TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.coach-tft.tls.certresolver=${COACH_TRAEFIK_RESOLVER:-myresolver}"
+      - "traefik.http.services.coach-tft.loadbalancer.server.port=8000"
+    networks:
+      - default
+      - traefik
+
+networks:
+  traefik:
+    name: ${COACH_TRAEFIK_NETWORK:-traefik-net}
+    external: true

@@ -1,0 +1,281 @@
+# Phase 3 : de Platine à Émeraude. Même format que phase0.yaml.
+
+phase: 3
+titre: De Platine à Émeraude
+sous_titre: Platine → Émeraude
+resume: La différence se fait sur l'information, qui joue quoi et ce que la partie te donne.
+lecons:
+
+  - slug: scouter
+    titre: Faire le tour des plateaux
+    minutes: 6
+    critere: p3-a
+    but: Prendre l'habitude de regarder les autres joueurs, aux bons moments, en vingt secondes.
+    etapes:
+      - texte: |
+          À ce rang, tes adversaires savent économiser et monter de niveau. Ce qui les sépare, c'est l'information.
+
+          Regarder les plateaux adverses s'appelle **scouter**. Tu cliques sur les portraits à droite de l'écran, et tu visites chaque plateau l'un après l'autre. C'est l'habitude qui sépare les joueurs Platine des joueurs Diamant.
+      - nombre:
+          q: Au début d'une partie, combien de plateaux adverses y a-t-il à regarder ?
+          bonne: 7
+          unite: plateaux
+          pourquoi: Vous êtes 8 joueurs. À deux ou trois secondes par plateau, le tour complet prend vingt secondes.
+      - texte: |
+          **Trois choses à regarder, pas plus.**
+
+          1. **Qui joue les mêmes champions que toi.** Surtout ton porteur.
+          2. **Qui est le plus fort du salon.** C'est contre lui que tu perdras le plus de PV.
+          3. **Où chacun place son porteur.** Tu en auras besoin pour te positionner.
+
+          Tu ne cherches pas à tout retenir. Tu réponds à ces trois questions.
+      - texte: |
+          **Quand faire le tour complet.**
+
+          - À `2-1`, pour voir qui démarre fort.
+          - À `3-2`, au moment où tu choisis ta compo.
+          - À `4-1`, juste avant ta grosse série de relances.
+
+          Et au stage 5, tu regardes tes adversaires possibles **avant chaque combat**.
+
+          **Le bon moment dans le round : pendant le combat.** Tes champions se battent seuls, tu n'as rien à faire. C'est du temps gratuit.
+      - choix:
+          q: À quel moment d'un round le tour des plateaux te coûte-t-il le moins ?
+          options:
+            - Pendant la préparation, avant d'acheter
+            - Pendant le combat
+            - Pendant le carrousel
+          bonne: 1
+          pourquoi: Pendant le combat, tu ne peux rien faire sur ton plateau. Pendant la préparation, chaque seconde sert à acheter et à placer.
+      - choix:
+          q: À quels rounds fais-tu un tour complet des plateaux ?
+          options:
+            - "`1-2`, `1-3` et `1-4`"
+            - "`2-1`, `3-2` et `4-1`"
+            - Seulement au stage 5
+          bonne: 1
+          pourquoi: Le début des combats, le choix de la compo, et la veille de ta série de relances. Trois moments où l'information change ta décision.
+      - choix:
+          q: Tu t'apprêtes à relancer au niveau 8 pour ton porteur à 4 or. Que vérifies-tu juste avant ?
+          options:
+            - Combien de copies de mon porteur sont déjà chez les autres
+            - Le nombre de PV du premier du salon
+            - Rien, je n'ai pas le temps
+          bonne: 0
+          pourquoi: Il n'existe que 10 copies d'un champion à 4 or. Si la moitié est déjà prise, ta série de relances a peu de chances d'aboutir.
+      - texte: |
+          **Ce que tu fais de l'information.**
+
+          - Deux joueurs sur tes champions avant `3-2` : tu changes de direction. C'est la leçon suivante.
+          - Un joueur beaucoup plus fort que les autres : n'essaie pas de le battre au stage 3, vise la deuxième place du salon.
+          - Un porteur adverse dans le coin gauche : tu sais où mettre ton tank.
+
+          **Pour valider le critère**, le bilan te demande après chaque partie : savais-tu qui te contestait avant le stage 4 ?
+      - choix:
+          q: "À `3-2`, tu vois ton porteur chez deux autres joueurs. Que fais-tu ?"
+          options:
+            - Je continue, ma compo est la meilleure
+            - Je change de direction maintenant
+            - J'attends le stage 4 pour décider
+          bonne: 1
+          pourquoi: À trois sur 10 copies, personne ne trouve son 2★. Changer à 3-2 ne coûte presque rien. Au stage 4, c'est trop tard.
+
+  - slug: conteste
+    titre: Fuir une compo contestée
+    minutes: 7
+    critere: p3-b
+    but: Compter les copies qui restent, et changer de compo à temps sans perdre ton or.
+    etapes:
+      - texte: |
+          Les copies de chaque champion sont limitées et partagées entre les 8 joueurs :
+
+          | Coût | 1 or | 2 or | 3 or | 4 or | 5 or |
+          |---|---|---|---|---|---|
+          | Copies | 30 | 25 | 18 | 10 | 9 |
+
+          Chaque copie posée sur un plateau ou gardée sur un banc sort de ce stock. **Être contesté**, c'est partager ce stock avec quelqu'un qui cherche le même champion que toi.
+      - nombre:
+          q: Ton porteur à 4 or existe en 10 copies. Un adversaire en a 3, un autre 2. Combien en reste-t-il dans le stock ?
+          bonne: 5
+          unite: copies
+          pourquoi: 10 moins 3 moins 2. Il t'en faut 3 pour un 2★, et vous êtes trois à piocher dans ces 5 copies.
+      - nombre:
+          q: Un champion à 3 or existe en 18 copies. Deux adversaires l'ont chacun en 2★. Combien en reste-t-il ?
+          bonne: 12
+          unite: copies
+          pourquoi: "Un 2★ contient 3 copies. 18 moins 6. Un 3★ en demande 9 : c'est encore possible, mais serré."
+      - texte: |
+          **La règle.**
+
+          - **Deux autres joueurs** sur tes champions avant `3-2` : tu changes de compo.
+          - **Un seul autre joueur** : tu peux rester si tu es en avance sur lui, c'est-à-dire si tu as plus de copies et plus d'or. Sinon, tu changes aussi.
+
+          Un champion contesté n'est pas interdit. Il est plus cher : tu dépenses plus d'or pour le trouver, et parfois tu ne le trouves pas.
+      - choix:
+          q: "À `3-2`, un seul adversaire collectionne ton porteur. Tu en as 2 copies, lui 1, et tu as plus d'or que lui. Que fais-tu ?"
+          options:
+            - Je change de compo par prudence
+            - Je reste, je suis en avance
+          bonne: 1
+          pourquoi: À un contre un et en avance, tu as de bonnes chances d'être servi le premier. C'est à lui de changer.
+      - texte: |
+          **Changer de compo s'appelle un pivot.** Il coûte peu si tu le fais bien :
+
+          - tes champions **1★ se revendent à leur prix** : aucune perte ;
+          - un champion 2★ ou 3★ qui coûte 2 or ou plus **perd 1 or** à la revente ;
+          - quand tu vends un champion, **ses objets reviennent** dans ta réserve.
+
+          **Vers quoi pivoter.** Vers une compo dont le porteur utilise les objets que tu as déjà posés : physique vers physique, magique vers magique. C'est pour cela que tu connais plusieurs compos.
+      - nombre:
+          q: Tu vends un champion à 3 or en 2★, soit 9 or de copies. Combien d'or récupères-tu ?
+          bonne: 8
+          unite: or
+          pourquoi: Un 2★ qui coûte 2 or ou plus perd 1 or à la revente. 9 moins 1.
+      - choix:
+          q: Tu as posé trois objets physiques et ta compo est contestée par deux joueurs. Vers quoi pivotes-tu ?
+          options:
+            - Vers ma compo à porteur magique
+            - Vers une autre compo à porteur physique
+            - Vers la compo du joueur le plus fort
+          bonne: 1
+          pourquoi: Tes objets sont ce que tu ne peux pas changer. Tu choisis la compo qui s'en sert.
+      - texte: |
+          **Quand pivoter.** Le plus tôt possible : avant `3-2`, tu n'as presque rien investi.
+
+          Au stage 4, on ne pivote plus par plaisir. On pivote seulement si la boutique te l'offre pendant tes relances : tu cherchais un porteur, tu trouves le 2★ d'un autre porteur du même type, tu le prends.
+
+          **Pour valider le critère**, il te faut une partie où tu as changé de compo en cours de route et fini dans le top 4.
+      - choix:
+          q: Stage 4, tu relances pour ton porteur physique et tu ne le trouves pas. La boutique te donne en 2★ un autre porteur physique. Que fais-tu ?
+          options:
+            - Je l'ignore, il n'est pas dans ma compo
+            - Je le joue avec mes objets
+          bonne: 1
+          pourquoi: Un porteur 2★ présent vaut mieux que le porteur prévu absent. Tes objets lui vont, puisqu'il est du même type.
+
+  - slug: augments
+    titre: Choisir ses augments
+    minutes: 6
+    but: Prendre l'augment qui sert ton plateau maintenant, pas celui qui a le plus beau texte.
+    etapes:
+      - texte: |
+          Un **augment** est un bonus permanent. Tu en choisis trois par partie, chacun parmi trois propositions de la même rareté : argent, or ou prismatique. Le client français les appelle « optimisations ».
+
+          Dans les derniers sets, les trois choix tombent à `2-1`, `3-2` et `4-2`, et tu peux relancer chaque proposition une fois.
+      - nombre:
+          q: Combien d'augments choisis-tu dans une partie ?
+          bonne: 3
+          unite: augments
+          pourquoi: Trois, et ils restent jusqu'à la fin. Un mauvais choix te suit toute la partie.
+      - texte: |
+          **Trois familles.**
+
+          - **Économie** : de l'or, de l'XP ou des relances. Fort au premier choix, parce que l'or rapporte longtemps. Faible au troisième : la partie est presque finie.
+          - **Combat** : des dégâts ou de la résistance pour ton plateau, quel qu'il soit. Le choix sûr.
+          - **Spécifique** : un bonus pour un trait, un champion ou un type d'objet. Très fort si tu joues déjà ce qu'il demande. Inutile sinon.
+      - choix:
+          q: "À `4-2`, ton troisième choix. Un augment d'économie ou un augment de combat ?"
+          options:
+            - Économie, l'or sert toujours
+            - Combat
+          bonne: 1
+          pourquoi: À 4-2, il reste peu de rounds pour que l'or rapporte. Tu veux de la puissance tout de suite.
+      - texte: |
+          **La règle.** Prends l'augment qui renforce **le plateau que tu as déjà**. Un augment moyen qui sert tout de suite bat un augment fort que tu n'activeras jamais.
+
+          **Au premier choix**, à `2-1`, évite les augments qui t'enferment dans un trait dont tu n'as aucun champion. Tu ne sais pas encore ce que la partie va te donner.
+      - choix:
+          q: "À `2-1`, deux propositions. Un augment très fort pour un trait dont tu n'as aucun champion, ou un augment de combat correct. Lequel prends-tu ?"
+          options:
+            - L'augment du trait, il est plus fort
+            - L'augment de combat
+          bonne: 1
+          pourquoi: L'augment du trait te force à trouver ses champions, contestés ou non. L'augment de combat sert quoi qu'il arrive.
+      - choix:
+          q: "À `3-2`, tu joues déjà quatre champions d'un trait, et on te propose l'augment de ce trait. Que fais-tu ?"
+          options:
+            - Je le prends
+            - Je préfère un augment d'économie
+          bonne: 0
+          pourquoi: C'est le cas où un augment spécifique est le meilleur choix. Tu joues déjà ce qu'il demande.
+      - texte: |
+          **Si aucune proposition ne te convient**, relance-les. Chaque proposition se relance une fois : ne valide jamais un mauvais trio sans avoir relancé.
+
+          **Le set 19** ajoute des augments qui donnent une quête liée à un trait. Les premières semaines, ignore-les, sauf si la quête se remplit toute seule avec ce que tu joues.
+
+          **Entre les parties**, les sites de statistiques classent les augments. Regarde ceux de tes compos, pas toute la liste.
+      - choix:
+          q: Les trois propositions ne servent pas ton plateau. Que fais-tu ?
+          options:
+            - Je prends la moins mauvaise
+            - Je relance chaque proposition avant de choisir
+          bonne: 1
+          pourquoi: Tu as droit à une relance par proposition. Trois nouvelles chances, sans rien payer.
+      - choix:
+          q: Quand un augment d'économie vaut-il le plus ?
+          options:
+            - Au premier choix
+            - Au troisième choix
+          bonne: 0
+          pourquoi: De l'or reçu au stage 2 rapporte des intérêts pendant toute la partie. Le même or au stage 4 n'a plus le temps de travailler.
+
+  - slug: pv
+    titre: Gérer ses PV
+    minutes: 6
+    but: Savoir quand tu peux te permettre de perdre un combat, et quand il faut dépenser.
+    etapes:
+      - texte: |
+          Tu commences avec 100 PV, et ils ne remontent presque jamais. Chaque défaite t'en retire.
+
+          **Une défaite ne coûte pas toujours le même prix.** Elle coûte peu au stage 2, davantage au stage 3, et beaucoup à partir du stage 4. Plus l'adversaire a de champions encore debout à la fin du combat, plus tu perds de PV.
+      - choix:
+          q: À quel moment une défaite te coûte-t-elle le plus de PV ?
+          options:
+            - Au stage 2
+            - Au stage 3
+            - Au stage 4 et après
+          bonne: 2
+          pourquoi: Les dégâts grandissent avec les stages. Une défaite du stage 2 est presque gratuite, une défaite du stage 5 peut t'éliminer.
+      - texte: |
+          **Tes PV sont un budget.** Tu peux en dépenser pour rester riche : perdre quelques combats du début en gardant ton or. Ce que tu ne peux pas faire, c'est dépenser les deux à la fois, tes PV et ton or.
+
+          Deux repères de coach :
+
+          - **au-dessus de 60 PV à l'entrée du stage 4**, tu es à l'aise : tu suis ton plan ;
+          - **sous 40 PV au stage 4**, tu n'as plus de budget : tu dépenses ton or tout de suite.
+      - choix:
+          q: Stage 3, tu as 78 PV et 46 or, et tu perds un combat sur deux. Dépenses-tu ton or pour gagner plus souvent ?
+          options:
+            - Oui, je déteste perdre des PV
+            - Non, je monte à 50 or, mes PV sont confortables
+          bonne: 1
+          pourquoi: À 78 PV, tu as du budget. Ton or te rapportera plus au stage 4 que quelques PV sauvés au stage 3.
+      - choix:
+          q: Stage 4, tu as 36 PV et 52 or. Que fais-tu ?
+          options:
+            - Je reste à 50 or, c'est la règle
+            - Je dépense maintenant pour arrêter de perdre
+          bonne: 1
+          pourquoi: Sous 40 PV au stage 4, tes PV valent plus que tes intérêts. Redevenir assez fort pour ne plus perdre s'appelle « stabiliser ».
+      - texte: |
+          **Les séries.** Perdre plusieurs combats d'affilée paie le même bonus qu'en gagner plusieurs d'affilée, et te donne la priorité au carrousel. Le prix se paie en PV.
+
+          **Le pire scénario est d'alterner** victoire et défaite : aucun bonus de série, et des PV perdus quand même.
+
+          Au stage 2, cherche donc un résultat net. Si ton plateau est fort, renforce-le pour tout gagner. S'il est faible, ne dépense pas ton or pour arracher une victoire isolée.
+      - choix:
+          q: Quel est le pire résultat sur les cinq combats du stage 2 ?
+          options:
+            - Cinq défaites
+            - Une victoire, une défaite, en alternance
+            - Cinq victoires
+          bonne: 1
+          pourquoi: Cinq défaites paient un bonus de série et la priorité au carrousel. L'alternance ne paie rien et coûte des PV.
+      - texte: |
+          **Accepter une défaite.** Certains combats sont perdus d'avance : le joueur le plus fort du salon, au stage 3. Ne casse pas ton économie pour un combat que tu perdras quand même.
+
+          **Ce que tu notes après une mauvaise partie :** à quel round tes PV ont fondu, et ce que tu avais en banque à ce moment-là. Si la réponse est « 30 PV et 50 or », tu as stabilisé trop tard.
+      - exercice:
+          gen: revenu
+          n: 4
+          consigne: Quatre calculs de revenu, pour que les bonus de série deviennent un réflexe.

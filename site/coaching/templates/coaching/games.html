@@ -1,0 +1,73 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}Parties{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Parties</h1>
+    <p>Ton journal. Une partie ne prouve rien : regarde tes chiffres sur 20 parties au moins.</p>
+  </div>
+  <a class="btn primary" href="{% url 'game_new' %}">{% icon "plus" 18 %}Noter une partie</a>
+</div>
+{% if not count %}
+<section class="card empty">
+  <h2>Aucune partie notée</h2>
+  <p>Après chaque partie, note ta place et réponds à quelques questions. Trente secondes, et le site sait où tu en es.</p>
+  <a class="btn primary" href="{% url 'game_new' %}">Noter ma première partie</a>
+</section>
+{% else %}
+<div class="stack">
+  {% if last20 %}
+  <section class="card">
+    <h2>Tes {{ last20.count }} dernière{{ last20.count|pl }} partie{{ last20.count|pl }} classée{{ last20.count|pl }}</h2>
+    <div class="tiles">
+      <div class="tile"><b>{{ last20.average|fr:2 }}</b><span>place moyenne (4,5 = tu stagnes)</span></div>
+      <div class="tile"><b>{{ last20.top4 }} %</b><span>de top 4</span></div>
+      <div class="tile"><b>{{ last20.low }} %</b><span>de 7e et 8e places</span></div>
+      <div class="tile"><b>{{ last20.wins }}</b><span>1re{{ last20.wins|pl }} place{{ last20.wins|pl }}</span></div>
+    </div>
+    {% place_bars last20.places %}
+    {% if all_ranked.count > last20.count %}<p class="help">Sur tes {{ all_ranked.count }} parties classées : place moyenne {{ all_ranked.average|fr:2 }}, {{ all_ranked.top4 }} % de top 4.</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if by_comp or causes %}
+  <div class="grid cols-2">
+    {% if by_comp %}<section class="card">
+      <h2>Par compo</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Compo</th><th class="n">Parties</th><th class="n">Place moy.</th><th class="n">Top 4</th></tr></thead>
+        <tbody>{% for c in by_comp %}<tr><td>{{ c.comp }}</td><td class="n">{{ c.count }}</td><td class="n">{{ c.average|fr:2 }}</td><td class="n">{{ c.top4 }} %</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>{% endif %}
+    {% if causes %}<section class="card">
+      <h2>Ce qui te coûte des parties</h2>
+      <p class="muted">Les causes que tu as notées pour tes places de 5e à 8e. La première de la liste est ton prochain point de travail.</p>
+      <ol>{% for label, n in causes %}<li>{{ label|typo }} <span class="num muted">× {{ n }}</span></li>{% endfor %}</ol>
+    </section>{% endif %}
+  </div>
+  {% endif %}
+
+  <section class="card">
+    <h2>Journal</h2>
+    <div class="tw"><table>
+      <thead><tr><th class="n">Place</th><th>Date</th><th>File</th><th>Compo</th><th>Rang</th><th>Cause</th><th></th></tr></thead>
+      <tbody>
+      {% for g in page %}
+        <tr class="{% if g.top4 %}good{% else %}bad{% endif %}">
+          <td class="n"><strong>{{ g.placement|place }}</strong></td>
+          <td>{{ g.played_on|date:"j M" }}</td>
+          <td>{{ g.get_queue_display }}</td>
+          <td>{{ g.comp|default:"–" }}</td>
+          <td>{{ g.rank_label|default:"–" }}</td>
+          <td>{% if g.cause %}{{ g.get_cause_display|typo }}{% if g.cause_note %}<br><span class="muted">{{ g.cause_note|typo }}</span>{% endif %}{% elif not g.top4 %}<span class="muted">à écrire</span>{% else %}–{% endif %}</td>
+          <td><a href="{% url 'game_edit' g.pk %}" aria-label="Modifier la partie du {{ g.played_on|date:'j F' }}">{% icon "edit" 16 %}</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% if page.has_other_pages %}<p class="row">{% if page.has_previous %}<a class="btn small" href="?page={{ page.previous_page_number }}">Plus récentes</a>{% endif %}<span class="muted">page {{ page.number }} sur {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn small" href="?page={{ page.next_page_number }}">Plus anciennes</a>{% endif %}</p>{% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

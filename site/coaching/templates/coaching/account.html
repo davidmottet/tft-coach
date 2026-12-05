@@ -1,0 +1,35 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}Mon compte{% endblock %}
+{% block main_class %} class="narrow"{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Mon compte</h1>
+    <p>Connecté sous le nom <strong>{{ user.get_username }}</strong>, depuis le {{ user.date_joined|date:"j F Y" }}.</p>
+  </div>
+</div>
+<section class="card" style="margin-bottom:1rem">
+  <h2>Ce que le site garde</h2>
+  <p>Ton nom d’utilisateur, l’empreinte de ton mot de passe (jamais le mot de passe lui-même), et ce que tu notes ici : {{ lessons_done }} leçon{{ lessons_done|pl }} validée{{ lessons_done|pl }}, {{ runs }} série{{ runs|pl }} d’entraînement, {{ games_count }} partie{{ games_count|pl }}. Rien d’autre, et personne d’autre que toi ne le voit.</p>
+</section>
+<section class="card" style="margin-bottom:1rem">
+  <h2>Changer de mot de passe</h2>
+  <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="password">
+    {{ password_form.non_field_errors }}
+    <div class="form-row"><label for="id_old_password">Mot de passe actuel</label>{{ password_form.old_password }}{{ password_form.old_password.errors }}</div>
+    <div class="form-row"><label for="id_new_password1">Nouveau mot de passe</label>{{ password_form.new_password1 }}{{ password_form.new_password1.errors }}
+      <p class="help">10 caractères au moins.</p></div>
+    <div class="form-row"><label for="id_new_password2">Le même, pour vérifier</label>{{ password_form.new_password2 }}{{ password_form.new_password2.errors }}</div>
+    <button class="btn">Changer le mot de passe</button>
+  </form>
+</section>
+<section class="card danger-zone">
+  <h2>Supprimer mon compte</h2>
+  <p>Ton compte, tes leçons validées, tes séries et toutes tes parties notées sont effacés tout de suite. Il n’y a pas de retour en arrière.</p>
+  <form method="post" novalidate data-confirm="Supprimer ton compte et tout ce que tu as noté ? C’est définitif.">{% csrf_token %}<input type="hidden" name="action" value="delete">
+    <div class="form-row"><label for="id_password">Ton mot de passe, pour confirmer</label>{{ delete_form.password }}{{ delete_form.password.errors }}</div>
+    <button class="btn danger">Supprimer mon compte</button>
+  </form>
+</section>
+{% endblock %}

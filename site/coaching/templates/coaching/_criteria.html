@@ -1,0 +1,26 @@
+{% load coach %}<ul class="crit-list">
+{% for c in criteria %}
+  <li{% if c.done %} class="done"{% endif %}>
+    <span class="tick" aria-hidden="true" title="{% if c.done %}Validé par le site{% else %}Se remplit tout seul quand le critère est validé{% endif %}">{% icon "check" 14 %}</span>
+    <div>
+      <details>
+        <summary>
+          <span class="label">{{ c.label|typo }}<span class="sr">{% if c.done %} (validé){% else %} (pas encore validé){% endif %}</span></span>
+          {% icon "chevron" 16 %}
+          <span class="state">{{ c.progress|typo }}</span>
+        </summary>
+        <div>
+          {% if c.meaning %}<p>{{ c.meaning|mdi }}</p>{% endif %}
+          <p><strong>Comment il se valide.</strong> {{ c.measure|mdi }}</p>
+          {% if not c.done %}<p><a class="btn small" href="{{ c.url }}">{{ c.todo|typo }} {% icon "arrow" 16 %}</a></p>{% endif %}
+        </div>
+      </details>
+      {% if c.id == "p0-a" %}
+      <form method="post" action="{% url 'declare' 'tutoriel' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+        {% if tutorial_done %}<input type="hidden" name="undo" value="1"><button class="btn small quiet">Finalement, je n’ai pas fait le tutoriel</button>
+        {% else %}<button class="btn small">J’ai fini le tutoriel du jeu</button>{% endif %}
+      </form>{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>

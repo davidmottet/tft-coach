@@ -1,0 +1,270 @@
+# Phase 4 : d'Émeraude à Diamant. Même format que phase0.yaml.
+
+phase: 4
+titre: D'Émeraude à Diamant
+sous_titre: Émeraude → Diamant
+resume: Tu gagnes en jouant ce que la partie t'offre, même si tu avais prévu autre chose.
+lecons:
+
+  - slug: flex
+    titre: Jouer flexible
+    minutes: 6
+    critere: p4-a
+    but: Choisir ta compo parmi cinq ou six, d'après ce que la partie te donne.
+    etapes:
+      - texte: |
+          À ce rang, tout le monde connaît les compos fortes. Deux façons de jouer s'opposent.
+
+          - **Forcer** : jouer une compo décidée avant la partie, quoi qu'il arrive.
+          - **Jouer flexible**, ou « flex » : adapter ta compo à tes composants, à tes augments et à ta boutique.
+
+          Forcer marche tant que personne d'autre ne veut la même chose. À ce rang, quelqu'un la veut toujours.
+      - choix:
+          q: Que veut dire « forcer » une compo ?
+          options:
+            - La jouer quoi qu'il arrive, décidée avant la partie
+            - La monter très vite au niveau 9
+            - Obliger un adversaire à en changer
+          bonne: 0
+          pourquoi: Forcer, c'est ignorer ce que la partie te donne. C'était la bonne méthode pour apprendre, ce n'est plus la bonne pour monter.
+      - texte: |
+          **Ce qu'il te faut.** Cinq ou six compos que tu sais jouer, qui couvrent tous les cas :
+
+          - deux à porteur physique ;
+          - deux à porteur magique ;
+          - une ou deux reroll.
+
+          Avec cela, n'importe quelle série de composants te mène quelque part.
+      - texte: |
+          **La méthode.**
+
+          1. **Au stage 2**, tu joues le plateau le plus fort, sans penser à ta compo finale. Tes objets vont sur un porteur temporaire du bon type.
+          2. **À `3-2`**, tu comptes les conditions remplies pour chacune de tes compos : mes objets lui vont-ils ? mon augment l'aide-t-il ? ai-je déjà de ses champions ? quelqu'un d'autre la joue-t-il ?
+          3. Tu prends celle qui coche le plus de cases, **pas celle qui a les meilleures statistiques**.
+      - choix:
+          q: "À `3-2`, deux possibilités. La compo A va avec tes objets et personne ne la joue. La compo B a de meilleures statistiques, mais deux joueurs sont dessus. Laquelle prends-tu ?"
+          options: ["A", "B"]
+          bonne: 0
+          pourquoi: Les statistiques d'une compo supposent que tu trouves ses champions. À trois dessus, tu ne les trouveras pas.
+      - choix:
+          q: Stage 2. Tu as un champion à 1 or en 2★ qui n'est dans aucune de tes compos, et un champion à 3 or en 1★ que tu joueras plus tard. Une seule place sur le plateau. Lequel poses-tu ?
+          options:
+            - Le champion à 3 or, il est dans ma compo
+            - Le 2★ à 1 or, il est plus fort maintenant
+          bonne: 1
+          pourquoi: Au stage 2, tu joues la force du moment. Le champion à 3 or attend sur le banc, ou tu le revends sans perte.
+      - texte: |
+          **Flexible ne veut pas dire girouette.** Changer de compo trois fois dans la même partie est une des erreurs qui coûtent le plus de LP : chaque changement te fait revendre des 2★ à perte et relancer pour rien.
+
+          Le bon rythme : **une décision à `3-2`**, et **un ajustement possible** pendant ta série de relances, si la boutique t'offre un autre porteur du même type.
+      - choix:
+          q: Combien de fois changes-tu de direction dans une partie bien jouée ?
+          options:
+            - À chaque boutique intéressante
+            - Une décision à 3-2, un ajustement possible pendant mes relances
+            - Jamais, je garde mon plan de départ
+          bonne: 1
+          pourquoi: Assez pour suivre la partie, pas assez pour jeter ton or. Chaque changement de plus se paie en or et en PV.
+      - nombre:
+          q: Pour valider le critère, combien de compos différentes dois-tu avoir jouées sur tes 10 dernières parties, au minimum ?
+          bonne: 4
+          unite: compos
+          pourquoi: Quatre compos sur dix parties montrent que tu choisis pendant la partie. Note toujours le même nom pour la même compo.
+
+  - slug: series
+    titre: Décider de sa série au stage 2
+    minutes: 7
+    but: Choisir à 2-1 entre gagner et perdre, et t'y tenir jusqu'aux monstres.
+    etapes:
+      - texte: |
+          Le stage 2 compte **cinq combats contre des joueurs** : `2-1`, `2-2`, `2-3`, `2-5` et `2-6`. Ce que tu y gagnes en or dépend moins du nombre de victoires que de leur enchaînement.
+
+          Rappel des bonus de série : +1 pour une série de 3 ou 4, +2 pour une série de 5, +3 à partir de 6. Victoires ou défaites, le bonus est le même.
+      - nombre:
+          q: Tu gagnes les cinq combats du stage 2. Combien d'or de série touches-tu en tout sur ces cinq rounds ?
+          bonne: 4
+          unite: or
+          pourquoi: Rien après les deux premiers, +1 après le troisième, +1 après le quatrième, +2 après le cinquième.
+      - nombre:
+          q: Et combien d'or de victoire, sur ces cinq combats gagnés ?
+          bonne: 5
+          unite: or
+          pourquoi: 1 or par combat gagné contre un joueur. Avec les 4 or de série, une série de victoires rapporte 9 or sur le stage.
+      - texte: |
+          **Trois scénarios sur le stage 2.**
+
+          - **Cinq victoires** : 9 or, et tu gardes tous tes PV.
+          - **Cinq défaites** : 4 or de série, la priorité au carrousel de `2-4`, et quelques PV perdus. Les défaites du stage 2 coûtent peu.
+          - **Alternance** : 2 ou 3 or de victoire, aucun bonus, pas de priorité, et des PV perdus quand même.
+
+          Le troisième scénario est le pire. C'est pourtant celui de la plupart des joueurs, parce qu'ils ne décident pas.
+      - texte: |
+          **Tu décides à `2-1`, d'après ton plateau.**
+
+          - **Plateau fort**, avec deux ou trois 2★ et un bon augment de combat : tu joues la **série de victoires**. Niveau 4 à `2-1`, niveau 5 à `2-5`, tes objets posés tôt.
+          - **Plateau faible**, sans paire ni objet : tu joues la **série de défaites**, que les guides appellent « open fort ». Tu ne dépenses rien pour te renforcer et tu gardes ton or.
+
+          Puis tu tiens ton choix jusqu'au round de monstres `2-7`.
+      - choix:
+          q: "À `2-1`, tu as trois champions en 2★ et un augment de combat. Quel plan annonces-tu ?"
+          options:
+            - La série de victoires
+            - La série de défaites
+            - Je verrai round par round
+          bonne: 0
+          pourquoi: Ton plateau est plus fort que la moyenne du salon. Tu investis un peu pour tout gagner.
+      - choix:
+          q: "Tu joues la série de défaites. À `2-3`, la boutique te donne une paire qui ferait un 2★. Que fais-tu ?"
+          options:
+            - Je l'achète et je la pose, un 2★ ne se refuse pas
+            - Je l'achète et je la laisse sur le banc
+            - Je ne l'achète pas
+          bonne: 1
+          pourquoi: La paire a de la valeur, tu la prends. Mais posée, elle pourrait te faire gagner un combat par accident et casser ta série.
+      - texte: |
+          **Sortir d'une série de défaites.** Elle n'a de sens que si tu rebondis. Au stage 3, tu as plus d'or que les autres et tu as choisi tôt au carrousel : tu poses tout, tu montes de niveau, tu redeviens fort.
+
+          Si tu continues de perdre au stage 3, tu n'es plus en « open fort ». Tu es en train de perdre la partie.
+
+          **La limite.** Une série de défaites se joue avec un plateau qui perd de peu. Un plateau vide te coûte trop de PV, même au stage 2.
+      - choix:
+          q: Tu sors du stage 2 avec cinq défaites, 70 PV et beaucoup d'or. Que fais-tu au stage 3 ?
+          options:
+            - Je continue de perdre pour garder mon bonus
+            - Je dépense pour redevenir fort
+          bonne: 1
+          pourquoi: Les défaites du stage 3 coûtent plus de PV. L'or que tu as gagné en perdant sert maintenant à arrêter de perdre.
+      - exercice:
+          gen: revenu
+          n: 3
+          consigne: Trois calculs de revenu avec des séries.
+
+  - slug: fast-9
+    titre: Le plan fast 9
+    minutes: 6
+    but: Reconnaître les parties où tu peux viser le niveau 9 et les champions à 5 or.
+    etapes:
+      - texte: |
+          Le troisième plan du jeu s'appelle **fast 9**. Tu traverses le niveau 8 presque sans relancer, et tu atteins le **niveau 9 au stage 5** pour jouer des champions à 5 or.
+
+          C'est le plan le plus fort quand il aboutit, et le plus gourmand : il demande de l'or et des PV que tu n'as pas dans la plupart des parties.
+      - texte: |
+          **Ce que le niveau 9 change.**
+
+          | Niveau | 4 or | 5 or |
+          |---|---|---|
+          | 8 | 30 % | 3 % |
+          | 9 | 33 % | 15 % |
+
+          Au niveau 8, tu croises un champion à 5 or de temps en temps. Au niveau 9, chaque case a 15 % de chances d'en montrer un : cinq fois plus.
+
+          **Le prix.** Passer du niveau 8 au niveau 9 demande environ 50 or.
+      - choix:
+          q: Au niveau 9, quelle est la chance, pour une case de la boutique, de montrer un champion à 5 or ?
+          options: ["3 %", "10 %", "15 %", "30 %"]
+          bonne: 2
+          pourquoi: 15 % au niveau 9, contre 3 % au niveau 8. C'est la raison d'être du plan.
+      - choix:
+          q: Tu es niveau 8 et tu veux un champion à 5 or. Est-ce le bon niveau pour relancer ?
+          options:
+            - Oui, on peut en trouver dès le niveau 8
+            - Non, à 3 % par case je gaspille mon or
+          bonne: 1
+          pourquoi: À 3 % par case, il faut en moyenne près de sept boutiques pour en voir un seul. Au niveau 8, tu les croises, tu ne les cherches pas.
+      - texte: |
+          **Les conditions.** Il te les faut toutes :
+
+          - tu es **riche** : 50 or ou plus en arrivant au niveau 8 ;
+          - tu as **beaucoup de PV** : plus de 50 à l'entrée du stage 5, souvent grâce à une série de victoires ;
+          - ton plateau **tient sans relancer** : tu ne perds pas de PV pendant que tu économises.
+
+          **Le déroulé.** Niveau 8 à `4-2`. Tu ne relances que le strict nécessaire pour tenir. Niveau 9 à `5-1` ou `5-2`. Là, tu relances.
+      - choix:
+          q: "À `4-5`, tu es niveau 8, 82 PV, 60 or, et tu gagnes tes combats. Que fais-tu ?"
+          options:
+            - Je relance tout au niveau 8
+            - Je garde mon or et je monte niveau 9 au stage 5
+          bonne: 1
+          pourquoi: Riche, en bonne santé, un plateau qui tient. Les trois conditions sont réunies.
+      - choix:
+          q: "À `4-2`, tu es niveau 8, 45 PV, 30 or, et tu perds tes combats. Vises-tu le niveau 9 ?"
+          options:
+            - Oui, les champions à 5 or me sauveront
+            - Non, je relance au niveau 8
+          bonne: 1
+          pourquoi: Aucune des conditions n'est réunie. Tu serais éliminé avant d'avoir payé le niveau 9.
+      - texte: |
+          **Savoir renoncer.** Le fast 9 se décide au stage 4, et se confirme à chaque round. Si tu passes sous 50 PV, ou si tu te mets à perdre, tu redeviens un plan standard : tu relances au niveau 8, tout de suite.
+
+          **Au niveau 9**, un champion à 5 or en 1★ est déjà fort. Il n'en existe que 9 copies de chacun : ne dépense pas tout ton or à chercher un 2★.
+      - nombre:
+          q: Combien de copies de chaque champion à 5 or existe-t-il pour les 8 joueurs ?
+          bonne: 9
+          unite: copies
+          pourquoi: Neuf copies. Un 2★ en demande 3, soit un tiers du stock.
+      - exercice:
+          gen: boutique
+          n: 3
+          consigne: Trois questions sur la table de la boutique.
+
+  - slug: fin-de-partie
+    titre: Le positionnement de fin de partie
+    minutes: 6
+    critere: p4-b
+    but: Repositionner avant chaque combat du stage 5, d'après le plateau d'en face.
+    etapes:
+      - texte: |
+          Au stage 5, il reste quatre ou cinq joueurs, et leurs plateaux se valent. Entre deux plateaux de force égale, **c'est le placement qui décide du combat**.
+
+          Jusqu'ici, tu plaçais ton plateau une fois et tu n'y touchais plus. À partir du stage 5, tu le replaces **avant chaque combat**.
+      - choix:
+          q: À partir du stage 5, quand repositionnes-tu ton plateau ?
+          options:
+            - Une fois, au début du stage
+            - Avant chaque combat
+            - Seulement après une défaite
+          bonne: 1
+          pourquoi: Tu ne joues pas contre le même adversaire d'un round à l'autre, et lui aussi bouge. Un placement vieux d'un round est déjà faux.
+      - texte: |
+          **Contre qui te placer.** Tant qu'il reste plusieurs joueurs, tu ne sais pas qui tu vas affronter. Mais le jeu évite de t'opposer deux fois de suite au même joueur : tes adversaires les plus probables sont ceux que tu n'as pas affrontés récemment.
+
+          Tu regardes leurs plateaux, et tu te places contre **la menace la plus dangereuse** parmi eux.
+      - texte: |
+          **Trois vérifications.**
+
+          1. **Où est leur porteur ?** Ton tank principal et tes contrôles vont de son côté.
+          2. **Ont-ils un champion qui saute ou qui tire sur la dernière rangée ?** Ton porteur change de coin.
+          3. **Ont-ils de gros dégâts de zone ?** Tu laisses une case entre tes champions fragiles.
+      - choix:
+          q: Un adversaire probable a un champion qui saute sur la dernière rangée, côté gauche. Ton porteur est dans le coin gauche. Que fais-tu ?
+          options:
+            - Je passe mon porteur dans le coin droit
+            - Je mets deux tanks devant lui
+            - Rien, c'est mon placement habituel
+          bonne: 0
+          pourquoi: Un champion qui saute passe par-dessus tes tanks. La parade simple est de ne plus être là où il atterrit.
+      - choix:
+          q: L'adversaire a un sort de zone très fort. Tes trois champions fragiles sont collés dans un coin. Que fais-tu ?
+          options:
+            - Je les laisse, ils se protègent entre eux
+            - Je les espace d'une case
+          bonne: 1
+          pourquoi: Collés, un seul sort les touche tous les trois. Espacés, il n'en touche qu'un.
+      - texte: |
+          **Bouge au dernier moment.** Les autres te regardent aussi. Si tu te places à vingt secondes de la fin, ton adversaire a le temps de répondre. Prépare ton mouvement, et fais-le dans les dernières secondes du chrono.
+
+          **Quand il ne reste que deux joueurs**, tu sais exactement qui tu affrontes. Tu te places uniquement contre lui, et tu regardes où il met son porteur jusqu'à la dernière seconde.
+      - choix:
+          q: Quel est le meilleur moment pour faire ton dernier déplacement ?
+          options:
+            - Dès le début de la préparation
+            - Dans les dernières secondes du chrono
+          bonne: 1
+          pourquoi: Si tu bouges tôt, l'adversaire voit ton placement et s'adapte. Au dernier moment, il n'a plus le temps.
+      - choix:
+          q: Il reste deux joueurs, toi et un adversaire. Contre qui te places-tu ?
+          options:
+            - Contre un plateau moyen, par prudence
+            - Uniquement contre lui
+          bonne: 1
+          pourquoi: Tu connais ton adversaire. Tout ton placement se règle sur son plateau, et sur rien d'autre.

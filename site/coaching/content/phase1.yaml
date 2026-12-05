@@ -1,0 +1,374 @@
+# Phase 1 : de Fer à Or. Même format que phase0.yaml.
+
+phase: 1
+titre: De Fer à Or
+sous_titre: Fer → Or
+resume: Une économie propre et un plateau en 2★ suffisent pour finir dans le top 4.
+lecons:
+
+  - slug: plan-standard
+    titre: Le plan standard, stage par stage
+    minutes: 8
+    but: Savoir quoi faire à chaque moment d'une partie, sans réfléchir.
+    etapes:
+      - texte: |
+          Toutes les compositions du jeu suivent l'un de trois plans : reroll, standard ou fast 9. **Tu commences par le plan standard.** C'est le plus courant, et les deux autres se comprennent à partir de lui.
+
+          L'idée tient en une phrase : tu économises pour arriver **niveau 8 au stage 4**, et là tu relances la boutique d'un coup pour trouver tes champions à 4 or en 2★. Un porteur, un tank.
+      - texte: |
+          **Les repères de niveau.** Dans une partie standard, voici le niveau que tu dois avoir atteint, au plus tard :
+
+          | Round | Niveau |
+          |---|---|
+          | `2-1` | 4 |
+          | `2-5` | 5 |
+          | `3-2` | 6 |
+          | `4-1` | 7 |
+          | `4-5` | 8 |
+
+          Si tu es en retard sur ces repères, ton plateau compte un champion de moins que celui des autres.
+      - nombre:
+          q: Plan standard. Quel niveau dois-tu avoir atteint à `3-2` ?
+          bonne: 6
+          pourquoi: Niveau 6 à 3-2, au moment de ton deuxième augment.
+      - texte: |
+          **Stage 1.** Au carrousel, prends un composant utile. Achète toutes les paires que la boutique te propose. Ne relance jamais.
+
+          **Stage 2.** Niveau 4 à `2-1`, niveau 5 à `2-5`. Pose le plateau le plus fort possible avec ce que tu as, sans te soucier de ta compo finale. Pose un premier objet. Finis chaque round sur une dizaine d'or.
+      - choix:
+          q: Au stage 2, quel plateau poses-tu ?
+          options:
+            - Seulement les champions de ma compo finale, même en 1★
+            - Le plus fort possible avec ce que j'ai, mes 2★ d'abord
+            - Le moins de champions possible, pour économiser
+          bonne: 1
+          pourquoi: Au début, tu joues ce que la boutique te donne. Un 2★ hors compo vaut mieux qu'un 1★ de ta compo. Tu remplaceras plus tard.
+      - texte: |
+          **Stage 3.** Niveau 6 à `3-2`. Tu choisis ta compo à ce moment-là au plus tard. Tu montes à 50 or et tu y restes.
+
+          **Stage 4.** Niveau 7 à `4-1`, niveau 8 à `4-2` si tu es riche, à `4-5` sinon. Au niveau 8, tu relances jusqu'à avoir ton porteur et ton tank en 2★. **Tu t'arrêtes dès que tu gagnes tes combats.**
+      - choix:
+          q: Tu es niveau 7 à `4-1` avec 50 or. Tu cherches ton porteur à 4 or. Que fais-tu ?
+          options:
+            - Je relance tout de suite, tant que j'ai de l'or
+            - Je monte niveau 8 d'abord, puis je relance
+            - J'attends le stage 5
+          bonne: 1
+          pourquoi: Au niveau 7, une case n'a que 10 % de chances de montrer un champion à 4 or. Au niveau 8, 30 %. Relancer au niveau 7 pour des 4 or gaspille ton or.
+      - texte: |
+          **Stage 5.** Si tu as plus de 50 PV et de l'or, tu montes niveau 9. Sinon, tu passes tout ton plateau en 2★. Tu repositionnes à chaque round.
+
+          **Stage 6 et après.** Tu dépenses tout. Les intérêts ne servent plus.
+
+          **Une urgence prime sur tout ce plan :** si tu passes sous 40 PV au stage 4, tu dépenses ton or tout de suite, quel que soit ton niveau. Mieux vaut un plateau moyen maintenant qu'un plateau parfait après ta mort.
+      - choix:
+          q: Stage 4, tu es niveau 7 avec 32 PV et 45 or. Tu perds tous tes combats. Que fais-tu ?
+          options:
+            - Je garde mon or jusqu'au niveau 8, comme prévu
+            - Je relance maintenant pour redevenir solide
+            - Je vends mon plateau pour changer de compo
+          bonne: 1
+          pourquoi: Sous 40 PV au stage 4, l'urgence prime. Tu dépenses tout de suite pour arrêter de perdre des PV.
+      - exercice:
+          gen: tempo
+          n: 5
+          consigne: Cinq questions sur les repères de niveau.
+
+  - slug: cinquante-or
+    titre: 50 or au stage 3
+    minutes: 6
+    critere: p1-a
+    but: Arriver à 50 or pendant le stage 3, dans presque toutes tes parties.
+    etapes:
+      - texte: |
+          À ces rangs, la plupart des joueurs gaspillent leur or : ils relancent la boutique au stage 2 et remplissent leur banc de champions « au cas où ». Toi, tu fais l'inverse, et cela suffit pour être plus riche qu'eux au stage 4.
+
+          L'objectif : **avoir 50 or pendant le stage 3**. À 50 or, tu touches 10 or par round avant même de gagner un combat : 5 de base et 5 d'intérêts.
+      - texte: |
+          **Trois règles pour y arriver.**
+
+          - **Zéro relance avant le stage 3.** Une relance coûte 2 or. Cinq relances au stage 2, c'est une tranche d'intérêts perdue pour le reste de la partie.
+          - **Tu n'achètes que ce qui te sert tout de suite** : une paire, ou un champion qui complète un 2★. Pas de champion « pour plus tard ».
+          - **Tu finis chaque round sur une dizaine.**
+      - choix:
+          q: "`2-3`, tu as 14 or. La boutique propose un champion à 3 or que tu joueras peut-être en fin de partie. Tu n'en as aucune copie."
+          options:
+            - Je l'achète, il servira plus tard
+            - Je le laisse
+          bonne: 1
+          pourquoi: À 11 or tu gardes ta tranche, mais tu bloques 3 or sur un champion seul qui ne combat pas. Tu le retrouveras quand tu le chercheras, au bon niveau.
+      - texte: |
+          **Tu peux perdre des combats pour rester riche.** Tes PV sont une ressource : au stage 2 et au stage 3, une défaite coûte peu de PV.
+
+          La limite : **ne casse pas ton économie pour sauver un combat au stage 2**, mais ne laisse pas non plus ton plateau à l'abandon. Tes paires deviennent des 2★, tes 2★ gagnent des combats, et un combat gagné rapporte 1 or.
+      - choix:
+          q: "`2-6`, tu as 30 or et tu viens de perdre. La boutique te propose la troisième copie d'un champion que tu as en double."
+          options:
+            - Je l'achète, ça me fait un 2★
+            - Je ne touche à rien, je protège mes 30 or
+          bonne: 0
+          pourquoi: Un 2★ pour le prix d'une copie, c'est le meilleur achat du début de partie. Tu repasses sur une dizaine au round suivant.
+      - nombre:
+          q: Tu as 50 or et tu ne gagnes pas le combat, sans série. Combien touches-tu ?
+          bonne: 10
+          unite: or
+          pourquoi: 5 de base + 5 d'intérêts. C'est le revenu plancher d'un joueur à 50 or.
+      - texte: |
+          **Une fois à 50 or.** Tu ne descends plus dessous sans raison. Ce qui dépasse 50 se dépense à chaque round, en XP d'abord.
+
+          **Ce que tu notes après la partie :** as-tu atteint 50 or pendant le stage 3 ? Si la réponse est non, cherche le round où ton or est parti. C'est presque toujours une relance au stage 2 ou un banc plein.
+      - choix:
+          q: Tu as 57 or à `3-5` et il te manque 6 XP pour le niveau 7. Que fais-tu ?
+          options:
+            - J'achète 4 XP, je reste à 53 or
+            - J'achète 8 XP, je passe niveau 7 avec 49 or
+            - Je garde tout
+          bonne: 0
+          pourquoi: Tu dépenses ce qui dépasse 50, sans casser ta tranche. Les 2 XP gratuits du prochain round finiront le niveau.
+      - nombre:
+          q: Tu fais 5 relances pendant le stage 2. Combien d'or as-tu dépensé ?
+          bonne: 10
+          unite: or
+          pourquoi: Cinq fois 2 or. Dix or, c'est exactement une tranche d'intérêts.
+
+  - slug: objets-poses
+    titre: Poser ses objets
+    minutes: 6
+    but: Ne plus garder de composants en attendant l'objet parfait.
+    etapes:
+      - texte: |
+          Un composant dans ta réserve ne fait rien. Un objet complet sur un champion gagne des combats, dès maintenant.
+
+          Poser tôt un objet correct s'appelle un **« slam »**. C'est une des habitudes qui séparent les joueurs qui montent de ceux qui stagnent.
+      - texte: |
+          **Pourquoi poser tôt.** Un objet posé à `2-2` sert pendant toute la partie. Il te fait gagner des combats au stage 2 et au stage 3, donc tu gardes des PV et tu touches de l'or de victoire et de série.
+
+          Garder quatre composants jusqu'au stage 4 en attendant la recette idéale te coûte tous ces combats.
+      - choix:
+          q: "`2-2`, tu as une épée et un arc. L'objet qu'ils forment est correct pour un porteur physique, pas idéal pour ta compo. Que fais-tu ?"
+          options:
+            - Je les garde en attendant les bons composants
+            - Je les combine et je pose l'objet sur mon meilleur champion
+          bonne: 1
+          pourquoi: Un objet posé vaut mieux qu'un objet parfait. Tu gagnes des combats tout de suite.
+      - texte: |
+          **Six objets passent avant tout le reste :** trois sur ton porteur, trois sur ton tank. Offensif sur le porteur, défensif sur le tank.
+
+          **Le porteur temporaire.** Ton vrai porteur arrive souvent au stage 4. En attendant, pose ses objets sur un champion du même type : physique pour un porteur physique, magique pour un porteur magique. Quand tu vends ce champion, ses objets reviennent dans ta réserve et tu les donnes au vrai porteur.
+      - choix:
+          q: Tu vends un champion qui porte deux objets. Que deviennent les objets ?
+          options:
+            - Ils sont perdus
+            - Ils reviennent dans ta réserve
+            - Ils sont revendus avec lui
+          bonne: 1
+          pourquoi: Vendre un champion te rend ses objets. C'est ce qui rend le porteur temporaire sans risque.
+      - texte: |
+          **Au carrousel, prends le composant.** Tu choisis d'abord le composant qui termine ton objet prioritaire. Le champion qui le porte compte peu.
+
+          **Le repère à tenir :** un objet complet posé avant `2-5`, trois avant `3-5`. Et jamais plus de deux composants en attente au stage 3.
+      - choix:
+          q: Au carrousel, deux choix. Un champion utile à ta compo avec un composant dont tu n'as pas besoin, ou un champion inutile avec le composant qui termine l'objet de ton porteur.
+          options:
+            - Le champion utile
+            - Le composant qui termine mon objet
+          bonne: 1
+          pourquoi: Les champions se retrouvent en boutique. Un composant précis, non.
+      - nombre:
+          q: Combien d'objets un champion peut-il porter au maximum ?
+          bonne: 3
+          unite: objets
+          pourquoi: Trois objets. D'où le compte de six, trois pour le porteur et trois pour le tank.
+      - choix:
+          q: "`2-5`, tu as un objet magique complet. Ton porteur magique n'arrivera qu'au stage 4. Que fais-tu de l'objet ?"
+          options:
+            - Je le garde dans ma réserve jusqu'au stage 4
+            - Je le pose sur un champion magique que je joue déjà
+          bonne: 1
+          pourquoi: C'est le porteur temporaire. Quand tu le vendras, l'objet reviendra dans ta réserve.
+
+  - slug: positionnement
+    titre: Tanks devant, porteur derrière
+    minutes: 5
+    but: Placer ton plateau pour que ton porteur vive assez longtemps pour faire ses dégâts.
+    etapes:
+      - texte: |
+          Ton plateau compte 4 rangées de 7 cases. La rangée du haut est la plus proche de l'adversaire.
+
+          **Une seule règle explique tout le positionnement : les champions attaquent la cible la plus proche.** En plaçant tes champions, tu décides donc qui reçoit les premiers coups.
+      - choix:
+          q: Qui un champion attaque-t-il en premier ?
+          options:
+            - Le champion adverse le plus proche
+            - Le champion adverse le plus faible
+            - Le porteur adverse
+          bonne: 0
+          pourquoi: La cible la plus proche. C'est pour cela que tes tanks vont devant.
+      - texte: |
+          **Tanks devant, porteur derrière.** Tes champions résistants vont sur la première rangée. Ton porteur va sur la dernière. Tant que tes tanks tiennent, ton porteur tape sans être touché.
+
+          **Ton tank principal se place devant ton porteur**, pour encaisser à sa place.
+
+          **Le porteur à distance va dans un coin** de la dernière rangée. Il n'est attaquable que d'un côté, et les champions que tu poses à côté de lui le couvrent.
+      - choix:
+          q: Où places-tu un porteur qui attaque à distance ?
+          options:
+            - Au milieu de la première rangée
+            - Dans un coin de la dernière rangée
+            - Juste derrière ton tank, au milieu
+          bonne: 1
+          pourquoi: Dans un coin, il n'est attaquable que d'un côté, et tes autres champions le couvrent.
+      - texte: |
+          **Deux pièges.**
+
+          - **N'entasse pas tes champions fragiles.** Un sort de zone les toucherait tous. Quand l'adversaire a de gros dégâts de zone, laisse une case entre eux.
+          - **Regarde en face.** Certains champions adverses sautent sur la dernière rangée. Si tu en vois un en face de ton porteur, passe ton porteur dans l'autre coin, ou entoure-le.
+      - choix:
+          q: L'adversaire a un champion qui saute sur la dernière rangée, du côté droit. Ton porteur est dans le coin droit. Que fais-tu ?
+          options:
+            - Rien, mon tank est devant lui
+            - Je passe mon porteur dans le coin gauche
+            - Je mets mon porteur en première rangée
+          bonne: 1
+          pourquoi: Le tank de devant ne protège pas d'un champion qui saute par-dessus. Changer de côté est la parade la plus simple.
+      - choix:
+          q: Un porteur de mêlée, qui tape au contact, se place...
+          options:
+            - Dans le coin du fond, comme les autres
+            - En première ou en deuxième rangée, à côté d'un tank
+          bonne: 1
+          pourquoi: Il doit atteindre ses cibles. Tu le poses près du front, mais pas en premier rempart.
+      - nombre:
+          q: Combien de cases compte une rangée de ton plateau ?
+          bonne: 7
+          unite: cases
+          pourquoi: Ton plateau fait 4 rangées de 7 cases.
+
+  - slug: premiere-compo
+    titre: Ta première compo
+    minutes: 6
+    critere: p1-c
+    but: Choisir une compo, et l'apprendre assez bien pour la jouer sans guide.
+    etapes:
+      - texte: |
+          Une **compo**, pour composition, est un plateau de fin de partie. Elle se résume en quatre lignes :
+
+          - ses 8 champions ;
+          - les traits qu'ils activent ;
+          - les 3 objets du porteur ;
+          - les 3 objets du tank.
+
+          Deux compos bien jouées battent dix compos survolées. **Pendant toute cette phase, tu n'en joues qu'une.**
+      - texte: |
+          **Où la trouver.** Les sites de statistiques listent les compos du moment : MetaTFT, tactics.tools, TFT Academy. Ce site ne donne aucune compo : elles changent à chaque patch, toutes les deux semaines.
+
+          **Laquelle choisir.** Prends une compo du **plan standard**, avec un porteur à 4 or. Pour lire une statistique de compo, regarde trois chiffres : sa place moyenne, son taux de top 4, et le nombre de parties sur lequel ils sont calculés.
+      - choix:
+          q: Deux compos sur un site de statistiques. A, place moyenne 4,1 sur 80 000 parties. B, place moyenne 3,6 sur 300 parties. Laquelle choisis-tu pour débuter ?
+          options: ["A", "B"]
+          bonne: 0
+          pourquoi: Une statistique sur 300 parties ne prouve rien. A est jouée par beaucoup de monde et tient sa moyenne.
+      - choix:
+          q: Une place moyenne de 4,1 pour une compo, c'est...
+          options:
+            - Mauvais, il faudrait moins de 2
+            - Bon, mieux que la moyenne de 4,5
+            - Moyen, pile la moyenne
+          bonne: 1
+          pourquoi: La moyenne de tous les joueurs est 4,5 par construction. Une compo à 4,1 est une bonne compo.
+      - texte: |
+          **Ce que tu apprends par cœur.**
+
+          1. Les 8 champions et leur coût.
+          2. Le porteur et ses 3 objets. Le tank et ses 3 objets.
+          3. Les champions que tu poses au début, en attendant les vrais.
+          4. Les composants à prendre en priorité au carrousel.
+
+          **Le test.** Sur une feuille, écris tout cela de mémoire. Si tu sèches sur une ligne, ce n'est pas acquis.
+      - choix:
+          q: Tu joues la même compo depuis 6 parties et tu viens de finir 7e. Que fais-tu ?
+          options:
+            - Je change de compo, celle-ci est nulle
+            - Je la rejoue, il m'en faut 20 pour la connaître
+          bonne: 1
+          pourquoi: Une partie ne prouve rien. Il faut une vingtaine de parties pour connaître les forces et les limites d'une compo.
+      - texte: |
+          **Quand tu notes une partie**, donne toujours le même nom à ta compo, et dis si tu as ouvert un guide pendant la partie. Le critère est validé quand tu enchaînes cinq parties sans guide.
+
+          Au stage 2, tu ne cherches pas encore ta compo : tu poses ce que tu as de plus fort. Tu bascules vers elle au stage 3.
+      - choix:
+          q: "`2-3`. Aucun champion de ta compo dans la boutique, mais une paire qui te donnerait un 2★ d'un champion à 1 or que tu ne garderas pas."
+          options:
+            - Je l'achète et je le joue en attendant
+            - Je passe, il n'est pas dans ma compo
+          bonne: 0
+          pourquoi: Un 2★ gagne des combats au stage 2. Tu le revendras plus tard, en récupérant presque tout ton or.
+      - nombre:
+          q: Dans une compo, combien d'objets passent avant tous les autres ?
+          bonne: 6
+          unite: objets
+          pourquoi: Trois sur le porteur, trois sur le tank.
+
+  - slug: tout-depenser
+    titre: Ne meurs pas riche
+    minutes: 5
+    critere: p1-b
+    but: Savoir quand arrêter d'économiser, et finir chaque partie sans or en banque.
+    etapes:
+      - texte: |
+          L'or ne sert plus à rien une fois que tu es éliminé. Chaque pièce qu'il te reste à ce moment-là aurait pu acheter un niveau ou des relances : un plateau plus fort, peut-être une place de mieux.
+
+          **Mourir avec de l'or en banque est la pire erreur du jeu.** À tes rangs, c'est aussi la plus fréquente.
+      - texte: |
+          **Tes PV sont une ressource.** Tu peux en perdre pour rester riche. Mais cette ressource a un fond.
+
+          Trois signaux te disent d'arrêter d'économiser :
+
+          - **Sous 40 PV au stage 4.** Tu dépenses tout de suite, quel que soit ton niveau.
+          - **Le prochain combat peut t'éliminer.** Tu dépenses tout avant ce combat.
+          - **Stage 6.** Les intérêts ne servent plus : la partie se termine avant qu'ils rapportent.
+      - choix:
+          q: Stage 5, il te reste 12 PV et 38 or. Que fais-tu ?
+          options:
+            - Je garde 30 or pour mes intérêts
+            - Je dépense tout maintenant
+            - Je garde 10 or pour le prochain round
+          bonne: 1
+          pourquoi: À 12 PV, le prochain combat perdu t'élimine. Tes intérêts ne rapporteront jamais rien. Tout part en niveaux et en relances.
+      - texte: |
+          **Dans quel ordre dépenser.**
+
+          1. Si quelques XP te séparent du niveau suivant, monte d'abord : un champion de plus sur le plateau.
+          2. Puis relance pour passer tes champions en 2★, le porteur et le tank en premier.
+          3. Vends ton banc s'il ne sert plus : ces champions sont de l'or.
+      - choix:
+          q: Tu vas mourir au prochain combat perdu. Sur ton banc, trois champions 1★ que tu ne joues pas. Que fais-tu ?
+          options:
+            - Je les garde, ils pourraient servir
+            - Je les vends pour relancer
+          bonne: 1
+          pourquoi: Un champion sur le banc ne combat pas. Vendu, il te paie des relances qui peuvent améliorer ton plateau.
+      - choix:
+          q: Tu finis 5e avec 34 or en banque. Quelle est la cause la plus probable ?
+          options:
+            - La malchance
+            - J'ai économisé trop longtemps
+            - Ma compo était mauvaise
+          bonne: 1
+          pourquoi: 34 or, c'est environ 17 relances que tu n'as pas faites. Un plateau plus fort au stage 5 aurait pu te donner le top 4.
+      - texte: |
+          **Ce que tu notes après la partie :** l'or qu'il te restait à ton élimination. L'objectif est moins de 10. Le critère est validé quand tu y arrives cinq fois de suite.
+
+          Si tu finis 1er, la question ne se pose pas.
+      - nombre:
+          q: Tu meurs avec 26 or. Une relance coûte 2 or. Combien de relances n'as-tu pas faites ?
+          bonne: 13
+          unite: relances
+          pourquoi: 26 divisé par 2. Treize boutiques que tu n'as jamais vues.
+      - choix:
+          q: Stage 6, tu as 62 PV et 54 or. Que fais-tu de ton or ?
+          options:
+            - Je reste à 50 or pour mes intérêts
+            - Je dépense tout
+          bonne: 1
+          pourquoi: Au stage 6, la partie se termine avant que les intérêts rapportent. Tout part dans ton plateau.

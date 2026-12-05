@@ -1,0 +1,63 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}{% if game %}Modifier une partie{% else %}Noter une partie{% endif %}{% endblock %}
+{% block main_class %} class="narrow"{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% if game %}Modifier une partie{% else %}Noter une partie{% endif %}</h1>
+    <p>Trente secondes, juste après la partie. Seule la place est obligatoire. Les questions suivent ta phase : elles valident tes critères.</p>
+  </div>
+</div>
+<form method="post" class="card">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <fieldset>
+    <legend>Le résultat</legend>
+    <div class="form-row"><span class="label" id="l-place">{{ form.placement.label }}</span><div class="pills places" role="group" aria-labelledby="l-place">{{ form.placement }}</div>{{ form.placement.errors }}</div>
+    <div class="form-row"><span class="label" id="l-queue">{{ form.queue.label }}</span><div class="pills" role="group" aria-labelledby="l-queue">{{ form.queue }}</div>{{ form.queue.errors }}</div>
+    <div class="fields form-row">
+      <div><label for="{{ form.played_on.id_for_label }}">{{ form.played_on.label }}</label>{{ form.played_on }}{{ form.played_on.errors }}</div>
+      <div style="flex:1; min-width:12rem"><label for="{{ form.comp.id_for_label }}">{{ form.comp.label }}</label>{{ form.comp }}{{ form.comp.errors }}</div>
+    </div>
+    <p class="help">{{ form.comp.help_text|typo }}</p>
+    <datalist id="comps">{% for c in comps %}<option value="{{ c }}">{% endfor %}</datalist>
+  </fieldset>
+
+  {% if form.questions %}
+  <fieldset>
+    <legend>Le bilan</legend>
+    {% for field in form %}{% if field.name in form.questions %}
+      {% if field.field.widget.input_type == "radio" %}
+      <div class="form-row"><span class="label" id="l-{{ field.name }}">{{ field.label|typo }}</span><div class="pills" role="group" aria-labelledby="l-{{ field.name }}">{{ field }}</div>{% if field.help_text %}<p class="help">{{ field.help_text|typo }}</p>{% endif %}{{ field.errors }}</div>
+      {% else %}
+      <div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label|typo }}</label>{{ field }}{% if field.help_text %}<p class="help">{{ field.help_text|typo }}</p>{% endif %}{{ field.errors }}</div>
+      {% endif %}
+    {% endif %}{% endfor %}
+  </fieldset>
+  {% endif %}
+
+  <fieldset data-causes>
+    <legend>La cause</legend>
+    <div class="form-row"><label for="{{ form.cause.id_for_label }}">{{ form.cause.label|typo }}</label>{{ form.cause }}{{ form.cause.errors }}</div>
+    <div class="form-row"><label for="{{ form.cause_note.id_for_label }}">{{ form.cause_note.label }}</label>{{ form.cause_note }}<p class="help">{{ form.cause_note.help_text|typo }}</p>{{ form.cause_note.errors }}</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Ton rang</legend>
+    <div class="fields form-row">
+      <div><label for="{{ form.tier.id_for_label }}">{{ form.tier.label }}</label>{{ form.tier }}</div>
+      <div><label for="{{ form.division.id_for_label }}">{{ form.division.label }}</label>{{ form.division }}</div>
+      <div><label for="{{ form.lp.id_for_label }}">{{ form.lp.label }}</label>{{ form.lp }}</div>
+    </div>
+    {{ form.tier.errors }}{{ form.division.errors }}{{ form.lp.errors }}
+    <p class="help">Facultatif, pour une partie classée. Le site s’en sert pour savoir quel palier tu as atteint.</p>
+  </fieldset>
+
+  <div class="row"><button class="btn primary">{% if game %}Enregistrer{% else %}Noter la partie{% endif %}</button><a class="btn quiet" href="{% url 'games' %}">Annuler</a></div>
+</form>
+{% if game %}
+<form method="post" action="{% url 'game_delete' game.pk %}" data-confirm="Supprimer cette partie du journal ?" style="margin-top:1rem">{% csrf_token %}
+  <button class="btn danger small">Supprimer cette partie</button>
+</form>
+{% endif %}
+{% endblock %}

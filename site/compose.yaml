@@ -1,0 +1,63 @@
+name: coach-tft
+
+x-app: &app
+  build: .
+  image: coach-tft-site:local
+  environment: &app-env
+    COACH_ENV: ${COACH_ENV:-local}
+    COACH_SECRET_KEY: ${COACH_SECRET_KEY:-}
+    COACH_DB_HOST: db
+    COACH_DB_PASSWORD: ${COACH_DB_PASSWORD:-coach-local}
+    COACH_ALLOWED_HOSTS: ${COACH_ALLOWED_HOSTS:-localhost,127.0.0.1}
+    COACH_CSRF_ORIGINS: ${COACH_CSRF_ORIGINS:-}
+    COACH_SOLO_USER: ${COACH_SOLO_USER:-}
+    COACH_SIGNUP: ${COACH_SIGNUP:-}
+    COACH_TEST_USER: ${COACH_TEST_USER:-test}
+    COACH_TEST_PASSWORD: ${COACH_TEST_PASSWORD:-coach-test-local}
+    COACH_ADMIN_USER: ${COACH_ADMIN_USER:-}
+    COACH_ADMIN_PASSWORD: ${COACH_ADMIN_PASSWORD:-}
+    COACH_CARNET_URL: ${COACH_CARNET_URL:-}
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: coach
+      POSTGRES_USER: coach
+      POSTGRES_PASSWORD: ${COACH_DB_PASSWORD:-coach-local}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coach -d coach"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    <<: *app
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${COACH_BIND:-127.0.0.1:8010}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/sante/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # docker compose --profile tests run --rm tests
+  tests:
+    <<: *app
+    profiles: ["tests"]
+    restart: "no"
+    command: ["python", "manage.py", "test", "coaching", "-v", "2"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:

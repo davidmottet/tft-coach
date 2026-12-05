@@ -1,0 +1,17 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}{{ drill.titre }}{% endblock %}
+{% block main_class %} class="narrow"{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Entraînement · 10 questions</p>
+    <h1>{{ drill.titre|typo }}</h1>
+    <p>{{ drill.desc|typo }}{% if lesson %} Pour revoir la règle : <a href="{% url 'lesson' lesson.slug %}">{{ lesson.titre|typo }}</a>.{% endif %}</p>
+  </div>
+</div>
+<form hidden>{% csrf_token %}</form>
+<div class="player" id="player"></div>
+<div id="player-fallback" class="card"><noscript><p class="msg error">L’entraînement a besoin de JavaScript.</p></noscript></div>
+{{ payload|json_script:"player-data" }}
+{% endblock %}

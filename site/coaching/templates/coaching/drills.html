@@ -1,0 +1,24 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}Entraînement{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Entraînement</h1>
+    <p>Dix questions tirées au sort, deux minutes. Un calcul est acquis quand tu réussis {{ need }} séries d’affilée à {{ score }} % ou plus. En partie, tu n’as pas le temps de réfléchir : ces réponses doivent venir toutes seules.</p>
+  </div>
+</div>
+<div class="grid cols-3">
+{% for c in cards %}
+  <section class="card stack">
+    <div>
+      <div class="row between"><h3>{{ c.titre|typo }}</h3>{% if c.mastered %}<span class="chip good">{% icon "check" 12 %}acquis</span>{% elif c.streak %}<span class="chip gold">{{ c.streak }} sur {{ need }}</span>{% elif c.runs %}<span class="chip">à retravailler</span>{% else %}<span class="chip">nouveau</span>{% endif %}</div>
+      <p class="muted">{{ c.desc|typo }}</p>
+      {% if c.last %}<p class="help">Dernière série : {{ c.last.correct }} sur {{ c.last.total }}, le {{ c.last.created_at|date:"j F" }}. {{ c.runs }} série{{ c.runs|pl }} en tout.</p>
+      {% elif c.lesson and not c.lesson_done %}<p class="help">Leçon liée, pas encore validée : <a href="{% url 'lesson' c.lesson.slug %}">{{ c.lesson.titre|typo }}</a>.</p>{% endif %}
+    </div>
+    <div><a class="btn{% if not c.mastered %} primary{% endif %}" href="{% url 'drill' c.name %}">Lancer une série</a></div>
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

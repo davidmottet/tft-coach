@@ -1,0 +1,20 @@
+{% extends "coaching/base.html" %}
+{% block title %}Créer un compte{% endblock %}
+{% block content %}
+<div class="card auth">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#a35bd6"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span>Cap <em>Master</em></span></div>
+  <h1>Créer un compte</h1>
+  <p class="muted">Un nom et un mot de passe suffisent : ni e-mail, ni nom réel. Tes leçons et tes parties ne sont visibles que par toi.</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-row"><label for="id_username">Nom d’utilisateur</label>{{ form.username }}{{ form.username.errors }}
+      <p class="help">30 caractères au plus : lettres, chiffres et @ . + - _</p></div>
+    <div class="form-row"><label for="id_password1">Mot de passe</label>{{ form.password1 }}{{ form.password1.errors }}
+      <p class="help">10 caractères au moins. Il n’y a pas de récupération par e-mail : note-le dans ton gestionnaire de mots de passe.</p></div>
+    <div class="form-row"><label for="id_password2">Le même, pour vérifier</label>{{ form.password2 }}{{ form.password2.errors }}</div>
+    <div class="trap" aria-hidden="true"><label for="id_site">Ne remplis pas ce champ</label>{{ form.site }}</div>
+    <button class="btn primary">Créer mon compte</button>
+  </form>
+  <p class="auth-alt">Déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+</div>
+{% endblock %}

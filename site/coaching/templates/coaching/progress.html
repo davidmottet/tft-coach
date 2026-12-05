@@ -1,0 +1,27 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}Progression{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Progression</h1>
+    <p>Six phases, une par tranche de rang, quatre critères chacune. Un critère ne se coche pas à la main : le site le valide à partir de tes leçons, de tes séries d’entraînement et de tes bilans de parties. Clique sur un critère pour voir ce qu’il veut dire et ce qu’il te reste à faire.</p>
+  </div>
+  <span class="chip {% if met == total %}good{% else %}gold{% endif %}">{{ met }} critère{{ met|pl }} sur {{ total }}</span>
+</div>
+<section class="card" style="margin-bottom:1.25rem">
+  <div class="row between"><h2>Ton rang</h2><div class="rank">{% if rank %}<i class="{{ rank.tier }}"></i>{{ rank.rank_label }}<span class="muted">, noté le {{ rank.played_on|date:"j F" }}</span>{% else %}<span class="muted">Pas encore noté. Indique-le en notant une partie classée.</span>{% endif %}</div></div>
+  <ul class="ladder" aria-label="Les dix paliers du classement">
+    {% for step in ladder %}<li class="{% if step.on %}on{% endif %}{% if step.goal %} goal{% endif %}"><span class="rank"><i class="{{ step.key }}"></i>{{ step.label }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% for p in phases %}
+<section class="card phase" id="phase-{{ p.id }}">
+  <div class="phase-head"><span class="ph-n">Phase {{ p.id }}</span><h2>{{ p.titre|typo }}</h2>
+    {% if p.done %}<span class="chip good">validée</span>{% elif p.id == current %}<span class="chip gold">en cours, {{ p.met }} sur {{ p.criteria|length }}</span>{% else %}<span class="chip">{{ p.met }} sur {{ p.criteria|length }}</span>{% endif %}
+    <span class="ph-lp">{{ p.lp }}</span></div>
+  <p class="muted">{{ p.intro|typo }}</p>
+  {% include "coaching/_criteria.html" with criteria=p.criteria %}
+</section>
+{% endfor %}
+{% endblock %}

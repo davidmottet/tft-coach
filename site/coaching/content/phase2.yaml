@@ -1,0 +1,269 @@
+# Phase 2 : d'Or à Platine. Même format que phase0.yaml.
+
+phase: 2
+titre: D'Or à Platine
+sous_titre: Or → Platine
+resume: Tu sais garder ton or. Il faut maintenant le dépenser au bon moment.
+lecons:
+
+  - slug: roll-down
+    titre: La grosse série de relances au niveau 8
+    minutes: 7
+    critere: p2-a
+    but: Savoir quand dépenser ton or d'un coup, quoi chercher, et quand t'arrêter.
+    etapes:
+      - texte: |
+          Jusqu'ici, tu as appris à garder ton or. Mais l'or en banque ne gagne aucun combat. Le plan standard a un moment précis où tu le transformes en plateau : **la grosse série de relances au niveau 8**, que les guides appellent « roll down ».
+
+          Tu arrives niveau 8 au stage 4, tu relances la boutique plusieurs fois de suite, et tu ressors avec ton porteur et ton tank à 4 or en 2★.
+      - texte: |
+          **Pourquoi au niveau 8.** Au niveau 7, une case de la boutique a 10 % de chances de montrer un champion à 4 or. Au niveau 8, 30 %. La même relance te montre trois fois plus de ce que tu cherches.
+
+          **Quand exactement.**
+
+          - À `4-2` si tu es riche et que tu gagnes tes combats : tu passes niveau 8 en avance sur les autres.
+          - À `4-5` au plus tard dans tous les autres cas.
+
+          Si tu n'es pas niveau 8 à `4-5`, ton plateau a un champion de moins que celui des autres, et ta boutique ne te montre pas tes champions.
+      - nombre:
+          q: Une relance coûte 2 or. Combien de boutiques vois-tu avec 30 or ?
+          bonne: 15
+          unite: boutiques
+          pourquoi: 30 divisé par 2. Avec 5 cases par boutique, cela fait 75 cases.
+      - texte: |
+          **Combien d'or il te faut.** Au niveau 8, 30 or te montrent 75 cases, donc une vingtaine de champions à 4 or, tous champions confondus. Ton porteur n'est que l'un d'entre eux.
+
+          C'est peu. Voilà pourquoi tu arrives à ce moment avec le plus d'or possible : **30 or après avoir payé le niveau 8 est un minimum, 50 est confortable.**
+      - choix:
+          q: "Tu es à `4-1`, niveau 7, 80 PV, 54 or, et tu gagnes tes combats. Que fais-tu ?"
+          options:
+            - Je relance tout de suite au niveau 7
+            - Je monte niveau 8 à 4-2, puis je relance
+            - J'attends le stage 5 pour monter niveau 9
+          bonne: 1
+          pourquoi: Riche et en bonne santé, tu passes niveau 8 dès 4-2. C'est le meilleur moment pour relancer.
+      - texte: |
+          **Quoi chercher, dans l'ordre.**
+
+          1. Ton porteur en 2★.
+          2. Ton tank principal en 2★.
+          3. Les champions qui activent tes traits.
+
+          Pendant la série, achète aussi les paires de champions utiles : une troisième copie arrive vite.
+
+          **Quand t'arrêter.** Dès que ton porteur et ton tank sont en 2★ et que tu gagnes tes combats. Chaque or que tu ne dépenses pas retourne en banque et recommence à rapporter des intérêts.
+      - choix:
+          q: Niveau 8, tu viens de trouver ton porteur et ton tank en 2★. Il te reste 24 or. Que fais-tu ?
+          options:
+            - Je continue, je veux le 3★
+            - Je m'arrête et je remonte vers 50 or
+            - Je vends mon banc et je relance tout
+          bonne: 1
+          pourquoi: Ton plateau gagne ses combats. Tu t'arrêtes, tu refais ton or, et tu viseras le niveau 9 ou d'autres 2★ plus tard.
+      - choix:
+          q: Tu relances au niveau 8 et il te reste 6 or. Ton porteur est toujours en 1★ et tu perds tes combats. Tu as 35 PV. Que fais-tu ?
+          options:
+            - Je garde ces 6 or pour mes intérêts
+            - Je dépense tout, jusqu'au dernier or
+          bonne: 1
+          pourquoi: À 6 or tu n'as plus d'intérêts à protéger, et à 35 PV chaque combat compte. Tu vas au bout.
+      - choix:
+          q: "Tu es à `4-1`, niveau 7, 31 PV, 40 or. Tu perds tous tes combats. Que fais-tu ?"
+          options:
+            - J'économise jusqu'au niveau 8, comme prévu
+            - Je relance au niveau 7 pour passer mon plateau en 2★
+          bonne: 1
+          pourquoi: Sous 40 PV au stage 4, l'urgence prime sur le plan. Un plateau en 2★ maintenant vaut mieux qu'un niveau 8 que tu ne verras pas.
+      - exercice:
+          gen: tempo
+          n: 4
+          consigne: Quatre questions sur les repères de niveau.
+
+  - slug: compo-selon-objets
+    titre: Choisir sa compo d'après ses composants
+    minutes: 6
+    critere: p2-c
+    but: Ne plus décider de ta compo avant la partie, mais d'après ce que la partie te donne.
+    etapes:
+      - texte: |
+          En phase 1, tu jouais une seule compo, quoi qu'il arrive. C'était le bon choix pour apprendre. Mais une partie sur deux, le jeu te donnait les mauvais composants pour elle.
+
+          Le remède : **connaître trois compos qui ne demandent pas les mêmes objets**, et choisir entre elles pendant la partie.
+
+          - une compo à **porteur physique** ;
+          - une compo à **porteur magique** ;
+          - une compo **reroll**, pour les parties où la boutique te donne très tôt beaucoup de copies d'un petit champion.
+      - texte: |
+          **Tes composants décident.** Rappel de la phase 0 :
+
+          - épées, arcs, gants : pour un porteur physique ;
+          - bâtons, larmes : pour un porteur magique ;
+          - cottes, manteaux, ceintures : pour ton tank, quelle que soit la compo.
+
+          Tes composants défensifs ne t'orientent donc pas. Ce sont tes composants offensifs qui choisissent pour toi.
+      - choix:
+          q: "À `2-5`, tu as deux bâtons, une larme et une cotte. Quelle compo joues-tu ?"
+          options:
+            - Ma compo à porteur physique
+            - Ma compo à porteur magique
+            - Peu importe, les objets se valent
+          bonne: 1
+          pourquoi: Deux bâtons et une larme, ce sont trois composants de porteur magique. La cotte ira sur ton tank dans tous les cas.
+      - texte: |
+          **Trois indices, dans cet ordre.**
+
+          1. Tes composants d'objets.
+          2. Tes premiers champions en 2★.
+          3. Ton premier augment.
+
+          Tu choisis ta direction **entre `2-1` et `3-2`**, pas dans le salon d'attente. Avant `3-2`, tu joues simplement le plateau le plus fort et tu gardes tes options ouvertes.
+      - choix:
+          q: Quand choisis-tu ta compo ?
+          options:
+            - Avant la partie, pour être prêt
+            - Entre 2-1 et 3-2, d'après mes composants
+            - Au stage 4, quand je relance
+          bonne: 1
+          pourquoi: Assez tard pour avoir vu tes composants, assez tôt pour que tes objets et ton or aillent dans la bonne direction.
+      - choix:
+          q: "À `2-5`, tu as une épée, un arc, des gants, et une paire d'un champion de ta compo magique. Que fais-tu ?"
+          options:
+            - Je joue la compo magique, j'ai déjà une paire
+            - Je joue la compo physique, mes composants sont pour elle
+          bonne: 1
+          pourquoi: Une paire se retrouve. Trois composants physiques posés sur un porteur magique sont trois objets perdus.
+      - texte: |
+          **Si tes composants sont mélangés**, par exemple une épée et un bâton, attends le carrousel de `2-4` et prends le composant qui fait pencher la balance. Entre-temps, pose un objet défensif sur ton tank : il servira dans toutes tes compos.
+
+          **Pour valider le critère**, note le nom de ta compo dans chaque bilan, et dis si tu as ouvert un guide. Il te faut trois compos, chacune jouée au moins trois fois sans guide.
+      - choix:
+          q: Tu as une épée, un bâton et une cotte. Aucune direction claire. Quel objet poses-tu en premier ?
+          options:
+            - Un objet offensif, au hasard
+            - Un objet défensif sur mon tank
+            - Aucun, j'attends d'être sûr
+          bonne: 1
+          pourquoi: L'objet de tank sert dans toutes tes compos. Tu gagnes des combats sans t'enfermer.
+      - exercice:
+          gen: composant
+          n: 5
+          consigne: Cinq questions pour que le réflexe « ce composant va à qui » soit automatique.
+
+  - slug: plan-reroll
+    titre: Le plan reroll
+    minutes: 7
+    but: Reconnaître les parties où il faut rester à bas niveau et monter un petit champion en 3★.
+    etapes:
+      - texte: |
+          Le plan standard cherche des champions à 4 or au niveau 8. Le plan **reroll** fait l'inverse : tu restes à un niveau bas et tu montes en **3★** des champions à 1, 2 ou 3 or.
+
+          Un petit champion en 3★, bien équipé, peut porter une partie. Et il arrive plus tôt qu'un champion à 4 or.
+      - nombre:
+          q: Combien de copies d'un champion faut-il pour un 3★ ?
+          bonne: 9
+          unite: copies
+          pourquoi: Trois 2★, donc 9 copies. C'est beaucoup, et c'est pour cela qu'on choisit le niveau où ce champion sort le plus.
+      - texte: |
+          **À quel niveau relancer.** Tu te places au niveau où la boutique propose le plus de champions du coût que tu cherches :
+
+          - champions à 1 or : **niveau 5**, 45 % par case ;
+          - champions à 2 or : **niveau 6**, 40 % par case ;
+          - champions à 3 or : **niveau 7**, 43 % par case.
+
+          Si tu montes trop haut trop tôt, la boutique te montre moins de tes champions.
+      - choix:
+          q: Tu veux monter en 3★ un champion à 2 or. À quel niveau restes-tu pour relancer ?
+          options: ["Niveau 5", "Niveau 6", "Niveau 8"]
+          bonne: 1
+          pourquoi: Au niveau 6, chaque case a 40 % de chances de montrer un champion à 2 or. C'est le maximum de la table.
+      - texte: |
+          **Comment relancer : le « slow roll ».** Tu ne vides pas ta banque. Tu montes à 50 or, puis à chaque round tu ne dépenses **que ce qui dépasse 50**. Tu gardes tes 5 or d'intérêts, et ce sont eux qui paient tes relances, round après round.
+
+          Une fois tes 3★ trouvés, tu reprends ta montée de niveau pour compléter ton plateau.
+      - nombre:
+          q: Tu es en slow roll avec 64 or. Combien de relances fais-tu ce round ?
+          bonne: 7
+          unite: relances
+          pourquoi: Tu dépenses ce qui dépasse 50, soit 14 or. À 2 or la relance, cela fait 7 boutiques.
+      - texte: |
+          **Quand choisir ce plan.** Trois conditions, et il te les faut presque toutes :
+
+          - tu as **déjà beaucoup de copies** très tôt, par exemple 5 ou 6 du même champion avant `3-1` ;
+          - un augment ou tes composants vont dans ce sens ;
+          - **personne d'autre** ne cherche ce champion.
+
+          **Le risque.** Si tes 3★ ne sont pas là avant le stage 4, ton plateau de petits champions est dépassé par les 2★ à 4 or des autres. Un reroll qui traîne finit dans les dernières places.
+      - choix:
+          q: "À `3-1`, tu as 6 copies d'un champion à 1 or, et deux autres joueurs le collectionnent aussi. Que fais-tu ?"
+          options:
+            - Je fonce, j'ai déjà 6 copies
+            - Je renonce au 3★ et je pars sur le plan standard
+          bonne: 1
+          pourquoi: Il existe 30 copies de chaque champion à 1 or. Trois joueurs qui en veulent 9 chacun, cela fait 27. Vous vous bloquez tous les trois.
+      - choix:
+          q: Tu joues reroll au niveau 6. Stage 4, toujours pas de 3★, et tu perds tes combats. Que fais-tu ?
+          options:
+            - Je continue le slow roll, ça va venir
+            - Je dépense tout maintenant pour finir mes 3★ ou renforcer mon plateau
+          bonne: 1
+          pourquoi: Un reroll qui n'a pas abouti au stage 4 perd de plus en plus. Tu n'as plus le temps d'économiser.
+      - exercice:
+          gen: boutique
+          n: 4
+          consigne: Quatre questions sur la table de la boutique, que tu peux garder sous les yeux.
+
+  - slug: trois-objets
+    titre: Trois objets avant 3-5
+    minutes: 5
+    critere: p2-b
+    but: Tenir un rythme d'objets posés, et ne plus avoir de composants qui dorment.
+    etapes:
+      - texte: |
+          En phase 1, tu as appris à poser un objet au lieu d'attendre l'objet parfait. Cette leçon te donne le **rythme** à tenir.
+
+          - **Un objet complet posé avant `2-5`.**
+          - **Trois objets complets posés avant `3-5`.**
+          - **Jamais plus de deux composants en attente pendant le stage 3.**
+      - nombre:
+          q: Combien de composants faut-il pour trois objets complets ?
+          bonne: 6
+          unite: composants
+          pourquoi: Deux composants par objet. À 3-5, tu as en général reçu assez de composants pour cela.
+      - texte: |
+          **Pourquoi ce rythme.** Le stage 3 est celui où les plateaux se séparent : ceux qui ont trois objets gagnent leurs combats, gardent leurs PV et touchent l'or des victoires. Ceux qui gardent leurs composants perdent des PV à chaque round en attendant.
+
+          **Quoi poser quand tu hésites.** Un objet que portent beaucoup de champions vaut mieux qu'un objet parfait pour un seul. Un objet défensif sur ton tank n'est jamais perdu.
+      - choix:
+          q: "Stage 3, tu as trois composants en attente : une épée, une ceinture, un manteau. Tu espères une deuxième épée. Que fais-tu ?"
+          options:
+            - J'attends la deuxième épée
+            - Je combine la ceinture et le manteau pour mon tank, je garde l'épée
+          bonne: 1
+          pourquoi: Tu passes de trois composants en attente à un seul, et ton tank tient mieux tout de suite.
+      - texte: |
+          **La seule bonne raison d'attendre.** Il te manque **un** composant précis pour l'objet principal de ton porteur, et un carrousel arrive dans un ou deux rounds. Tu gardes alors **un** composant, pas trois.
+
+          **Au carrousel**, regarde d'abord ce que tu as en attente, puis prends le composant qui termine un objet tout de suite.
+      - choix:
+          q: "Tu as un arc en attente. Le carrousel de `3-4` arrive. Il te faut une épée pour l'objet de ton porteur. Que prends-tu ?"
+          options:
+            - Le champion à 4 or, quel que soit son composant
+            - L'épée
+            - Un composant défensif
+          bonne: 1
+          pourquoi: L'épée termine ton objet dès ce round. C'est exactement le cas où attendre un composant était justifié.
+      - choix:
+          q: Quel est le bon moment pour poser ton premier objet complet ?
+          options:
+            - Avant 2-5
+            - Au stage 3, quand ma compo est choisie
+            - Au stage 4, sur mon vrai porteur
+          bonne: 0
+          pourquoi: Avant 2-5, sur ton meilleur champion du moment. Il gagnera des combats pendant tout le stage 2.
+      - choix:
+          q: "À `3-5`, tu as deux objets posés et quatre composants en attente. Qu'est-ce qui ne va pas ?"
+          options:
+            - Rien, deux objets c'est déjà bien
+            - Quatre composants dorment, soit deux objets de retard
+          bonne: 1
+          pourquoi: Le repère est trois objets posés et deux composants en attente au plus. Tu te bats avec deux objets de moins que les autres.

@@ -1,0 +1,30 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}Parcours{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Parcours</h1>
+    <p>Des leçons courtes, dans l’ordre où il faut apprendre le jeu. Chaque leçon se termine par des questions : il faut 80 % de bonnes réponses pour la valider.</p>
+  </div>
+  {% if next %}<a class="btn primary" href="{% url 'lesson' next.slug %}">Reprendre : {{ next.titre|typo }} {% icon "arrow" 18 %}</a>{% endif %}
+</div>
+{% for p in phases %}
+<section class="card phase" id="phase-{{ p.id }}">
+  <div class="phase-head"><span class="ph-n">Phase {{ p.id }}</span><h2>{{ p.titre|typo }}</h2><span class="ph-lp">{{ p.lp }}</span></div>
+  <p class="muted">{{ p.intro|typo }}</p>
+  <ul class="lessons">
+    {% for l in p.lessons %}
+    <li><a href="{% url 'lesson' l.slug %}"><span class="n">{{ forloop.counter }}</span>
+      <span><b>{{ l.titre|typo }}</b><small>{{ l.but|typo }}</small></span>
+      {% if l.done %}<span class="chip good">{% icon "check" 12 %}{{ l.best }} %</span>{% elif l.best is not None %}<span class="chip bad">{{ l.best }} %, à refaire</span>{% else %}<span class="chip">{{ l.minutes }} min</span>{% endif %}</a></li>
+    {% endfor %}
+    {% for titre in p.a_venir %}
+    <li><span class="soon"><span class="n">{% icon "lock" 16 %}</span><span><b>{{ titre|typo }}</b></span><span class="chip">bientôt</span></span></li>
+    {% endfor %}
+  </ul>
+  {% if not p.lessons and not p.a_venir %}<p class="muted">Les leçons de cette phase ne sont pas encore écrites.</p>{% endif %}
+  <p class="phase-foot"><a class="btn small" href="{% url 'cheatsheet' %}?phase={{ p.id }}">{% icon "list" 16 %}Antisèche de la phase {{ p.id }}</a><span class="muted">Ce qu’il faut avoir en tête pendant la partie, une fois ces leçons vues.</span></p>
+</section>
+{% endfor %}
+{% endblock %}
