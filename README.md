@@ -69,6 +69,8 @@ cd site && cp .env.example .env
 sed -i.bak "s/^COACH_SECRET_KEY=.*/COACH_SECRET_KEY=$(openssl rand -hex 32)/; s/^COACH_DB_PASSWORD=.*/COACH_DB_PASSWORD=$(openssl rand -hex 24)/" .env && rm .env.bak
 ```
 
+Sans `openssl` sur la machine, `head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'` donne une valeur équivalente.
+
 Règle ensuite dans `.env` le mode, le nom du site (`COACH_ALLOWED_HOSTS`, `COACH_CSRF_ORIGINS`) et la façon d'entrer
 (voir « Comptes »). Le mot de passe de la base se choisit avant le premier démarrage : il est inscrit dans la base à
 sa création.

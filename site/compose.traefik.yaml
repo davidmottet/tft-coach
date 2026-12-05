@@ -15,6 +15,7 @@ services:
   web:
     ports: !reset []                         # tout passe par Traefik
     labels:
+      - "diun.enable=false"                  # image construite sur place : rien à surveiller pour Diun, s'il tourne
       - "traefik.enable=true"
       - "traefik.docker.network=${COACH_TRAEFIK_NETWORK:-traefik-net}"
       - "traefik.http.routers.coach-tft.rule=Host(`${COACH_HOST:?Indique COACH_HOST dans .env : le nom public du site}`)"
