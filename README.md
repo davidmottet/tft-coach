@@ -207,6 +207,19 @@ note lui-même. Il ne demande ni e-mail
 ni nom réel, n'appelle aucun service extérieur, ne charge rien depuis un autre site et demande aux moteurs de recherche
 de ne pas l'indexer.
 
+## Licence
+
+Le code et les leçons sont publiés sous la licence [PolyForm Noncommercial 1.0.0](LICENSE.md).
+
+- **Permis** : utiliser le site, le modifier et le redistribuer pour tout usage non commercial. Cela couvre l'usage
+  personnel, les projets entre amis, les associations, l'enseignement et la recherche.
+- **Interdit sans accord de l'auteur** : tout usage commercial, par exemple vendre le site, en faire un service payant
+  ou l'intégrer à une offre commerciale.
+- **À garder** : la licence et la ligne « Required Notice » accompagnent toute copie.
+
+Ce n'est donc pas une licence « open source » au sens strict : le code est ouvert à la lecture et à l'usage non
+commercial. Pour un usage commercial, ouvre une discussion sur le dépôt.
+
 ## Mention légale
 
 Cap Master was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does

@@ -110,3 +110,6 @@ dernière de `X-Forwarded-For`, celle que le proxy a vue lui-même.
     installer soi-même, ou à utiliser en ligne si on ne veut pas s'en occuper ». D'où l'inscription (un nom, un mot de
     passe), la page « Mon compte », et deux fichiers Compose de déploiement génériques. Le mode à un seul joueur sans
     mot de passe reste, pour les installations privées. L'instance en ligne n'existe pas encore.
+11. **Licence non commerciale** (5 décembre 2026) : PolyForm Noncommercial 1.0.0. Chacun peut installer, modifier et
+    partager le site hors de tout usage commercial ; l'usage commercial reste réservé à l'auteur. Une licence
+    « open source » au sens strict (MIT, AGPL) aurait autorisé la revente.
