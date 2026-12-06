@@ -186,6 +186,25 @@ Mettre à jour :
 git pull && docker compose up -d --build
 ```
 
+### Mise en ligne sur approbation (facultatif)
+
+Pour une instance publique, le dépôt sait attendre un accord avant chaque mise en ligne, sans donner à GitHub
+le moindre accès au serveur :
+
+1. une fusion dans `main` lance le workflow « Déploiement » : les tests, puis une attente d'approbation ;
+2. l'approbation inscrit le commit comme autorisé dans les déploiements du dépôt, rien de plus ;
+3. le serveur, par cron, lit cette inscription (API publique, sans jeton) et se met à jour lui-même :
+   sauvegarde, reconstruction, contrôle de santé, retour au commit précédent en cas d'échec.
+
+À régler une fois :
+
+- sur GitHub, un environnement `production` avec au moins un approbateur (Settings → Environments), puis la
+  variable de dépôt `DEPLOIEMENT=oui` (Settings → Variables). Sans approbateur, tout serait autorisé d'office ;
+- sur le serveur, `site/scripts/deploiement.sh` copié hors du dépôt, son fichier de réglages et une ligne de cron :
+  tout est décrit en tête du script.
+
+Un retour arrière ne passe pas par là : il se fait à la main (`git checkout <commit>` puis reconstruction).
+
 ## Modifier le site
 
 Le parcours et l'antisèche sont de simples fichiers YAML : on peut corriger une leçon ou en écrire une sans toucher au
