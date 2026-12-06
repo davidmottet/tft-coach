@@ -60,7 +60,7 @@ dans l'antisèche doivent rester ceux de `drills.TEMPO` : un test le vérifie.
 docker compose --profile tests run --rm --build tests
 ```
 
-40 tests : le parcours (28 leçons, 198 questions) se charge et chaque leçon se joue, l'antisèche grandit avec les phases et
+40 tests : le parcours (28 leçons, 200 questions) se charge et chaque leçon se joue, l'antisèche grandit avec les phases et
 garde les niveaux de l'exercice de tempo, les générateurs donnent des réponses conformes aux règles, les critères se valident
 sur des parties d'essai et mènent à la bonne page, les comptes se créent, se limitent et se suppriment avec leurs seules
 données, les pages répondent et restent privées.
