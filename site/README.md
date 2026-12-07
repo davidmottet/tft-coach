@@ -3,7 +3,7 @@
 La présentation, l'installation et les réglages sont dans le [README du dépôt](../README.md). Ici : où est quoi, comment
 écrire du contenu, comment tester. Les choix et leurs raisons sont dans [CONCEPTION.md](CONCEPTION.md).
 
-Django 5.2, PostgreSQL 16, tout dans Docker, aucune dépendance côté navigateur (pas de framework, pas de police distante).
+Django 6.1, PostgreSQL 19, tout dans Docker, aucune dépendance côté navigateur (pas de framework, pas de police distante).
 
 ## Les pages
 

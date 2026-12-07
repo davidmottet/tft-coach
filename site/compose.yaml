@@ -21,13 +21,13 @@ x-app: &app
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_DB: coach
       POSTGRES_USER: coach
       POSTGRES_PASSWORD: ${COACH_DB_PASSWORD:-coach-local}
     volumes:
-      - db:/var/lib/postgresql/data
+      - db:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U coach -d coach"]
       interval: 5s
