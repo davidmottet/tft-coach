@@ -20,7 +20,7 @@ les lignes des phases que le joueur a commencées, et grandit donc avec lui.
 ## Conteneurs
 
 ```
-navigateur ── HTTPS ──► reverse proxy ──► web : Django + gunicorn ──► db : PostgreSQL 16
+navigateur ── HTTPS ──► reverse proxy ──► web : Django + gunicorn ──► db : PostgreSQL 19
 ```
 
 Pas de tâche de fond, pas de service extérieur : le site ne parle à personne.

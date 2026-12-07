@@ -186,6 +186,64 @@ Mettre à jour :
 git pull && docker compose up -d --build
 ```
 
+### Changer de version majeure de PostgreSQL
+
+Une base créée par une version majeure de PostgreSQL ne s'ouvre pas avec la suivante : après un simple `git pull`
+qui passe de PostgreSQL 16 à 19, le conteneur `db` refuse de démarrer (il signale des données d'une autre version) et
+le site reste arrêté. Les données ne sont pas touchées, mais il faut les faire passer d'une version à l'autre par une
+sauvegarde et un import. Dans `site/`, en commençant avec l'ancienne version en service :
+
+1. Récupérer la nouvelle version et construire l'image, sans rien arrêter :
+
+   ```bash
+   git pull && docker compose build web
+   ```
+
+2. Arrêter le site (la coupure commence ici), puis sauvegarder pendant que l'ancienne base tourne encore :
+
+   ```bash
+   docker compose stop web && sh scripts/backup.sh
+   ```
+
+   La commande affiche le nom du fichier. `gunzip -c <fichier> | tail -n 3` doit se terminer par
+   « PostgreSQL database dump complete » ; sinon, ne pas aller plus loin.
+
+3. Tout arrêter et mettre l'ancien volume de côté sous un autre nom, puis le supprimer :
+
+   ```bash
+   docker compose down
+   docker volume create coach-tft_db-pg16
+   docker run --rm -v coach-tft_db:/de:ro -v coach-tft_db-pg16:/vers postgres:16-alpine sh -c 'cp -a /de/. /vers/'
+   docker volume rm coach-tft_db
+   ```
+
+4. Démarrer la nouvelle base, vide, y importer la sauvegarde et relancer le site :
+
+   ```bash
+   docker compose up -d --wait db
+   gunzip -c data/backups/<fichier>.sql.gz | docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U coach coach
+   docker compose up -d --wait
+   ```
+
+   L'import n'affiche que des résultats de `setval` ; une ligne `ERROR` l'arrête.
+
+5. Vérifier le site et la progression des comptes. Quand tout va bien depuis quelques jours, le volume mis de côté
+   peut être supprimé : `docker volume rm coach-tft_db-pg16`.
+
+Sur une petite base, la coupure dure moins d'une minute (une vingtaine de secondes à l'essai).
+
+Retour arrière : `docker compose down`, revenir au commit précédent (`git checkout <commit>`), supprimer le volume
+`coach-tft_db` de la nouvelle version, le recréer vide (`docker volume create coach-tft_db`), y recopier
+`coach-tft_db-pg16` avec la même commande `cp -a` dans l'autre sens, puis `docker compose up -d --build`. Ce qui a
+été noté depuis la migration est alors perdu : une sauvegarde faite par la nouvelle version ne s'importe pas dans
+l'ancienne.
+
+Avec la mise en ligne sur approbation (ci-dessous) : ne pas approuver une version qui change de version majeure tant
+que cette migration n'est pas faite. Sinon la mise à jour échoue (la base ne démarre pas) et le script revient de
+lui-même à la version précédente, après quelques minutes de coupure et une alerte. Le bon ordre : fusionner, faire la
+migration à la main sur le serveur (le `git pull` de l'étape 1 amène le commit fusionné), puis approuver ; le serveur
+voit qu'il est déjà à jour et ne fait rien.
+
 ### Mise en ligne sur approbation (facultatif)
 
 Pour une instance publique, le dépôt sait attendre un accord avant chaque mise en ligne, sans donner à GitHub
