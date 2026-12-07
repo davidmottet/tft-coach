@@ -205,8 +205,15 @@ sauvegarde et un import. Dans `site/`, en commençant avec l'ancienne version en
    docker compose stop web && sh scripts/backup.sh
    ```
 
-   La commande affiche le nom du fichier. `gunzip -c <fichier> | tail -n 3` doit se terminer par
-   « PostgreSQL database dump complete » ; sinon, ne pas aller plus loin.
+   La commande affiche le nom du fichier. Vérifier que la sauvegarde est complète : la commande suivante doit
+   répondre `1` ; sinon, ne pas aller plus loin.
+
+   ```bash
+   gunzip -c data/backups/<fichier>.sql.gz | grep -c '^-- PostgreSQL database dump complete'
+   ```
+
+   (La mention n'est pas forcément sur les toutes dernières lignes : les versions récentes de `pg_dump` ajoutent
+   une ligne `\unrestrict` après elle.)
 
 3. Tout arrêter et mettre l'ancien volume de côté sous un autre nom, puis le supprimer :
 
