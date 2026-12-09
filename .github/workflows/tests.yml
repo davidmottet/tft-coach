@@ -1,0 +1,26 @@
+# Les tests du site, à chaque pull request et à chaque arrivée sur main.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image et lancer les tests
+        run: docker compose --profile tests run --rm --build tests
+      - name: Vérifier les fichiers Compose de déploiement
+        run: |
+          docker compose -f compose.yaml -f compose.proxy.yaml config --quiet
+          COACH_HOST=coach.exemple.org docker compose -f compose.yaml -f compose.traefik.yaml config --quiet

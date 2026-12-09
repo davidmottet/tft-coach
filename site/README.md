@@ -9,7 +9,7 @@ Django 6.1, PostgreSQL 19, tout dans Docker, aucune dépendance côté navigateu
 
 | Adresse | Ce qu'on y fait |
 |---|---|
-| `/` | Aujourd'hui : la phase en cours, la prochaine étape (leçon, entraînement ou partie à noter), les critères de la phase |
+| `/` | Aujourd'hui : la séance du jour en trois temps (leçon, entraînement, partie à noter), la semaine, les critères de la phase |
 | `/parcours/` | Les leçons, phase par phase. Une leçon = du texte court et des questions ; 80 % pour la valider |
 | `/antiseche/` | L'antisèche à garder ouverte pendant la partie : les repères stage par stage, limités aux phases déjà commencées (`?phase=3` pour en voir une autre) |
 | `/entrainement/` | Dix questions tirées au sort sur une base chiffrée (revenu, dizaines, rounds, composants, boutique, tempo) |
@@ -33,9 +33,11 @@ Django 6.1, PostgreSQL 19, tout dans Docker, aucune dépendance côté navigateu
 | `coaching/middleware.py` | La connexion automatique des installations à un seul joueur |
 | `coaching/text.py` | Typographie française et Markdown minimal, appliqués à l'affichage |
 | `coaching/static/coaching/site.js` | Menus, critères, antisèche (stage choisi, écran allumé), et le lecteur de leçons et d'entraînement |
-| `coaching/templatetags/coach.py` | Filtres d'affichage ; `{% asset %}` ajoute au style et au script une empreinte de leur contenu, pour qu'une mise à jour ne reste pas en cache |
+| `coaching/static/coaching/site.css` | Toute l'apparence, en variables : une couleur par phase (`--p0` à `--p5`, dans l'ordre des coûts de champions), l'hexagone `.hex` partout où le site compte quelque chose, clair et sombre selon le système |
+| `coaching/templatetags/coach.py` | Filtres d'affichage ; `{% hex_ring %}` dessine l'hexagone qui se remplit ; `{% asset %}` ajoute au style et au script une empreinte de leur contenu, pour qu'une mise à jour ne reste pas en cache |
 | `compose.yaml` | La base : `db`, `web`, et le service `tests` |
 | `compose.proxy.yaml`, `compose.traefik.yaml` | À empiler pour une installation derrière un reverse proxy, ou publique derrière Traefik |
+| `scripts/apercu.sh` | Aperçu local d'une version avec les données d'un serveur (voir le README du dépôt) |
 
 Le code n'est pas monté dans le conteneur : après une modification, `docker compose up -d --build`.
 
@@ -60,7 +62,7 @@ dans l'antisèche doivent rester ceux de `drills.TEMPO` : un test le vérifie.
 docker compose --profile tests run --rm --build tests
 ```
 
-40 tests : le parcours (28 leçons, 198 questions) se charge et chaque leçon se joue, l'antisèche grandit avec les phases et
+43 tests : le parcours (28 leçons, 198 questions) se charge et chaque leçon se joue, l'antisèche grandit avec les phases et
 garde les niveaux de l'exercice de tempo, les générateurs donnent des réponses conformes aux règles, les critères se valident
 sur des parties d'essai et mènent à la bonne page, les comptes se créent, se limitent et se suppriment avec leurs seules
-données, les pages répondent et restent privées.
+données, l'accueil compose la séance du jour et la semaine, les pages répondent et restent privées.

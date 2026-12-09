@@ -5,45 +5,53 @@
 <div class="page-head">
   <div>
     <p class="eyebrow">Phase {{ phase.id }} sur 5 · {{ phase.span }}</p>
-    <h1>{{ phase.titre|typo }}</h1>
-    <p>{{ phase.intro|typo }}</p>
+    <h1>Ta séance du jour</h1>
+    <p>Vingt minutes avant de lancer le jeu, une partie notée après. C’est la régularité qui fait monter.</p>
   </div>
-  <div class="rank">{% if rank %}<i class="{{ rank.tier }}"></i>{{ rank.rank_label }}{% else %}<i></i>Pas encore de rang noté{% endif %}</div>
+  <section class="card week" aria-label="Ta semaine">
+    <p class="week-title">Cette semaine · {{ week_count }} jour{{ week_count|pl }} sur 7</p>
+    <ol class="week-days">
+      {% for d in week %}<li class="{% if d.active %}on{% endif %}{% if d.today %} today{% endif %}{% if d.future %} future{% endif %}"><span class="hex" aria-hidden="true"></span><span aria-hidden="true">{{ d.label }}</span><span class="sr">{{ d.name }} : {% if d.active %}tu as travaillé{% elif d.future %}à venir{% else %}rien de noté{% endif %}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
 </div>
 
 <div class="grid lead-grid">
   <div class="stack">
-    <section class="card next">
-      <p class="eyebrow">Ta prochaine étape</p>
-      {% if lesson %}
-        <h2>{{ lesson.titre|typo }}</h2>
-        <p>{{ lesson.but|typo }}</p>
-        <div class="meta"><span>{% icon "clock" 16 %} {{ lesson.minutes }} min</span><span>Leçon du parcours</span>{% if lesson.best is not None %}<span>meilleur score : {{ lesson.best }} %</span>{% endif %}</div>
-        <div><a class="btn primary" href="{% url 'lesson' lesson.slug %}">Commencer la leçon {% icon "arrow" 18 %}</a></div>
-      {% elif drill %}
-        <h2>{{ drill.titre|typo }}</h2>
-        <p>Les leçons de ta phase sont validées. Il te reste à rendre ce calcul automatique : dix questions, deux séries réussies d’affilée.</p>
-        <div class="meta"><span>{% icon "clock" 16 %} 2 min</span><span>Entraînement</span></div>
-        <div><a class="btn primary" href="{% url 'drill' drill.name %}">Lancer une série {% icon "arrow" 18 %}</a></div>
-      {% elif pending %}
-        <h2>Joue, puis note ta partie</h2>
-        <p>Tes leçons sont validées. La suite se gagne en partie : les critères qui restent se mesurent sur tes bilans.</p>
-        <div><a class="btn primary" href="{% url 'game_new' %}">Noter une partie {% icon "arrow" 18 %}</a></div>
-      {% else %}
-        <h2>Objectif atteint</h2>
-        <p>Tous les critères sont validés. Master est à toi.</p>
-      {% endif %}
+    <section class="card" aria-label="Ta séance en trois temps">
+      <ol class="routine">
+        {% for s in steps %}<li class="{% if s.main %}main{% endif %}{% if s.today %} done-today{% endif %}">
+          <span class="hex{% if s.main %} l{% endif %}" aria-hidden="true">{{ s.n }}</span>
+          <div class="what">
+            <p class="kind">{{ s.kind|typo }}{% if s.today %} <span class="chip good">{% icon "check" 12 %}fait aujourd’hui</span>{% endif %}</p>
+            <h3>{{ s.title|typo }}</h3>
+            <p>{{ s.text|typo }}</p>
+          </div>
+          <div class="act"><a class="btn{% if s.main %} primary{% endif %}" href="{{ s.url }}">{{ s.cta }}{% if s.main %} {% icon "arrow" 18 %}{% endif %}</a></div>
+        </li>
+        {% endfor %}
+      </ol>
     </section>
 
     <section class="card">
-      <div class="row between"><h2>Pour passer à la suite</h2><span class="chip {% if phase.done %}good{% endif %}">{{ phase.met }} sur {{ phase.criteria|length }}</span></div>
+      <div class="row between"><h2>Pour passer à la suite</h2><a href="{% url 'progress' %}#phase-{{ phase.id }}">Toute ma progression</a></div>
       {% include "coaching/_criteria.html" with criteria=phase.criteria %}
     </section>
   </div>
 
   <div class="stack">
+    <section class="card phase-card">
+      {% hex_ring phase.met phase.criteria|length "critères" %}
+      <div>
+        <h2>{{ phase.titre|typo }}</h2>
+        <p>{{ phase.intro|typo }}</p>
+        <div class="rank">{% if rank %}<i class="{{ rank.tier }}"></i>{{ rank.rank_label }}{% else %}<i></i>Pas encore de rang noté{% endif %}</div>
+      </div>
+    </section>
+
     <section class="card">
-      <h2>Tes parties</h2>
+      <h2>Tes dernières parties</h2>
       {% if recent %}
         <p>{% form_dots recent %}</p>
         {% if stats %}<p class="muted">Place moyenne sur tes {{ stats.count }} dernière{{ stats.count|pl }} partie{{ stats.count|pl }} classée{{ stats.count|pl }} : <strong class="num">{{ stats.average|fr:2 }}</strong>. Top 4 : <strong class="num">{{ stats.top4 }} %</strong>.</p>
@@ -51,16 +59,16 @@
       {% else %}
         <p class="muted">Après chaque partie, note ta place et réponds à quelques questions. C’est ce bilan qui valide tes critères, et il prend trente secondes.</p>
       {% endif %}
-      <div class="row"><a class="btn" href="{% url 'game_new' %}">{% icon "plus" 18 %}Noter une partie</a><a class="btn" href="{% url 'cheatsheet' %}">{% icon "list" 18 %}Antisèche</a>{% if recent %}<a class="btn quiet" href="{% url 'games' %}">Tout voir</a>{% endif %}</div>
-    </section>
-
-    <section class="card">
-      <h2>Le chemin</h2>
-      <ul class="lessons">
-        {% for p in phases %}<li><a href="{% url 'progress' %}#phase-{{ p.id }}"><span class="n">{{ p.id }}</span><span><b>{{ p.titre|typo }}</b><small>{{ p.lp }}</small></span>
-          {% if p.done %}<span class="chip good">validée</span>{% elif p.id == phase.id %}<span class="chip gold">en cours</span>{% else %}<span class="chip">{{ p.met }}/{{ p.criteria|length }}</span>{% endif %}</a></li>{% endfor %}
-      </ul>
+      <div class="row"><a class="btn" href="{% url 'cheatsheet' %}">{% icon "list" 18 %}Antisèche</a>{% if recent %}<a class="btn quiet" href="{% url 'games' %}">Tout le journal</a>{% endif %}</div>
     </section>
   </div>
 </div>
+
+<section style="margin-top:1.75rem">
+  <h2>Le chemin vers Master</h2>
+  <ol class="path">
+    {% for p in phases %}<li class="ph-{{ p.id }}{% if p.id == phase.id %} current{% endif %}"><a href="{% url 'course' %}#phase-{{ p.id }}"><span class="hex ph" aria-hidden="true">{{ p.id }}</span><b>{{ p.titre|typo }}</b><small>{% if p.done %}validée{% elif p.id == phase.id %}en cours · {{ p.met }} sur {{ p.criteria|length }}{% else %}{{ p.met }} sur {{ p.criteria|length }}{% endif %}</small></a></li>
+    {% endfor %}
+  </ol>
+</section>
 {% endblock %}
