@@ -32,6 +32,27 @@ lecons:
           bonne: 6
           pourquoi: Niveau 6 à 3-2, au moment de ton deuxième augment.
       - texte: |
+          **Les niveaux s'achètent.** Chaque round te donne 2 XP gratuits, mais ils ne suffisent pas pour tenir ces repères. Le bouton d'XP de la boutique vend **4 XP pour 4 or**.
+
+          À `2-1`, un achat de 4 XP te fait passer niveau 4. À `2-5`, un achat de plus te fait passer niveau 5. Ce sont les deux seuls achats d'XP du stage 2.
+      - nombre:
+          q: Combien d'or coûtent 4 XP ?
+          bonne: 4
+          unite: or
+          pourquoi: 4 or les 4 XP. C'est le prix de chaque achat d'XP, à tous les niveaux.
+      - texte: |
+          **Une paire**, ce sont deux exemplaires du même champion : deux copies dans la boutique, ou une copie dans la boutique d'un champion que tu possèdes déjà.
+
+          **Pourquoi elle compte.** Trois exemplaires du même champion fusionnent en un 2★, bien plus fort. Avec une paire, il ne te manque plus qu'une copie. C'est pour cela qu'au début de partie, tu achètes les paires et rien d'autre.
+      - choix:
+          q: La boutique te montre une copie d'un champion. Quand forme-t-elle une paire ?
+          options:
+            - Toujours, une copie suffit
+            - Quand j'ai déjà ce champion, ou qu'une deuxième copie est dans la boutique
+            - Seulement quand j'en ai déjà deux
+          bonne: 1
+          pourquoi: Une paire, c'est deux exemplaires du même champion. Avec la troisième copie, ils fusionnent en un 2★.
+      - texte: |
           **Stage 1.** Au carrousel, prends un composant utile. Achète toutes les paires que la boutique te propose. Ne relance jamais.
 
           **Stage 2.** Niveau 4 à `2-1`, niveau 5 à `2-5`. Pose le plateau le plus fort possible avec ce que tu as, sans te soucier de ta compo finale. Pose un premier objet. Finis chaque round sur une dizaine d'or.
