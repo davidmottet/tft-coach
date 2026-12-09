@@ -1,0 +1,45 @@
+# Autoriser la mise en ligne d'une version.
+#
+# À chaque arrivée sur main : les tests, puis une attente d'approbation (environnement « production »,
+# dont les approbateurs se règlent dans Settings → Environments). L'approbation ne lance rien depuis
+# GitHub : elle inscrit seulement, dans les déploiements du dépôt, que ce commit est autorisé.
+# C'est le serveur qui lit cette inscription et se met à jour lui-même (voir le README, « Mettre à jour »).
+# GitHub ne détient donc aucun accès au serveur.
+#
+# Éteint par défaut : il faut la variable de dépôt DEPLOIEMENT=oui (Settings → Variables) et un
+# environnement « production » avec au moins un approbateur. Sans approbateur, tout serait autorisé d'office.
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploiement
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: vars.DEPLOIEMENT == 'oui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image et lancer les tests
+        run: docker compose --profile tests run --rm --build tests
+
+  autoriser:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - name: Version autorisée
+        run: echo "Commit $GITHUB_SHA autorisé pour la mise en ligne."

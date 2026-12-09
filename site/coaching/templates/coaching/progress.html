@@ -7,20 +7,29 @@
     <h1>Progression</h1>
     <p>Six phases, une par tranche de rang, quatre critères chacune. Un critère ne se coche pas à la main : le site le valide à partir de tes leçons, de tes séries d’entraînement et de tes bilans de parties. Clique sur un critère pour voir ce qu’il veut dire et ce qu’il te reste à faire.</p>
   </div>
-  <span class="chip {% if met == total %}good{% else %}gold{% endif %}">{{ met }} critère{{ met|pl }} sur {{ total }}</span>
+  <div class="progress-hero">
+    {% hex_ring met total "critères" 112 %}
+    <div>{% if rank %}<p class="rank"><i class="{{ rank.tier }}"></i>{{ rank.rank_label }}</p><p class="muted">Rang noté le {{ rank.played_on|date:"j F" }}</p>{% else %}<p class="rank"><i></i>Pas encore de rang</p><p class="muted">Indique-le en notant une partie classée.</p>{% endif %}</div>
+  </div>
 </div>
 <section class="card" style="margin-bottom:1.25rem">
-  <div class="row between"><h2>Ton rang</h2><div class="rank">{% if rank %}<i class="{{ rank.tier }}"></i>{{ rank.rank_label }}<span class="muted">, noté le {{ rank.played_on|date:"j F" }}</span>{% else %}<span class="muted">Pas encore noté. Indique-le en notant une partie classée.</span>{% endif %}</div></div>
+  <h2>L’échelle des rangs</h2>
   <ul class="ladder" aria-label="Les dix paliers du classement">
-    {% for step in ladder %}<li class="{% if step.on %}on{% endif %}{% if step.goal %} goal{% endif %}"><span class="rank"><i class="{{ step.key }}"></i>{{ step.label }}</span></li>{% endfor %}
+    {% for step in ladder %}<li class="{% if step.on %}on{% endif %}{% if step.goal %} goal{% endif %}"><span class="hex {{ step.key }}" aria-hidden="true"></span><b>{{ step.label }}</b><small>{% if step.on %}tu es ici{% elif step.goal %}objectif{% endif %}</small></li>
+    {% endfor %}
   </ul>
 </section>
 {% for p in phases %}
-<section class="card phase" id="phase-{{ p.id }}">
-  <div class="phase-head"><span class="ph-n">Phase {{ p.id }}</span><h2>{{ p.titre|typo }}</h2>
-    {% if p.done %}<span class="chip good">validée</span>{% elif p.id == current %}<span class="chip gold">en cours, {{ p.met }} sur {{ p.criteria|length }}</span>{% else %}<span class="chip">{{ p.met }} sur {{ p.criteria|length }}</span>{% endif %}
-    <span class="ph-lp">{{ p.lp }}</span></div>
-  <p class="muted">{{ p.intro|typo }}</p>
+<section class="card phase ph-{{ p.id }}{% if p.id == current %} current{% endif %}" id="phase-{{ p.id }}">
+  <div class="phase-head">
+    <span class="hex ph l" aria-hidden="true">{{ p.id }}</span>
+    <div>
+      <p class="eyebrow">{% if p.id == current %}Phase en cours · {% endif %}Phase {{ p.id }} · {{ p.lp }}</p>
+      <h2>{{ p.titre|typo }}</h2>
+      <p class="muted">{{ p.intro|typo }}</p>
+    </div>
+    {% if p.done %}<span class="chip good">{% icon "check" 12 %}validée</span>{% else %}<span class="chip{% if p.id == current %} gold{% endif %}">{{ p.met }} sur {{ p.criteria|length }}</span>{% endif %}
+  </div>
   {% include "coaching/_criteria.html" with criteria=p.criteria %}
 </section>
 {% endfor %}

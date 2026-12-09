@@ -20,7 +20,7 @@ les lignes des phases que le joueur a commencées, et grandit donc avec lui.
 ## Conteneurs
 
 ```
-navigateur ── HTTPS ──► reverse proxy ──► web : Django + gunicorn ──► db : PostgreSQL 16
+navigateur ── HTTPS ──► reverse proxy ──► web : Django + gunicorn ──► db : PostgreSQL 19
 ```
 
 Pas de tâche de fond, pas de service extérieur : le site ne parle à personne.
@@ -114,3 +114,8 @@ dernière de `X-Forwarded-For`, celle que le proxy a vue lui-même.
 11. **Licence non commerciale** (5 décembre 2026) : PolyForm Noncommercial 1.0.0. Chacun peut installer, modifier et
     partager le site hors de tout usage commercial ; l'usage commercial reste réservé à l'auteur. Une licence
     « open source » au sens strict (MIT, AGPL) aurait autorisé la revente.
+12. **Une interface de coach, aux formes du jeu** (6 décembre 2026) : la première version ressemblait à un carnet
+    technique. La refonte reprend les codes d'une application de coaching (une séance du jour en trois temps, la
+    semaine d'activité, des anneaux de progression) et ceux de TFT (l'hexagone du plateau, une couleur par phase dans
+    l'ordre des coûts de champions, l'or pour les rounds). Aucune image du jeu. Pas de police distante non plus : le
+    site ne charge toujours rien depuis un autre site. La maquette a servi de référence, le code suit.

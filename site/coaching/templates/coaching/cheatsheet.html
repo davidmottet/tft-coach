@@ -19,7 +19,7 @@
 {% if phase > learned %}<p class="msg">Tu regardes l’antisèche de la phase {{ phase }}. Tu n’as pas encore validé de leçon de cette phase : certaines lignes te parleront plus tard. <a href="?phase={{ learned }}">Revenir à la phase {{ learned }}</a></p>{% endif %}
 <nav class="stage-bar" aria-label="Aller à un stage">
   <a href="#stages">Tout</a>
-  {% for s in sheet.stages %}<a href="#stage-{{ s.id }}" aria-label="{{ s.titre }}">{{ s.court }}</a>{% endfor %}
+  {% for s in sheet.stages %}<a class="hexb" href="#stage-{{ s.id }}" aria-label="{{ s.titre }}">{{ s.court }}</a>{% endfor %}
 </nav>
 <div class="sheet" id="stages">
   {% for s in sheet.stages %}

@@ -3,7 +3,7 @@
 Cap Master apprend Teamfight Tactics à quelqu'un qui part de zéro, dans l'ordre où il faut l'apprendre, et suit sa
 pratique jusqu'au rang Master. C'est un site web à installer chez soi avec Docker. Il est en français.
 
-![L'accueil : la phase en cours, la prochaine étape, les critères à valider](docs/accueil.png)
+![L'accueil : la séance du jour en trois temps, la semaine, les critères à valider](docs/accueil.png)
 
 ## Ce que fait le site
 
@@ -16,6 +16,8 @@ pratique jusqu'au rang Master. C'est un site web à installer chez soi avec Dock
 - **24 critères, quatre par phase**, que le site valide lui-même d'après tes entraînements et tes bilans. Tu ne coches
   rien à la main, et le site te dit toujours quelle est la prochaine étape.
 - **Une antisèche pour la partie** : les repères de chaque stage, limités à ce que tu as déjà appris.
+- **Une séance du jour** : apprendre cinq minutes, répéter deux minutes, jouer puis noter sa partie. L'accueil montre
+  ce qui reste à faire aujourd'hui et les jours travaillés dans la semaine.
 
 | Un entraînement | L'antisèche |
 |---|---|
@@ -186,6 +188,90 @@ Mettre à jour :
 git pull && docker compose up -d --build
 ```
 
+### Changer de version majeure de PostgreSQL
+
+Une base créée par une version majeure de PostgreSQL ne s'ouvre pas avec la suivante : après un simple `git pull`
+qui passe de PostgreSQL 16 à 19, le conteneur `db` refuse de démarrer (il signale des données d'une autre version) et
+le site reste arrêté. Les données ne sont pas touchées, mais il faut les faire passer d'une version à l'autre par une
+sauvegarde et un import. Dans `site/`, en commençant avec l'ancienne version en service :
+
+1. Récupérer la nouvelle version et construire l'image, sans rien arrêter :
+
+   ```bash
+   git pull && docker compose build web
+   ```
+
+2. Arrêter le site (la coupure commence ici), puis sauvegarder pendant que l'ancienne base tourne encore :
+
+   ```bash
+   docker compose stop web && sh scripts/backup.sh
+   ```
+
+   La commande affiche le nom du fichier. Vérifier que la sauvegarde est complète : la commande suivante doit
+   répondre `1` ; sinon, ne pas aller plus loin.
+
+   ```bash
+   gunzip -c data/backups/<fichier>.sql.gz | grep -c '^-- PostgreSQL database dump complete'
+   ```
+
+   (La mention n'est pas forcément sur les toutes dernières lignes : les versions récentes de `pg_dump` ajoutent
+   une ligne `\unrestrict` après elle.)
+
+3. Tout arrêter et mettre l'ancien volume de côté sous un autre nom, puis le supprimer :
+
+   ```bash
+   docker compose down
+   docker volume create coach-tft_db-pg16
+   docker run --rm -v coach-tft_db:/de:ro -v coach-tft_db-pg16:/vers postgres:16-alpine sh -c 'cp -a /de/. /vers/'
+   docker volume rm coach-tft_db
+   ```
+
+4. Démarrer la nouvelle base, vide, y importer la sauvegarde et relancer le site :
+
+   ```bash
+   docker compose up -d --wait db
+   gunzip -c data/backups/<fichier>.sql.gz | docker compose exec -T db psql -q -v ON_ERROR_STOP=1 -U coach coach
+   docker compose up -d --wait
+   ```
+
+   L'import n'affiche que des résultats de `setval` ; une ligne `ERROR` l'arrête.
+
+5. Vérifier le site et la progression des comptes. Quand tout va bien depuis quelques jours, le volume mis de côté
+   peut être supprimé : `docker volume rm coach-tft_db-pg16`.
+
+Sur une petite base, la coupure dure moins d'une minute (une vingtaine de secondes à l'essai).
+
+Retour arrière : `docker compose down`, revenir au commit précédent (`git checkout <commit>`), supprimer le volume
+`coach-tft_db` de la nouvelle version, le recréer vide (`docker volume create coach-tft_db`), y recopier
+`coach-tft_db-pg16` avec la même commande `cp -a` dans l'autre sens, puis `docker compose up -d --build`. Ce qui a
+été noté depuis la migration est alors perdu : une sauvegarde faite par la nouvelle version ne s'importe pas dans
+l'ancienne.
+
+Avec la mise en ligne sur approbation (ci-dessous) : ne pas approuver une version qui change de version majeure tant
+que cette migration n'est pas faite. Sinon la mise à jour échoue (la base ne démarre pas) et le script revient de
+lui-même à la version précédente, après quelques minutes de coupure et une alerte. Le bon ordre : fusionner, faire la
+migration à la main sur le serveur (le `git pull` de l'étape 1 amène le commit fusionné), puis approuver ; le serveur
+voit qu'il est déjà à jour et ne fait rien.
+
+### Mise en ligne sur approbation (facultatif)
+
+Pour une instance publique, le dépôt sait attendre un accord avant chaque mise en ligne, sans donner à GitHub
+le moindre accès au serveur :
+
+1. une fusion dans `main` lance le workflow « Déploiement » : les tests, puis une attente d'approbation ;
+2. l'approbation inscrit le commit comme autorisé dans les déploiements du dépôt, rien de plus ;
+3. le serveur, par cron, lit cette inscription (API publique, sans jeton) et se met à jour lui-même :
+   sauvegarde, reconstruction, contrôle de santé, retour au commit précédent en cas d'échec.
+
+À régler une fois :
+
+- sur GitHub, un environnement `production` avec au moins un approbateur (Settings → Environments), puis la
+  variable de dépôt `DEPLOIEMENT=oui` (Settings → Variables). Sans approbateur, tout serait autorisé d'office ;
+- sur le serveur, `site/scripts/deploiement.sh` copié hors du dépôt, son fichier de réglages et une ligne de cron :
+  tout est décrit en tête du script.
+
+Un retour arrière ne passe pas par là : il se fait à la main (`git checkout <commit>` puis reconstruction).
+
 ## Modifier le site
 
 Le parcours et l'antisèche sont de simples fichiers YAML : on peut corriger une leçon ou en écrire une sans toucher au
@@ -195,6 +281,28 @@ code. Voir [site/README.md](site/README.md) pour l'organisation du code, l'écri
 ```bash
 docker compose --profile tests run --rm --build tests
 ```
+
+Les mêmes tests tournent sur GitHub à chaque pull request (`.github/workflows/tests.yml`).
+
+### Voir une version avec les données d'un serveur
+
+Pour juger un changement sur de vraies données, `scripts/apercu.sh` copie la base d'une installation en service dans une
+base locale à part, puis lance le code du dossier dessus. Rien n'est modifié sur le serveur. Dans `site/`, crée un
+fichier `.apercu.env` (il ne part jamais dans le dépôt) :
+
+```ini
+COACH_REMOTE=moi@mon-serveur
+COACH_REMOTE_DIR=/chemin/vers/tft-coach/site
+COACH_PREVIEW_USER=mon-compte
+```
+
+```bash
+sh scripts/apercu.sh
+```
+
+L'aperçu s'ouvre sur http://localhost:8012, sous ce compte et sans mot de passe. Il est joignable depuis ta machine
+seulement, et sa copie contient les données de tous les comptes du serveur. `sh scripts/apercu.sh stop` l'arrête et
+efface la copie.
 
 ## Limites connues
 

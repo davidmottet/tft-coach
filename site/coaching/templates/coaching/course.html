@@ -5,22 +5,35 @@
 <div class="page-head">
   <div>
     <h1>Parcours</h1>
-    <p>Des leçons courtes, dans l’ordre où il faut apprendre le jeu. Chaque leçon se termine par des questions : il faut 80 % de bonnes réponses pour la valider.</p>
+    <p>{{ total }} leçons de cinq minutes, dans l’ordre où il faut apprendre le jeu. Chaque leçon se termine par des questions : il faut 80 % de bonnes réponses pour la valider.</p>
   </div>
-  {% if next %}<a class="btn primary" href="{% url 'lesson' next.slug %}">Reprendre : {{ next.titre|typo }} {% icon "arrow" 18 %}</a>{% endif %}
+  <section class="card course-progress" aria-label="Ton avancement">
+    <div class="row between"><strong>{{ done }} leçon{{ done|pl }} validée{{ done|pl }} sur {{ total }}</strong><span class="muted num">{{ percent }} %</span></div>
+    <div class="bar" role="img" aria-label="{{ percent }} % du parcours"><i style="width:{{ percent }}%"></i></div>
+    {% if next %}<a class="btn primary" href="{% url 'lesson' next.slug %}">Reprendre : {{ next.titre|typo }}</a>{% endif %}
+  </section>
 </div>
 {% for p in phases %}
-<section class="card phase" id="phase-{{ p.id }}">
-  <div class="phase-head"><span class="ph-n">Phase {{ p.id }}</span><h2>{{ p.titre|typo }}</h2><span class="ph-lp">{{ p.lp }}</span></div>
-  <p class="muted">{{ p.intro|typo }}</p>
-  <ul class="lessons">
+<section class="card phase ph-{{ p.id }}{% if p.id == current %} current{% endif %}" id="phase-{{ p.id }}">
+  <div class="phase-head">
+    <span class="hex ph l" aria-hidden="true">{{ p.id }}</span>
+    <div>
+      <p class="eyebrow">{% if p.id == current %}Ta phase · {% endif %}Phase {{ p.id }} · {{ p.span }} · {{ p.lp }}</p>
+      <h2>{{ p.titre|typo }}</h2>
+      <p class="muted">{{ p.intro|typo }}</p>
+    </div>
+    {% if p.lessons %}<span class="chip{% if p.lessons_done == p.lessons|length %} good{% endif %}">{{ p.lessons_done }} sur {{ p.lessons|length }}</span>{% endif %}
+  </div>
+  <ul class="lesson-grid">
     {% for l in p.lessons %}
-    <li><a href="{% url 'lesson' l.slug %}"><span class="n">{{ forloop.counter }}</span>
-      <span><b>{{ l.titre|typo }}</b><small>{{ l.but|typo }}</small></span>
-      {% if l.done %}<span class="chip good">{% icon "check" 12 %}{{ l.best }} %</span>{% elif l.best is not None %}<span class="chip bad">{{ l.best }} %, à refaire</span>{% else %}<span class="chip">{{ l.minutes }} min</span>{% endif %}</a></li>
+    <li><a class="lesson-card{% if l.done %} done{% elif next and l.slug == next.slug %} next{% endif %}" href="{% url 'lesson' l.slug %}">
+      <span class="lc-top"><span>Leçon {{ forloop.counter }}</span>{% if l.done %}<span class="chip good">{% icon "check" 12 %}{{ l.best }} %</span>{% elif l.best is not None %}<span class="chip bad">{{ l.best }} %, à refaire</span>{% elif next and l.slug == next.slug %}<span class="chip next">à faire · {{ l.minutes }} min</span>{% else %}<span class="chip">{{ l.minutes }} min</span>{% endif %}</span>
+      <b>{{ l.titre|typo }}</b>
+      <small>{{ l.but|typo }}</small>
+    </a></li>
     {% endfor %}
     {% for titre in p.a_venir %}
-    <li><span class="soon"><span class="n">{% icon "lock" 16 %}</span><span><b>{{ titre|typo }}</b></span><span class="chip">bientôt</span></span></li>
+    <li><span class="lesson-card soon"><span class="lc-top"><span>{% icon "lock" 14 %} bientôt</span></span><b>{{ titre|typo }}</b></span></li>
     {% endfor %}
   </ul>
   {% if not p.lessons and not p.a_venir %}<p class="muted">Les leçons de cette phase ne sont pas encore écrites.</p>{% endif %}
