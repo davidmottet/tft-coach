@@ -25,6 +25,20 @@ document.addEventListener("DOMContentLoaded", () => {
     sync();
   }
 
+  // Bilan : avec une compo de référence, le nom de la compo ne se tape que pour « Autre chose ».
+  const played = document.querySelector("[data-ref-played]");
+  if (played) {
+    const free = [...document.querySelectorAll("[data-comp-free]")];
+    const typed = document.querySelector("input[name=comp]");
+    const sync = () => {
+      const picked = played.querySelector("input:checked");
+      const show = picked ? picked.value === "autre" : !!(typed && typed.value.trim());
+      free.forEach(el => { el.hidden = !show; });
+    };
+    played.querySelectorAll("input").forEach(r => r.addEventListener("change", sync));
+    sync();
+  }
+
   // Critères : le rond ouvre l’explication, comme la ligne elle-même (il ne se coche pas à la main).
   document.querySelectorAll(".crit-list .tick").forEach(tick => tick.addEventListener("click", () => {
     const more = tick.parentElement.querySelector("details");

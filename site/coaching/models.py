@@ -25,6 +25,13 @@ CAUSES = [   # ce qui a coûté la partie, pour une place de 5e à 8e
     ("inconnu", "Je ne sais pas"),
 ]
 
+CARRIERS = [("physique", "Physique"), ("magique", "Magique")]   # le type du porteur d'une compo
+REF_PLAYED = [   # « Qu'as-tu joué ? » dans le bilan, quand une compo de référence est choisie
+    ("ref", "Ma compo de référence"),
+    ("repli", "Mon repli"),
+    ("autre", "Autre chose"),
+]
+
 
 def today():
     return timezone.localdate()
@@ -75,6 +82,7 @@ class Game(models.Model):
     queue = models.CharField(max_length=10, choices=QUEUES, default="classee")
     placement = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(8)])
     comp = models.CharField(max_length=80, blank=True)            # nom libre de la compo jouée
+    ref_played = models.CharField(max_length=6, choices=REF_PLAYED, blank=True)   # réponse du jour, vide sans compo de référence
 
     gold_left = models.PositiveSmallIntegerField(null=True, blank=True)        # or restant à l'élimination
     hit_50 = models.BooleanField(null=True, blank=True)                        # 50 or atteints pendant le stage 3
@@ -118,6 +126,25 @@ class Game(models.Model):
 
     def __str__(self):
         return "%s : %s, %de" % (self.owner, self.played_on, self.placement)
+
+
+class RefComp(models.Model):
+    """La compo de référence du joueur et son repli. La plus récente est celle en cours ; les anciennes restent, avec leur date.
+
+    Le site ne connaît que le nom que le joueur leur donne : aucune liste de compos (voir CONCEPTION.md).
+    """
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ref_comps")
+    name = models.CharField(max_length=80)
+    carrier = models.CharField(max_length=10, choices=CARRIERS)
+    fallback = models.CharField(max_length=80)                    # le repli, avec un porteur du même type
+    chosen_at = models.DateTimeField(default=timezone.now)
+    checked_at = models.DateTimeField(default=timezone.now)       # dernière vérification après un patch
+
+    class Meta:
+        ordering = ["-chosen_at", "-id"]
+
+    def __str__(self):
+        return "%s : %s (repli %s)" % (self.owner, self.name, self.fallback)
 
 
 class Declaration(models.Model):

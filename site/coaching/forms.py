@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 
-from .models import CAUSES, DIVISIONS, TIERS, Game
+from .models import CARRIERS, CAUSES, DIVISIONS, REF_PLAYED, TIERS, Game, RefComp
 
 YES_NO = [("1", "Oui"), ("0", "Non")]
 BOOLEANS = ("hit_50", "no_guide", "knew_contest", "pivot", "repositioned")
@@ -19,7 +19,7 @@ QUESTIONS_BY_PHASE = {
     4: ["repositioned", "patch"],
     5: ["turning_round"],
 }
-ALWAYS = ["played_on", "queue", "placement", "comp", "cause", "cause_note", "tier", "division", "lp"]
+ALWAYS = ["played_on", "queue", "placement", "comp", "ref_played", "cause", "cause_note", "tier", "division", "lp"]
 
 
 def yes_no(label, help_text=""):
@@ -36,10 +36,11 @@ class GameForm(forms.ModelForm):
     knew_contest = yes_no("Savais-tu qui te contestait avant le stage 4 ?", "Qui collectionnait ton porteur ou jouait tes traits.")
     pivot = yes_no("As-tu changé de compo en cours de partie ?")
     repositioned = yes_no("As-tu repositionné à chaque round du stage 5 ?", "Réponds non si tu es sorti avant le stage 5.")
+    ref_played = forms.ChoiceField(label="Qu'as-tu joué ?", choices=REF_PLAYED, required=False, widget=forms.RadioSelect)
 
     class Meta:
         model = Game
-        fields = ["played_on", "queue", "placement", "comp", "gold_left", "hit_50", "no_guide", "level_45", "idle_components",
+        fields = ["played_on", "queue", "placement", "comp", "ref_played", "gold_left", "hit_50", "no_guide", "level_45", "idle_components",
                   "knew_contest", "pivot", "repositioned", "cause", "cause_note", "turning_round", "tier", "division", "lp", "patch"]
         labels = {
             "played_on": "Date", "comp": "Ta compo", "gold_left": "Or restant à ton élimination",
@@ -68,8 +69,14 @@ class GameForm(forms.ModelForm):
             "patch": forms.TextInput(attrs={"placeholder": "19.1", "size": 6}),
         }
 
-    def __init__(self, *args, phase=0, **kwargs):
+    def __init__(self, *args, phase=0, ref_comp=None, **kwargs):
         super().__init__(*args, **kwargs)
+        self.ref_comp = ref_comp
+        if ref_comp:                                # les boutons portent les noms que le joueur a donnés
+            self.fields["ref_played"].choices = [("ref", "Ma compo : %s" % ref_comp.name),
+                                                 ("repli", "Mon repli : %s" % ref_comp.fallback), ("autre", "Autre chose")]
+        elif not self.instance.ref_played:          # sans compo de référence, la compo se tape comme avant
+            del self.fields["ref_played"]
         self.fields["cause"].choices = [("", "Choisis la cause principale")] + list(CAUSES)
         self.fields["tier"].choices = [("", "Pas de rang à noter")] + list(TIERS)
         self.fields["division"].choices = [("", "–")] + list(DIVISIONS)
@@ -99,10 +106,45 @@ class GameForm(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
+        choice = data.get("ref_played")
+        # Le nom de la compo est recopié dans `comp`, au moment de la réponse : une partie déjà notée garde le sien
+        # quand le joueur change de compo de référence.
+        if self.ref_comp and choice in ("ref", "repli") and (not self.instance.pk or "ref_played" in self.changed_data):
+            data["comp"] = self.ref_comp.name if choice == "ref" else self.ref_comp.fallback
         if data.get("placement") == 1 and "gold_left" in self.fields:
             data["gold_left"] = None                # le vainqueur n'est pas éliminé
         if data.get("tier") in ("master", "grandmaster", "challenger"):
             data["division"] = None
+        return data
+
+
+class RefCompForm(forms.ModelForm):
+    """Choisir sa compo de référence et son repli : des noms libres, aucune liste fournie par le site."""
+
+    carrier = forms.ChoiceField(label="Son porteur", choices=CARRIERS, widget=forms.RadioSelect)
+
+    class Meta:
+        model = RefComp
+        fields = ["name", "carrier", "fallback"]
+        labels = {"name": "Ta compo de référence", "fallback": "Ton repli"}
+        help_texts = {
+            "name": "Le nom que tu lui donnes : « Pentakill », « reroll Annie ».",
+            "carrier": "Physique s'il veut des épées et des arcs, magique s'il veut des bâtons et des larmes.",
+            "fallback": "Une autre compo avec un porteur du même type, pour que tes objets servent encore.",
+        }
+        widgets = {"name": forms.TextInput(attrs={"autocomplete": "off"}),
+                   "fallback": forms.TextInput(attrs={"autocomplete": "off"})}
+
+    def clean_name(self):
+        return " ".join(self.cleaned_data["name"].split())
+
+    def clean_fallback(self):
+        return " ".join(self.cleaned_data["fallback"].split())
+
+    def clean(self):
+        data = super().clean()
+        if data.get("name") and data.get("fallback") and data["name"].lower() == data["fallback"].lower():
+            self.add_error("fallback", "Le repli est une autre compo que ta compo de référence.")
         return data
 
 
