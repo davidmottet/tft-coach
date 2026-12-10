@@ -1,11 +1,11 @@
 from django.contrib import admin
 
-from .models import Declaration, DrillRun, Game, LessonProgress
+from .models import Declaration, DrillRun, Game, LessonProgress, RefComp
 
 
 @admin.register(Game)
 class GameAdmin(admin.ModelAdmin):
-    list_display = ("played_on", "owner", "queue", "placement", "comp", "tier", "lp")
+    list_display = ("played_on", "owner", "queue", "placement", "comp", "ref_played", "tier", "lp")
     list_filter = ("queue", "tier", "owner")
 
 
@@ -18,6 +18,11 @@ class LessonProgressAdmin(admin.ModelAdmin):
 class DrillRunAdmin(admin.ModelAdmin):
     list_display = ("created_at", "owner", "drill", "correct", "total")
     list_filter = ("drill", "owner")
+
+
+@admin.register(RefComp)
+class RefCompAdmin(admin.ModelAdmin):
+    list_display = ("chosen_at", "owner", "name", "carrier", "fallback", "checked_at")
 
 
 admin.site.register(Declaration)

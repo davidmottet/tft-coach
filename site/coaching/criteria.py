@@ -33,6 +33,7 @@ class Facts:
         self.ranked = [g for g in self.games if g.queue == "classee"]
         self.lessons = {p.lesson: p for p in user.lessons.all()}
         self.declared = set(user.declarations.values_list("key", flat=True))
+        self.ref_comp = user.ref_comps.first()                           # la compo de référence en cours, ou None
         self.runs = {}
         for run in user.drill_runs.all():                                # les plus récentes d'abord
             self.runs.setdefault(run.drill, []).append(run)
@@ -148,6 +149,17 @@ def p1_b(f):
                   % (good, len(games)) if games else "aucune partie notée pour l'instant", "Note l'or qu'il te reste à ta mort")
 
 
+def p1_c(f):
+    if not f.ref_comp:
+        return result(False, "pas encore de compo de référence", "Choisis ta compo de référence", ("my_comp",))
+    games = f.games[:5]
+    good = sum(1 for g in games if g.ref_played in ("ref", "repli") and g.no_guide)
+    return result(len(games) >= 5 and good == 5,
+                  "%d sur tes %d dernières parties notées jouées avec ta compo ou ton repli, sans guide (il en faut 5 sur 5)"
+                  % (good, len(games)) if games else "aucune partie notée pour l'instant",
+                  "Note chaque partie : ce que tu as joué, et si tu as ouvert un guide")
+
+
 def p1_d(f):
     games = f.ranked[:20]
     avg = f.average(games)
@@ -234,9 +246,9 @@ CRITERIA = [   # id, phase, ce que tu sais faire, ce que ça veut dire, comment 
     ("p1-b", 1, "Je meurs avec moins de 10 or.",
      "L'or ne sert plus à rien une fois que tu es éliminé. Quand tes PV sont bas et que le prochain combat peut t'éliminer, tu dépenses tout avant ce combat.",
      "Question du bilan « or restant à ton élimination » : moins de 10 sur tes 5 dernières éliminations.", p1_b),
-    ("p1-c", 1, "Je joue une compo sans regarder de guide.",
-     "Une « compo », pour composition, est un plateau de fin de partie : ses 8 champions, leurs traits, les 3 objets du porteur et les 3 objets du tank. La jouer sans guide veut dire que tu n'ouvres plus le site de statistiques pendant la partie.",
-     "Question du bilan « jouée sans ouvrir de guide ? » : oui sur tes 5 dernières parties.", _share("no_guide", 5, 5)),
+    ("p1-c", 1, "Je joue ma compo de référence sans regarder de guide.",
+     "Une « compo », pour composition, est un plateau de fin de partie : ses 8 champions, leurs traits, les 3 objets du porteur et les 3 objets du tank. Ta compo de référence est celle que tu joues à chaque partie, avec un repli du même type quand elle est contestée. La jouer sans guide veut dire que tu n'ouvres plus le site de statistiques pendant la partie.",
+     "Tu choisis ta compo de référence sur la page « Ma compo ». Puis, dans le bilan, « Qu'as-tu joué ? » et « jouée sans ouvrir de guide ? » : ta compo ou ton repli, sans guide, sur tes 5 dernières parties.", p1_c),
     ("p1-d", 1, "Ma place moyenne est sous 4,2 sur 20 parties, et je suis Or.",
      "Ta place moyenne est la somme de tes places divisée par le nombre de parties. La moyenne de tous les joueurs est 4,5. Sous 4,2, tes LP montent régulièrement.",
      "Calculé sur tes 20 dernières parties classées, avec le rang que tu indiques.", p1_d),

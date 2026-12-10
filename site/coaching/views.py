@@ -19,7 +19,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from . import content, criteria, drills
-from .forms import DeleteAccountForm, GameForm, SignupForm
+from .forms import DeleteAccountForm, GameForm, RefCompForm, SignupForm
 from .models import TIERS, Declaration, DrillRun, Game, LessonProgress
 
 DECLARABLE = {"tutoriel"}
@@ -365,7 +365,7 @@ def game_form(request, pk=None):
         ranked = facts.rank_game
         if ranked:
             initial.update(tier=ranked.tier, division=ranked.division)
-    form = GameForm(request.POST or None, instance=game, initial=initial, phase=current)
+    form = GameForm(request.POST or None, instance=game, initial=initial, phase=current, ref_comp=facts.ref_comp)
     if request.method == "POST" and form.is_valid():
         saved = form.save(commit=False)
         saved.owner = request.user
@@ -373,7 +373,8 @@ def game_form(request, pk=None):
         messages.success(request, "Partie modifiée." if game else "Partie notée : %s place." % ("1re" if saved.placement == 1 else "%de" % saved.placement))
         return redirect("games" if game else "home")
     comps = sorted({g.comp for g in facts.games if g.comp})
-    return render(request, "coaching/game_form.html", {"form": form, "game": game, "comps": comps, "phase": current})
+    return render(request, "coaching/game_form.html", {"form": form, "game": game, "comps": comps, "phase": current,
+                                                       "ref_comp": facts.ref_comp})
 
 
 @require_POST
@@ -381,6 +382,63 @@ def game_delete(request, pk):
     get_object_or_404(Game, pk=pk, owner=request.user).delete()
     messages.success(request, "Partie supprimée.")
     return redirect("games")
+
+
+# ------------------------------------------------------------------ ma compo de référence
+
+REF_TARGET_GAMES = 20       # le repère : une vingtaine de parties pour connaître une compo
+REF_CHECK_DAYS = 14         # un patch toutes les deux semaines : la compo se revérifie
+REF_CONTEST_ALERT = (3, 10) # « compo contestée » cause de 3 des 10 dernières parties jouées avec elle
+
+
+def share(games, field, wanted=bool):
+    """La part des parties où la réponse convient, parmi celles où la question a une réponse (None sans réponse)."""
+    answered = [g for g in games if getattr(g, field) is not None]
+    if not answered:
+        return None
+    return {"percent": round(100 * sum(1 for g in answered if wanted(getattr(g, field))) / len(answered)), "count": len(answered)}
+
+
+def ref_comp_stats(ref, games, phase):
+    """La routine sur les parties jouées avec la compo de référence depuis qu'elle est choisie (les plus récentes d'abord)."""
+    mine = [g for g in games if g.ref_played == "ref" and g.created_at >= ref.chosen_at]
+    dead = [g.gold_left for g in mine if g.gold_left is not None and g.placement > 1]
+    contested = sum(1 for g in mine[:REF_CONTEST_ALERT[1]] if g.cause == "conteste")
+    return {
+        "count": len(mine), "target": REF_TARGET_GAMES,
+        "results": game_stats(mine),
+        "hit_50": share(mine, "hit_50"),
+        "no_guide": share(mine, "no_guide"),
+        "gold_left": {"average": sum(dead) / len(dead), "count": len(dead)} if dead else None,
+        "level_45": share(mine, "level_45", lambda v: v >= 8) if phase >= 2 else None,
+        "contested": contested >= REF_CONTEST_ALERT[0],
+    }
+
+
+def my_comp(request):
+    """Ma compo : la compo de référence, son repli, et la routine mesurée sur les parties jouées avec elle."""
+    facts, _, current = player_state(request.user)
+    ref = facts.ref_comp
+    action = request.POST.get("action") if request.method == "POST" else ""
+    if action == "keep" and ref:                            # « elle tient toujours » : le délai repart
+        ref.checked_at = timezone.now()
+        ref.save(update_fields=["checked_at"])
+        messages.success(request, "Noté. Le site te reposera la question dans %d jours." % REF_CHECK_DAYS)
+        return redirect("my_comp")
+    form = RefCompForm(request.POST if action == "choose" else None,
+                       initial={"carrier": ref.carrier} if ref else None)
+    if action == "choose" and form.is_valid():
+        chosen = form.save(commit=False)
+        chosen.owner = request.user                         # un nouveau choix : l'ancien reste, avec sa date
+        chosen.save()
+        messages.success(request, "Ta compo de référence : %s. Ton repli : %s." % (chosen.name, chosen.fallback))
+        return redirect("my_comp")
+    due = bool(ref) and timezone.now() >= ref.checked_at + timedelta(days=REF_CHECK_DAYS)
+    return render(request, "coaching/my_comp.html", {
+        "ref": ref, "form": form, "changing": action == "choose" or request.GET.get("changer") == "1",
+        "stats": ref_comp_stats(ref, facts.games, current) if ref else None, "check_due": due, "phase": current,
+        "history": list(request.user.ref_comps.all()[1:]), "contest_alert": REF_CONTEST_ALERT, "check_days": REF_CHECK_DAYS,
+    })
 
 
 # ------------------------------------------------------------------ progression

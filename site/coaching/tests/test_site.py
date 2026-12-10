@@ -15,7 +15,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from coaching import content, criteria, drills
-from coaching.models import Declaration, DrillRun, Game, LessonProgress
+from coaching.models import Declaration, DrillRun, Game, LessonProgress, RefComp
 
 User = get_user_model()
 
@@ -189,6 +189,24 @@ class CriteriaTests(TestCase):
         self.assertTrue(crit(self.user, "p1-d")["done"])
         self.assertFalse(crit(self.user, "p2-d")["done"])
 
+    def test_reference_comp_without_guide(self):
+        for i in range(5):
+            game(self.user, 4, days_ago=i + 10, no_guide=True, comp="Pentakill")
+        self.assertFalse(crit(self.user, "p1-c")["done"])               # pas de compo de référence : rien ne compte
+        self.assertEqual(crit(self.user, "p1-c")["url"], reverse("my_comp"))
+        RefComp.objects.create(owner=self.user, name="Pentakill", carrier="magique", fallback="Sorciers")
+        self.assertFalse(crit(self.user, "p1-c")["done"])               # parties notées avant le choix, sans réponse
+        for i, played in enumerate(["ref", "repli", "ref", "ref", "ref"]):
+            game(self.user, 5, days_ago=i, no_guide=True, ref_played=played)
+        self.assertTrue(crit(self.user, "p1-c")["done"])
+        self.assertEqual(crit(self.user, "p1-c")["url"], reverse("game_new"))
+        RefComp.objects.create(owner=self.user, name="Gardiens", carrier="physique", fallback="Duellistes")
+        self.assertTrue(crit(self.user, "p1-c")["done"])                # changer de compo ne retire rien
+        game(self.user, 3, ref_played="autre", no_guide=True)
+        self.assertFalse(crit(self.user, "p1-c")["done"])
+        game(self.user, 3, ref_played="ref", no_guide=False)
+        self.assertFalse(crit(self.user, "p1-c")["done"])
+
     def test_pivot_and_causes(self):
         game(self.user, 3, pivot=True)
         self.assertTrue(crit(self.user, "p3-b")["done"])
@@ -212,7 +230,7 @@ class PageTests(TestCase):
     def test_pages_answer(self):
         game(self.user, 6, cause="eco", tier="fer", division=2, lp=40, comp="Pentakill")
         game(self.user, 2, days_ago=1, comp="Pentakill")
-        for name in ("home", "course", "drills", "games", "game_new", "progress", "cheatsheet"):
+        for name in ("home", "course", "drills", "games", "game_new", "progress", "cheatsheet", "my_comp"):
             self.assertEqual(self.client.get(reverse(name)).status_code, 200, name)
         for lesson in content.lessons():
             self.assertEqual(self.client.get(reverse("lesson", args=[lesson["slug"]])).status_code, 200, lesson["slug"])
@@ -319,6 +337,54 @@ class PageTests(TestCase):
         self.assertIsNone(saved.hit_50)                                     # question d'une phase plus avancée : pas posée
         self.assertEqual(self.client.post(reverse("game_new"), {"queue": "classee", "played_on": "2026-12-03"}).status_code, 200)
         self.assertEqual(Game.objects.count(), 1)                           # sans place, rien n'est enregistré
+
+    def test_noting_a_game_with_a_reference_comp(self):
+        base = {"placement": "4", "queue": "classee", "played_on": "2026-12-03"}
+        self.assertNotIn("ref_played", self.client.get(reverse("game_new")).context["form"].fields)
+        RefComp.objects.create(owner=self.user, name="Pentakill", carrier="magique", fallback="Sorciers")
+        self.assertContains(self.client.get(reverse("game_new")), "Mon repli : Sorciers")
+        self.client.post(reverse("game_new"), {**base, "ref_played": "ref", "comp": "tapé par erreur"})
+        self.client.post(reverse("game_new"), {**base, "ref_played": "repli"})
+        self.client.post(reverse("game_new"), {**base, "ref_played": "autre", "comp": "Reroll Annie"})
+        self.assertEqual(list(Game.objects.order_by("id").values_list("ref_played", "comp")),
+                         [("ref", "Pentakill"), ("repli", "Sorciers"), ("autre", "Reroll Annie")])
+        first = Game.objects.order_by("id").first()
+        RefComp.objects.create(owner=self.user, name="Gardiens", carrier="physique", fallback="Duellistes")
+        self.client.post(reverse("game_edit", args=[first.pk]), {**base, "placement": "2", "ref_played": "ref", "comp": "Pentakill"})
+        first.refresh_from_db()
+        self.assertEqual((first.placement, first.comp), (2, "Pentakill"))   # la partie garde la compo du jour
+
+    def test_my_comp_page(self):
+        url = reverse("my_comp")
+        self.assertContains(self.client.get(url), "Choisis ta compo de référence")
+        self.assertEqual(self.client.post(url, {"action": "choose", "name": "Pentakill", "carrier": "magique",
+                                                "fallback": " pentakill "}).status_code, 200)   # le repli est une autre compo
+        self.assertRedirects(self.client.post(url, {"action": "choose", "name": " Pentakill ", "carrier": "magique",
+                                                    "fallback": "Sorciers"}), url)
+        ref = RefComp.objects.get(owner=self.user)
+        self.assertEqual((ref.name, ref.fallback), ("Pentakill", "Sorciers"))
+        for i, cause in enumerate(["conteste", "conteste", "eco", "conteste"]):
+            game(self.user, 6, days_ago=i, ref_played="ref", cause=cause, hit_50=i % 2 == 0, gold_left=12, no_guide=True)
+        game(self.user, 2, ref_played="autre")                            # pas jouée avec la compo : hors des chiffres
+        page = self.client.get(url)
+        stats = page.context["stats"]
+        self.assertEqual((stats["count"], stats["hit_50"]["percent"], stats["no_guide"]["percent"]), (4, 50, 100))
+        self.assertEqual(stats["gold_left"]["average"], 12)
+        self.assertTrue(stats["contested"])
+        self.assertContains(page, "souvent contestée")
+        self.assertFalse(page.context["check_due"])
+        RefComp.objects.filter(pk=ref.pk).update(checked_at=timezone.now() - timedelta(days=15))
+        self.assertContains(self.client.get(url), "Elle tient toujours")
+        self.assertRedirects(self.client.post(url, {"action": "keep"}), url)
+        self.assertFalse(self.client.get(url).context["check_due"])     # le délai repart
+        self.client.post(url, {"action": "choose", "name": "Gardiens", "carrier": "physique", "fallback": "Duellistes"})
+        page = self.client.get(url)
+        self.assertEqual(page.context["ref"].name, "Gardiens")
+        self.assertEqual([old.name for old in page.context["history"]], ["Pentakill"])   # l'ancien choix reste
+        self.assertEqual(page.context["stats"]["count"], 0)              # les chiffres repartent du nouveau choix
+        other = User.objects.create_user("autre", password="un-mot-de-passe-long")
+        RefComp.objects.create(owner=other, name="Secret", carrier="physique", fallback="Autre secret")
+        self.assertNotContains(self.client.get(url), "Secret")
 
     def test_winner_has_no_gold_left(self):
         self.client.post(reverse("game_new"), {"placement": "1", "queue": "classee", "played_on": "2026-12-03", "gold_left": "40"})

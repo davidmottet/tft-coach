@@ -15,11 +15,15 @@
     <legend>Le résultat</legend>
     <div class="form-row"><span class="label" id="l-place">{{ form.placement.label }}</span><div class="pills places" role="group" aria-labelledby="l-place">{{ form.placement }}</div>{{ form.placement.errors }}</div>
     <div class="form-row"><span class="label" id="l-queue">{{ form.queue.label }}</span><div class="pills" role="group" aria-labelledby="l-queue">{{ form.queue }}</div>{{ form.queue.errors }}</div>
+    {% if form.ref_played %}
+    <div class="form-row" data-ref-played><span class="label" id="l-ref_played">{{ form.ref_played.label|typo }}</span><div class="pills" role="group" aria-labelledby="l-ref_played">{{ form.ref_played }}</div>{{ form.ref_played.errors }}</div>
+    {% endif %}
     <div class="fields form-row">
       <div><label for="{{ form.played_on.id_for_label }}">{{ form.played_on.label }}</label>{{ form.played_on }}{{ form.played_on.errors }}</div>
-      <div style="flex:1; min-width:12rem"><label for="{{ form.comp.id_for_label }}">{{ form.comp.label }}</label>{{ form.comp }}{{ form.comp.errors }}</div>
+      <div style="flex:1; min-width:12rem" data-comp-free><label for="{{ form.comp.id_for_label }}">{{ form.comp.label }}</label>{{ form.comp }}{{ form.comp.errors }}</div>
     </div>
-    <p class="help">{{ form.comp.help_text|typo }}</p>
+    {% if form.ref_played %}<p class="help" data-comp-free>Ta compo du jour, si ce n’est ni ta compo de référence ni ton repli.</p>
+    {% else %}<p class="help">{{ form.comp.help_text|typo }}{% if not ref_comp %} Tu peux aussi <a href="{% url 'my_comp' %}">choisir ta compo de référence</a> : le bilan te demandera alors seulement si tu l’as jouée.{% endif %}</p>{% endif %}
     <datalist id="comps">{% for c in comps %}<option value="{{ c }}">{% endfor %}</datalist>
   </fieldset>
 

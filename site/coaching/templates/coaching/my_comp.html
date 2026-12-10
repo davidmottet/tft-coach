@@ -1,0 +1,86 @@
+{% extends "coaching/base.html" %}
+{% load coach %}
+{% block title %}Ma compo{% endblock %}
+{% block main_class %} class="narrow"{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Ma compo</h1>
+    <p>Une seule compo à chaque partie, et un repli du même type quand elle est contestée. Le reste devient une routine : tes niveaux, tes dizaines d’or, ton placement. Le site ne propose aucune compo : choisis-la sur un site de statistiques, puis écris ici le nom que tu lui donnes.</p>
+  </div>
+</div>
+
+{% if ref %}
+<div class="stack">
+  {% if check_due %}
+  <section class="card" style="background:var(--gold-soft)">
+    <h2>Un patch est peut-être passé</h2>
+    <p>Tu as choisi ou vérifié ta compo il y a plus de {{ check_days }} jours. Regarde sur un site de statistiques si elle tient toujours : sa place moyenne, son taux de top 4, et le nombre de parties derrière ces chiffres.</p>
+    <div class="row">
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="keep"><button class="btn primary">Elle tient toujours</button></form>
+      <a class="btn quiet" href="?changer=1#changer">J’en change</a>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if stats.contested %}
+  <section class="card" style="background:var(--danger-soft)">
+    <h2>Ta compo est souvent contestée</h2>
+    <p>« Compo contestée » est la cause notée de {{ contest_alert.0 }} de tes {{ contest_alert.1 }} dernières parties jouées avec elle, ou plus. Dès que deux autres joueurs collectionnent ses champions avant <code>3-2</code>, passe à ton repli : <strong>{{ ref.fallback }}</strong>.</p>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <p class="eyebrow">Compo de référence · porteur {{ ref.get_carrier_display|lower }}</p>
+    <h2>{{ ref.name }}</h2>
+    <p>Repli : <strong>{{ ref.fallback }}</strong>. Choisie le {{ ref.chosen_at|date:"j F Y" }}{% if ref.checked_at|date:"Ymd" != ref.chosen_at|date:"Ymd" %}, vérifiée le {{ ref.checked_at|date:"j F" }}{% endif %}.</p>
+    <p class="help">Dans le bilan, la question « Qu’as-tu joué ? » remplace le nom de la compo : ta compo, ton repli, ou autre chose.</p>
+  </section>
+
+  <section class="card">
+    <h2>Ta routine avec elle</h2>
+    {% if stats.count %}
+    <p class="muted">Sur {{ stats.count }} partie{{ stats.count|pl }} jouée{{ stats.count|pl }} avec {{ ref.name }} depuis que tu l’as choisie{% if stats.count < stats.target %} : il en faut une vingtaine pour bien la connaître{% endif %}.</p>
+    <div class="tiles">
+      <div class="tile"><b>{{ stats.count }} / {{ stats.target }}</b><span>parties jouées avec elle</span></div>
+      <div class="tile"><b>{{ stats.results.average|fr:2 }}</b><span>place moyenne</span></div>
+      <div class="tile"><b>{{ stats.results.top4 }} %</b><span>de top 4</span></div>
+      <div class="tile"><b>{% if stats.hit_50 %}{{ stats.hit_50.percent }} %{% else %}–{% endif %}</b><span>à 50 or au stage 3</span></div>
+      <div class="tile"><b>{% if stats.gold_left %}{{ stats.gold_left.average|fr:0 }}{% else %}–{% endif %}</b><span>or restant à l’élimination, en moyenne</span></div>
+      <div class="tile"><b>{% if stats.no_guide %}{{ stats.no_guide.percent }} %{% else %}–{% endif %}</b><span>sans guide</span></div>
+      {% if stats.level_45 %}<div class="tile"><b>{{ stats.level_45.percent }} %</b><span>niveau 8 ou plus à 4-5</span></div>{% endif %}
+    </div>
+    <p class="help">Un tiret : la question n’a pas encore de réponse dans tes bilans.</p>
+    {% else %}
+    <p class="muted">Aucune partie notée avec elle pour l’instant. Après ta prochaine partie, réponds « Ma compo » à la question « Qu’as-tu joué ? ».</p>
+    <a class="btn primary" href="{% url 'game_new' %}">Noter une partie</a>
+    {% endif %}
+  </section>
+</div>
+{% endif %}
+
+<section class="card" id="changer" style="margin-top:1.25rem">
+  {% if ref and not changing %}
+  <h2>Changer de compo</h2>
+  <p>Quand ta compo tombe après un patch. Les parties déjà notées gardent ce que tu avais répondu ce jour-là.</p>
+  <a class="btn" href="?changer=1#changer">Choisir une autre compo</a>
+  {% else %}
+  <h2>{% if ref %}Ta nouvelle compo de référence{% else %}Choisis ta compo de référence{% endif %}</h2>
+  {% if not ref %}<p>Prends une compo du plan standard, avec un porteur à 4 or, bien classée sur beaucoup de parties. La leçon « La compo de référence » explique comment choisir le repli.</p>{% endif %}
+  <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="choose">
+    {{ form.non_field_errors }}
+    <div class="form-row"><label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>{{ form.name }}<p class="help">{{ form.name.help_text|typo }}</p>{{ form.name.errors }}</div>
+    <div class="form-row"><span class="label" id="l-carrier">{{ form.carrier.label }}</span><div class="pills" role="group" aria-labelledby="l-carrier">{{ form.carrier }}</div><p class="help">{{ form.carrier.help_text|typo }}</p>{{ form.carrier.errors }}</div>
+    <div class="form-row"><label for="{{ form.fallback.id_for_label }}">{{ form.fallback.label }}</label>{{ form.fallback }}<p class="help">{{ form.fallback.help_text|typo }}</p>{{ form.fallback.errors }}</div>
+    <div class="row"><button class="btn primary">{% if ref %}Changer de compo{% else %}Choisir cette compo{% endif %}</button>{% if ref %}<a class="btn quiet" href="{% url 'my_comp' %}">Annuler</a>{% endif %}</div>
+  </form>
+  {% endif %}
+</section>
+
+{% if history %}
+<section class="card" style="margin-top:1.25rem">
+  <h2>Tes compos précédentes</h2>
+  <ul>{% for old in history %}<li>{{ old.name }} <span class="muted">(repli {{ old.fallback }}), du {{ old.chosen_at|date:"j F Y" }}</span></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

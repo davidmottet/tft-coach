@@ -31,6 +31,7 @@
         <summary aria-label="Menu du compte"><span class="avatar">{{ nav_name|initial }}</span>{% icon "chevron" 16 %}</summary>
         <div class="menu-pop">
           <p class="menu-note">Compte {{ nav_name }}</p>
+          <a href="{% url 'my_comp' %}">{% icon "target" 18 %}Ma compo de référence</a>
           {% if carnet_url %}<a href="{{ carnet_url }}">{% icon "book" 18 %}Le carnet de référence</a>{% endif %}
           {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% icon "settings" 18 %}Administration</a>{% endif %}
           {% if not solo %}<a href="{% url 'account' %}">{% icon "user" 18 %}Mon compte</a>

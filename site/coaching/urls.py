@@ -21,6 +21,7 @@ urlpatterns = [
     path("parties/noter/", v.game_form, name="game_new"),
     path("parties/<int:pk>/", v.game_form, name="game_edit"),
     path("parties/<int:pk>/supprimer/", v.game_delete, name="game_delete"),
+    path("ma-compo/", v.my_comp, name="my_comp"),
     path("progression/", v.progress, name="progress"),
     path("progression/declarer/<slug:key>/", v.declare, name="declare"),
 ]
