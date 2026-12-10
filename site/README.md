@@ -14,6 +14,7 @@ Django 6.1, PostgreSQL 19, tout dans Docker, aucune dépendance côté navigateu
 | `/antiseche/` | L'antisèche à garder ouverte pendant la partie : les repères stage par stage, limités aux phases déjà commencées (`?phase=3` pour en voir une autre) |
 | `/entrainement/` | Dix questions tirées au sort sur une base chiffrée (revenu, dizaines, rounds, composants, boutique, tempo) |
 | `/parties/` | Le journal des parties et ses chiffres ; `/parties/noter/` est le bilan de 30 secondes après une partie |
+| `/ma-compo/` | Ma compo de référence et son repli (des noms libres, aucune liste), la routine mesurée sur les parties jouées avec elle, l'alerte « compo contestée » et la revérification après un patch |
 | `/progression/` | Les six phases et leurs 24 critères, validés par le site, jamais cochés à la main. Un clic sur un critère ouvre son explication et mène à la page où il se travaille |
 | `/connexion/`, `/inscription/`, `/compte/` | Se connecter, créer un compte (si l'installation l'autorise), changer de mot de passe ou supprimer son compte |
 | `/admin/` | L'administration de Django, pour les comptes « staff » |
@@ -62,7 +63,7 @@ dans l'antisèche doivent rester ceux de `drills.TEMPO` : un test le vérifie.
 docker compose --profile tests run --rm --build tests
 ```
 
-43 tests : le parcours (28 leçons, 198 questions) se charge et chaque leçon se joue, l'antisèche grandit avec les phases et
+46 tests : le parcours (29 leçons, 204 questions) se charge et chaque leçon se joue, l'antisèche grandit avec les phases et
 garde les niveaux de l'exercice de tempo, les générateurs donnent des réponses conformes aux règles, les critères se valident
-sur des parties d'essai et mènent à la bonne page, les comptes se créent, se limitent et se suppriment avec leurs seules
+sur des parties d'essai et mènent à la bonne page, la compo de référence se choisit, se change et se recopie dans le bilan, les comptes se créent, se limitent et se suppriment avec leurs seules
 données, l'accueil compose la séance du jour et la semaine, les pages répondent et restent privées.

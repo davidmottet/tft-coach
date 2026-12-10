@@ -31,7 +31,8 @@ Pas de tâche de fond, pas de service extérieur : le site ne parle à personne.
 |---|---|
 | `LessonProgress` | Par joueur et par leçon : meilleur score, nombre d'essais, date de validation |
 | `DrillRun` | Une série d'entraînement terminée : exercice, bonnes réponses, total, durée |
-| `Game` | Une partie et son bilan : place, file, compo, réponses aux questions, cause, rang après la partie |
+| `Game` | Une partie et son bilan : place, file, compo, ce qui a été joué (compo de référence, repli ou autre chose), réponses aux questions, cause, rang après la partie |
+| `RefComp` | La compo de référence du joueur : son nom, le type de son porteur, le nom de son repli, la date du choix et de la dernière vérification. La plus récente est celle en cours, les anciennes restent |
 | `Declaration` | Ce que le site ne peut pas voir et que le joueur déclare (le tutoriel du jeu) |
 
 Le parcours lui-même n'est pas en base : il est écrit en YAML dans le dépôt, relu et vérifié à chaque démarrage.
@@ -119,3 +120,10 @@ dernière de `X-Forwarded-For`, celle que le proxy a vue lui-même.
     semaine d'activité, des anneaux de progression) et ceux de TFT (l'hexagone du plateau, une couleur par phase dans
     l'ordre des coûts de champions, l'or pour les rounds). Aucune image du jeu. Pas de police distante non plus : le
     site ne charge toujours rien depuis un autre site. La maquette a servi de référence, le code suit.
+13. **Une compo de référence, qui rend la phase 1 mesurable** (10 décembre 2026) : la leçon « Ta première compo » demandait
+    déjà de n'en jouer qu'une, mais le site ne savait pas laquelle. Le joueur note sur la page « Ma compo » le nom qu'il
+    donne à sa compo, le type de son porteur et son repli (même type, pour garder ses objets) : des noms libres, toujours
+    aucune compo dans le site. Le bilan demande alors « Qu'as-tu joué ? » au lieu du nom, et recopie ce nom dans la partie.
+    `p1-c` se valide sur les 5 dernières parties notées, toutes jouées avec la compo ou son repli, sans guide ; une
+    partie compte selon la réponse du jour, changer de compo ne retire rien. Toujours 24 critères ; le parcours passe à
+    29 leçons. Restent hors du site : une liste de compos, une fiche de compo (elle servirait de guide en partie).

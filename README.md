@@ -7,7 +7,7 @@ pratique jusqu'au rang Master. C'est un site web à installer chez soi avec Dock
 
 ## Ce que fait le site
 
-- **Un parcours de 28 leçons** sur six phases, de la découverte du jeu au rang Master. Une leçon dure cinq minutes : le
+- **Un parcours de 29 leçons** sur six phases, de la découverte du jeu au rang Master. Une leçon dure cinq minutes : le
   sens en clair, un exemple chiffré, puis des questions. Il faut 80 % pour la valider.
 - **Six entraînements** tirés au sort sur les bases chiffrées : revenu, intérêts, lecture d'un round, composants,
   chances de la boutique, tempo des niveaux. Dix questions, deux minutes.
@@ -15,6 +15,8 @@ pratique jusqu'au rang Master. C'est un site web à installer chez soi avec Dock
   place moyenne, ton taux de top 4 et les causes de tes mauvaises parties.
 - **24 critères, quatre par phase**, que le site valide lui-même d'après tes entraînements et tes bilans. Tu ne coches
   rien à la main, et le site te dit toujours quelle est la prochaine étape.
+- **Une compo de référence** : tu choisis une compo et son repli, tu les joues à chaque partie, et la page « Ma compo »
+  mesure ta routine avec elle (50 or au stage 3, or restant à ta mort, parties sans guide, résultats).
 - **Une antisèche pour la partie** : les repères de chaque stage, limités à ce que tu as déjà appris.
 - **Une séance du jour** : apprendre cinq minutes, répéter deux minutes, jouer puis noter sa partie. L'accueil montre
   ce qui reste à faire aujourd'hui et les jours travaillés dans la semaine.
