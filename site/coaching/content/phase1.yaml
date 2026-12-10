@@ -293,7 +293,7 @@ lecons:
           bonne: 1
           pourquoi: Une partie ne prouve rien. Il faut une vingtaine de parties pour connaître les forces et les limites d'une compo.
       - texte: |
-          **Quand tu notes une partie**, donne toujours le même nom à ta compo, et dis si tu as ouvert un guide pendant la partie. Le critère est validé quand tu enchaînes cinq parties sans guide.
+          **Quand tu notes une partie**, dis si tu as ouvert un guide pendant la partie. La leçon suivante te fait choisir ta compo de référence sur le site : le critère est validé quand tu enchaînes cinq parties avec elle, ou avec son repli, sans guide.
 
           Au stage 2, tu ne cherches pas encore ta compo : tu poses ce que tu as de plus fort. Tu bascules vers elle au stage 3.
       - choix:
@@ -308,6 +308,80 @@ lecons:
           bonne: 6
           unite: objets
           pourquoi: Trois sur le porteur, trois sur le tank.
+
+  - slug: compo-de-reference
+    titre: La compo de référence
+    minutes: 6
+    critere: p1-c
+    but: Jouer la même compo à chaque partie, avec un repli, pour que le reste devienne une routine.
+    etapes:
+      - texte: |
+          À ces rangs, une partie se perd rarement sur une seule erreur. Elle se perd sur une pile de petites décisions ratées : un niveau en retard, une dizaine d'or cassée, un porteur mal placé. **Choisir quoi jouer à chaque partie ajoute des décisions à la pile.**
+
+          La méthode : tu choisis une **compo de référence**, et tu la joues à chaque partie. Le choix de la compo est fait avant la partie. Toute ton attention va au reste.
+      - texte: |
+          **Ce que la même compo automatise.**
+
+          - **Les niveaux** : tu sais à quel round ton porteur doit arriver, donc à quel niveau relancer.
+          - **L'or** : tu sais combien de relances il te faut, donc combien garder.
+          - **Le placement** : le même plateau, partie après partie. Tu le poses sans y penser, et tu n'as plus qu'à regarder en face.
+      - choix:
+          q: Pourquoi jouer la même compo à chaque partie aide-t-il à monter ?
+          options:
+            - Parce qu'une seule compo est toujours la plus forte du patch
+            - Parce qu'elle retire des décisions, et que tu as plus d'attention pour ton or, tes niveaux et ton placement
+            - Parce que tes adversaires ne la connaissent pas
+          bonne: 1
+          pourquoi: La compo ne gagne pas toute seule. Elle libère ton attention pour les bases, où se perdent la plupart des parties à ces rangs.
+      - texte: |
+          **Première limite : la compo contestée.** La boutique est commune aux 8 joueurs. Si d'autres collectionnent les mêmes champions que toi, il en reste moins pour toi, et tes 2★ n'arrivent pas.
+
+          D'où le **repli** : une deuxième compo, avec un porteur **du même type**. Physique si ta compo de référence a un porteur physique, magique si elle a un porteur magique. Les objets que tu as déjà construits servent encore.
+
+          **La règle simple :** deux autres joueurs sur ta compo avant `3-2`, tu passes au repli.
+      - choix:
+          q: Ta compo de référence a un porteur magique. Quel repli choisis-tu ?
+          options:
+            - Une compo avec un porteur physique, pour changer
+            - Une autre compo avec un porteur magique
+            - Peu importe, le repli sert rarement
+          bonne: 1
+          pourquoi: Le même type de porteur garde tes objets utiles. Un bâton et une larme ne servent à rien à un porteur physique.
+      - choix:
+          q: "`2-6`. En faisant le tour des plateaux, tu vois deux joueurs qui collectionnent ton porteur. Que fais-tu ?"
+          options:
+            - Je reste sur ma compo, c'est ma compo de référence
+            - Je passe à mon repli
+            - J'attends le stage 4 pour voir
+          bonne: 1
+          pourquoi: Deux autres joueurs dessus avant `3-2`, c'est le repli. Plus tu attends, plus le changement coûte cher.
+      - texte: |
+          **Deuxième limite : les patchs.** Le jeu change toutes les deux semaines. Une compo forte peut tomber d'un coup. Toutes les deux semaines, regarde sur un site de statistiques si ta compo tient toujours : sa place moyenne, son taux de top 4, et le nombre de parties derrière ces chiffres.
+
+          Si elle est tombée, tu en changes, et tu repars pour une vingtaine de parties. Si elle tient, tu continues.
+      - choix:
+          q: Un patch vient de sortir. Ta compo de référence passe de 4,1 à 4,7 de place moyenne, sur beaucoup de parties. Que fais-tu ?
+          options:
+            - Je la garde, je la connais par cœur
+            - J'en choisis une autre, avec un repli
+          bonne: 1
+          pourquoi: À 4,7, elle fait moins bien que la moyenne de 4,5. Ta méthode reste la même, seule la compo change.
+      - texte: |
+          **Sur ce site.** La page « Ma compo », dans le menu de ton compte, garde le nom de ta compo, le type de son porteur et ton repli. Le site ne propose aucune compo : tu les choisis sur un site de statistiques.
+
+          Ensuite, le bilan te demande seulement « Qu'as-tu joué ? » : ta compo, ton repli, ou autre chose. La page « Ma compo » te montre ta routine avec elle : 50 or au stage 3, or restant à ta mort, parties sans guide, place moyenne.
+      - nombre:
+          q: Combien de parties faut-il environ pour bien connaître une compo ?
+          bonne: 20
+          unite: parties
+          pourquoi: Une vingtaine. En dessous, une mauvaise série ou une bonne série ne prouvent rien.
+      - choix:
+          q: Tu as joué ton repli parce que ta compo était contestée. Que réponds-tu à « Qu'as-tu joué ? » ?
+          options:
+            - Mon repli
+            - Autre chose
+          bonne: 0
+          pourquoi: Le repli fait partie de la méthode. Une partie jouée avec lui, sans guide, compte pour ton critère.
 
   - slug: tout-depenser
     titre: Ne meurs pas riche
